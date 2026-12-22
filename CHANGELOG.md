@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5 (22.12.2026)
+- Mniejsze okno domyślnie: 2/3 szerokości ekranu (wcześniej stałe 1420 px).
+- Ustawienia, Wygląd: nowa opcja „Rozmiar okna": 1/3, 2/3 albo 3/3 (pełny ekran). Wybór jest zapamiętywany. Skrót F przełącza pełny ekran i powrót do poprzedniego rozmiaru. W przeglądarce dostępny tylko pełny ekran.
+
 ## 0.9.4 (22.12.2026)
 - Panel kolejki zajmuje 1/3 okna głównego, a scena zwęża się do pozostałych 2/3 i płynnie wraca po zamknięciu (jak przy edycji profilu).
 

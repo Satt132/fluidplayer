@@ -231,7 +231,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
 .sw::after { content: ""; position: absolute; left: 10px; top: 10px; width: 64px; height: 64px; border-radius: 50%; background: #fff; transition: transform .2s; }
 .sw[aria-checked=true] { background: var(--c-sw, #5865f2); } .sw[aria-checked=true]::after { transform: translateX(66px); }
 .sg { display: flex; background: #1b1c1f; border-radius: 36px; padding: 8px; gap: 6px; flex: none; }
-.sg button { padding: 0 38px; height: 80px; border-radius: 30px; font-size: 38px; font-weight: 600; color: var(--mut); } .sg button.on { background: #43454c; color: #fff; } .sg button:hover { color: #fff; }
+.sg button { padding: 0 38px; height: 80px; border-radius: 30px; font-size: 38px; font-weight: 600; color: var(--mut); } .sg button.on { background: #43454c; color: #fff; } .sg button:hover { color: #fff; } .sg button:disabled { opacity: .35; pointer-events: none; }
 .ssl { position: relative; width: 560px; height: 80px; cursor: pointer; touch-action: none; flex: none; }
 .ssl .trk { position: absolute; left: 0; right: 0; top: 50%; height: 16px; margin-top: -8px; border-radius: 8px; background: #43454c; } .ssl .fil { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--c-sl, #fff); }
 #svf { background: var(--c-vol, #fff); }
@@ -528,6 +528,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
             <div class="scl" id="scl"></div>
           </div>
           <div class="pg" id="pg-look"><div class="pgt">Wygląd</div><div class="pgd">Animacje i efekty interfejsu.</div>
+            <div class="srow"><div class="frt"><div class="srt">Rozmiar okna</div><div class="srd">Ułamek szerokości ekranu: 1/3, 2/3 albo 3/3, czyli pełny ekran (skrót F). Zmiana rozmiaru działa w programie na Windows; w przeglądarce dostępny jest tylko pełny ekran.</div></div><div class="sg" id="sg-win"><button data-v="1">1/3</button><button data-v="2">2/3</button><button data-v="3">3/3 (pełny ekran)</button></div></div>
             <div class="srow"><div><div class="srt">Fizyka bąbli</div><div class="srd">Siła sprężystości, rozciągania i przyciągania do kursora.</div></div><div class="sg" id="sg-phys"><button data-v="off">Wyłączona</button><button data-v="light">Lekka</button><button data-v="strong">Mocna</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Scena okna głównego</div><div class="srd">Obraz w siatce znaków, która pulsuje na rytm i reaguje na kursor. Matryca: okładka granego utworu. Profil: Twoje zdjęcie profilowe (bez zdjęcia: domyślny awatar). Poniższe opcje dotyczą obu.</div></div><div class="sg" id="sg-sc"><button data-v="profile">Profil</button><button data-v="matrix">Matryca</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Tryb nocny</div><div class="srd">Po dłuższym nieprzerwanym słuchaniu obraz powoli ciemnieje i zwalnia. Wraca do normy po kilku minutach przerwy.</div></div><button class="sw" role="switch" id="sw-night" aria-label="Tryb nocny" aria-checked="true"></button></div>
@@ -656,7 +657,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.4', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.5', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -1420,7 +1421,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     ['Wycisz / Włącz dźwięk', 'mute', ['M'], function () { S.muted = !S.muted; render(); }],
     ['Szukaj muzyki', 'srch', ['/'], function () { toast('Wyszukiwarka: w kolejnej partii'); }],
     ['Kolejka', 'que', ['Q'], function () { $('que').click(); }],
-    ['Pełny ekran', 'full', ['F'], function () { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('Pełny ekran niedostępny w podglądzie'); } }]
+    ['Pełny ekran', 'full', ['F'], function () { try { if (window.fpApp) window.fpApp.toggleFull(); else if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('Pełny ekran niedostępny w podglądzie'); } }]
   ];
   (function () { var h = ''; SC.forEach(function (c, i) { h += '<div class="sc" data-n="' + c[0].toLowerCase() + '">' + svg(c[1]) + '<div class="scn-w"><div class="scn">' + c[0] + '</div><div class="scs">Aplikacja</div></div><div class="keys">' + c[2].map(function (k) { return '<span class="kc">' + k + '</span>'; }).join('') + '</div></div>'; }); $('scl').innerHTML = h; })();
   document.addEventListener('keydown', function (ev) {
@@ -1764,6 +1765,14 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
   function sceneSet() { $('main').dataset.sc = 'matrix'; }
   sceneSet();
   function scBtn() { $('scb-p').classList.toggle('on', UI.scene === 'profile'); $('scb-m').classList.toggle('on', UI.scene !== 'profile'); $('scbtn').setAttribute('aria-pressed', UI.scene === 'profile' ? 'true' : 'false'); }
+  /* rozmiar okna: w programie przez Electron, w przeglądarce tylko pełny ekran */
+  var hasApp = !!window.fpApp, WSZ = hasApp ? '2' : '';
+  function winSync() { var b = $('sg-win'); Array.prototype.forEach.call(b.children, function (x) { x.classList.toggle('on', x.dataset.v === WSZ); if (!hasApp && x.dataset.v !== '3') x.disabled = true; }); }
+  function winSet(v) { if (hasApp) { window.fpApp.setSize(v); return; } try { if (v === '3') document.documentElement.requestFullscreen(); else if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { toast('Pełny ekran niedostępny w podglądzie'); } }
+  $('sg-win').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b && !b.disabled) winSet(b.dataset.v); });
+  if (hasApp) { window.fpApp.getSize().then(function (v) { WSZ = v; winSync(); }); window.fpApp.onSize(function (v) { WSZ = v; winSync(); }); }
+  else document.addEventListener('fullscreenchange', function () { WSZ = document.fullscreenElement ? '3' : ''; winSync(); });
+  winSync();
   function setScene(v) { UI.scene = v; saveUI(); sceneSet(); RM.fk = ''; SCN.tk = ''; SCN.fk = ''; scBtn(); render(); toast(v === 'profile' ? 'Scena: Profil' : 'Scena: Matryca'); }
   $('sg-sc').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) setScene(b.dataset.v); });
   $('scbtn').addEventListener('click', function () { setScene(UI.scene === 'profile' ? 'matrix' : 'profile'); }); scBtn();
