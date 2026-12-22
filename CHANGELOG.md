@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.2 (22.12.2026)
+- Naprawa: po zminimalizowaniu okna ostatnia sekunda utworu zaczynała grać w pętli. Przyczyna: pozycja utworu była sprawdzana tylko w pętli rysowania, która po zminimalizowaniu staje, a po wznowieniu cofała odtwarzacz do starej pozycji. Teraz źródłem prawdy jest sam odtwarzacz, a przejścia i koniec utworu pilnuje też timer.
+
 ## 0.9.1 (22.12.2026)
 - Wersja na Windows (Electron): okno bez ramki z własnymi przyciskami, instalator budowany przez GitHub Actions.
 - Minimalizuj i Zamknij działają w aplikacji; górny pasek służy do przeciągania okna.

@@ -643,7 +643,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.1', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.2', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -1181,14 +1181,15 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     }
   }
   function setVol() { if (!mgN) return; var v = S.muted ? 0 : S.vol; if (v !== mgV) { mgV = v; mgN.gain.setTargetAtTime(v, actx.currentTime, 0.03); } }
+  var posAu = -1;
   function audTick(dt) {
     xfTick(dt);
     var T = TR[S.i];
     if (!T.local || T.del) { if (!AU.paused) AU.pause(); curLoaded = null; return -1; }
     if (S.playing && !actx) ensureAudio();
-    if (curLoaded !== T.id) { curLoaded = T.id; AU.src = T.url; AU.playbackRate = 1; PLK = ''; }
+    if (curLoaded !== T.id) { curLoaded = T.id; AU.src = T.url; AU.playbackRate = 1; PLK = ''; posAu = -1; }
     if (!mgN) AU.volume = S.muted ? 0 : S.vol; else setVol();
-    if (Math.abs(AU.currentTime - S.pos) > 0.5) { try { AU.currentTime = S.pos; } catch (e) {} } else if (!AU.paused) S.pos = AU.currentTime;
+    if (S.pos !== posAu && Math.abs(AU.currentTime - S.pos) > 0.5) { try { AU.currentTime = S.pos; } catch (e) {} posAu = S.pos; } else if (!AU.paused) { S.pos = AU.currentTime; posAu = S.pos; }
     if (S.playing && AU.paused && !AU.ended) { var pr = AU.play(); if (pr && pr.catch) pr.catch(function () { S.playing = false; render(); }); }
     else if (!S.playing && !AU.paused) AU.pause();
     var lv = 0; bt = 0; if (an && S.playing && !AU.paused) { an.getByteFrequencyData(fdat); var mx = 0, i; for (i = 0; i < 8; i++) if (fdat[i] > mx) mx = fdat[i]; var raw = mx / 255; agc = Math.max(raw, agc * Math.pow(0.97, dt * 60), 0.12); lv = raw / agc; avgN += (lv - avgN) * Math.min(1, dt * 2.5); bt = Math.min(1, Math.max(0, lv - avgN - 0.03) * 3.4); }
@@ -1492,9 +1493,17 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
 
   /* cząsteczki */
   var P = [], i; for (i = 0; i < 70; i++) P.push({ x: Math.random() * MW, y: Math.random() * 1280, r: 3 + Math.random() * 9, v: 8 + Math.random() * 26, ph: Math.random() * 6.28, a: 0.15 + Math.random() * 0.4 });
+  var lastRaf = performance.now(), hbT = performance.now();
+  /* Gdy okno jest zminimalizowane, przeglądarka wstrzymuje klatki. Dźwięk gra dalej, więc to timer pilnuje przejść, końca utworu i pozycji. */
+  if (location.hash !== '#test') setInterval(function () {
+    var n = performance.now(), d = Math.min((n - hbT) / 1000, 1); hbT = n;
+    if (n - lastRaf < 400 || !S.playing) return;
+    var lv = audTick(d); S.started = true;
+    if (lv < 0) { S.pos += d; if (S.pos >= TR[S.i].d) next(true); }
+  }, 100);
   var last = 0, t = 0, energy = 0.25, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(ts) {
-    var dt = last ? Math.min((ts - last) / 1000, 0.05) : 0.016; last = ts; t += dt;
+    var dt = last ? Math.min((ts - last) / 1000, 0.05) : 0.016; last = ts; t += dt; lastRaf = performance.now();
     var lv = audTick(dt); markCur(); fi++;
     if (S.playing) {
       S.started = true; if (lv < 0) { S.pos += dt; if (S.pos >= TR[S.i].d) next(true); }
