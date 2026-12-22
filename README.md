@@ -35,5 +35,13 @@ Zmieniasz kod, podbijasz numer wersji (`APP_VERSION` w pliku) i dopisujesz wpis 
 - `.github/workflows/release.yml`: budowanie instalatora.
 - `tools/`: skrypty testowe (Playwright). Zostały napisane w środowisku Claude i niektóre używają plików testowych, których tu nie ma, więc mogą wymagać poprawek.
 
+## Discord (tytuł i wykonawca przy Twoim nicku)
+1. Wejdź na discord.com/developers/applications, **New Application**, nazwa np. `FluidPlayer` (ta nazwa pokaże się w Discordzie).
+2. Skopiuj **Application ID** (sam numer; to nie jest hasło ani token).
+3. W tej aplikacji, w zakładce **Rich Presence → Art Assets**, dodaj obrazek `build/icon.png` z tego repo pod nazwą **logo**.
+4. W programie: Ustawienia, Znajomi i Discord, wklej Application ID i włącz „Status w Discordzie". Discord musi być uruchomiony.
+5. W Discordzie usuń ręcznie dodaną grę „FluidPlayer" (Ustawienia użytkownika, Aktywność, Zarejestrowane gry), żeby nie dublowała statusu.
+Okładek z Twoich plików nie da się pokazać, bo Discord potrzebuje publicznego adresu obrazka. Opcja „Okładka z internetu" szuka okładki w iTunes po tytule i wykonawcy (domyślnie wyłączona).
+
 ## Czego NIE wolno wrzucać do repozytorium
 Muzyki, okładek, zdjęć profilowych, plików eksportu danych, haseł i tokenów. `.gitignore` blokuje większość z tych rzeczy.

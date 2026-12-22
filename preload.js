@@ -5,5 +5,8 @@ contextBridge.exposeInMainWorld('fpApp', {
   getSize: () => ipcRenderer.invoke('fp:getSize'),
   setSize: (v) => ipcRenderer.send('fp:setSize', v),
   toggleFull: () => ipcRenderer.send('fp:toggleFull'),
+  discordCfg: (c) => ipcRenderer.send('fp:discordCfg', c),
+  discord: (p) => ipcRenderer.send('fp:discord', p),
+  onDiscord: (cb) => ipcRenderer.on('fp:discord', (e, v) => cb(v)),
   onSize: (cb) => ipcRenderer.on('fp:size', (e, v) => cb(v)),
 });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6 (22.12.2026)
+- Panel kolejki ma teraz pełną wysokość prawej 1/3. Okno główne i pasek odtwarzacza przesuwają się i zwężają do lewych 2/3, a bąble Profil/Biblioteka/Ustawienia przechodzą w pionową kolumnę przy lewej ścianie (płynnie, z efektem „kropli"). Działa też w trybie immersyjnym.
+- Skale okna: w 1/3 (poniżej 900 px) większe czcionki i przyciski, ukryte: losowo, powtarzanie, głośność, nazwa programu; ustawienia i biblioteka powiększone. 2/3 i 3/3 bez zmian układu.
+- Kapsuła zmiany sceny: naprawione klikanie „lekko pod" przyciskami. W programie górny pasek do przeciągania okna przechwytywał górną część kliknięć.
+- Discord: własny klient Rich Presence (tytuł, wykonawca, pasek czasu, wstrzymanie). Ustawienia, Znajomi i Discord: pole Application ID, przełącznik „Okładka z internetu" (wyszukiwarka iTunes, domyślnie wyłączone).
+
 ## 0.9.5 (22.12.2026)
 - Mniejsze okno domyślnie: 2/3 szerokości ekranu (wcześniej stałe 1420 px).
 - Ustawienia, Wygląd: nowa opcja „Rozmiar okna": 1/3, 2/3 albo 3/3 (pełny ekran). Wybór jest zapamiętywany. Skrót F przełącza pełny ekran i powrót do poprzedniego rozmiaru. W przeglądarce dostępny tylko pełny ekran.

@@ -20,6 +20,13 @@ Właściciel: Albert (pisze po polsku, odpowiadaj po polsku). Projekt prywatny, 
 ## Aplikacja Windows (Electron)
 `main.js` (okno bez ramki, proporcje 2840:1612, jedna instancja, uprawnienie `fileSystem` dla wyboru folderu), `preload.js` wystawia `window.fpApp.minimize/close/getSize/setSize/toggleFull/onSize`. Rozmiar okna (1/3, 2/3, 3/3=pełny ekran) zapisuje `main.js` w `window.json` w `userData`; minimum 710 px szerokości. W HTML: jeśli jest `window.fpApp`, `<html>` dostaje klasę `el`, a pasek `#drag` służy do przeciągania. Instalator (NSIS) buduje `.github/workflows/release.yml` po pushu na `main` (wydanie tworzone, gdy wersja z `package.json` jest nowa; push tagów przez proxy sesji nie działa). Nie testowano na prawdziwym Windowsie. Test lokalny: Electron pod `xvfb-run` z `--remote-debugging-port` i Playwright `connect_over_cdp`.
 
+## Układ okna (kolejka, skale, dock)
+- `layApply()` liczy geometrię okna głównego, paska, suwaka, panelu `#qp` i docka z dwóch postępów: tryb immersyjny `IM.e` i panel kolejki `QK.e` (sterowane w `imTick`). Przy otwartej kolejce okno i pasek zajmują lewe 2/3 (od x=230 do 1869), panel prawą 1/3, a dock jest pionowy przy lewej ścianie (`dock.setLayout`). Szerokość sceny WebGL wynika z szerokości okna (`qw`).
+- Dock (`dock`) liczy pozycje bąbli w bezwzględnych współrzędnych aplikacji; kanwa goo zmienia obszar (`REG`: A dół, V góra-lewo, T cała) zależnie od tego, gdzie są bąble.
+- Skale: `fit()` ustawia `#app[data-sz]` = `xs` (<900 px szerokości aplikacji), `md`, `lg`. Reguły `xs` na końcu `<style>`.
+- Program Electron: kliknięcia w pasku `#drag` (przeciąganie okna) przechwytują wszystko pod sobą, więc elementy interaktywne mają `-webkit-app-region: no-drag`, a `#drag` jest pierwszym dzieckiem `#app`.
+- Discord: `discord.js` (własny klient IPC), konfiguracja i stan w `main.js` i `preload.js`, interfejs w Ustawieniach (`pg-soc`), wysyłanie stanu przez `dcPush()`. Test: atrapa serwera na gnieździe `XDG_RUNTIME_DIR/discord-ipc-0`.
+
 ## Testowanie
 - `tools/stepper.py`: deterministyczny harness (podmienia `requestAnimationFrame`, `__step(n, dtms)`). Strona otwarta z `#test` udostępnia `window.__t` (S, TR, AUD, UI, SCN…) oraz `window.__sim` do wymuszania energii/beatu/trybu nocnego.
 - Chrome: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.

@@ -1,7 +1,7 @@
 {
   "name": "fluidplayer",
   "productName": "FluidPlayer",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "Prywatny odtwarzacz muzyki",
   "main": "main.js",
   "private": true,
@@ -17,7 +17,7 @@
   "build": {
     "appId": "pl.fluidplayer.app",
     "productName": "FluidPlayer",
-    "files": ["main.js", "preload.js", "FluidPlayer.html", "package.json"],
+    "files": ["main.js", "preload.js", "discord.js", "FluidPlayer.html", "package.json"],
     "directories": { "output": "dist", "buildResources": "build" },
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
     "nsis": {

@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, session, Menu, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { DiscordPresence } = require('./discord');
 
 // Jedno okno programu. Drugie uruchomienie tylko wybudza pierwsze.
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -11,6 +12,7 @@ Menu.setApplicationMenu(null);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 let win = null;
+const presence = new DiscordPresence((st) => { if (win && !win.isDestroyed()) win.webContents.send('fp:discord', st); });
 
 // Rozmiar okna: '1' = 1/3 szerokości ekranu, '2' = 2/3, '3' = pełny ekran. Domyślnie 2/3.
 const ASPECT = 2840 / 1612;
@@ -82,6 +84,8 @@ app.whenReady().then(() => {
   ipcMain.on('fp:close', () => { if (win) win.close(); });
   ipcMain.handle('fp:getSize', () => cfg.size);
   ipcMain.on('fp:setSize', (e, sz) => applySize(String(sz)));
+  ipcMain.on('fp:discordCfg', (e, cfg) => presence.configure(cfg && typeof cfg === 'object' ? cfg : {}));
+  ipcMain.on('fp:discord', (e, p) => presence.update(p && typeof p === 'object' ? { t: String(p.t || ''), a: String(p.a || ''), pos: +p.pos || 0, dur: +p.dur || 0, playing: !!p.playing } : null));
   ipcMain.on('fp:toggleFull', () => applySize(cfg.size === '3' ? cfg.prev : '3'));
   createWindow();
 });
