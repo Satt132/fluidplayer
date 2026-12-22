@@ -119,6 +119,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 #ptm { position: absolute; left: 104px; bottom: 96px; font-size: 30px; letter-spacing: .08em; color: var(--ink1, #234); }
 #pbar { position: absolute; left: 104px; right: 104px; bottom: 60px; height: 4px; background: rgba(0,0,0,.18); }
 #pbf { position: absolute; left: 0; top: -5px; height: 14px; width: 0; background: var(--ink1, #234); }
+.srow.stk { flex-direction: column; align-items: stretch; gap: 30px; } .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.cards button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; text-align: left; padding: 22px 30px; min-height: 124px; border-radius: 30px; background: #1b1c1f; color: var(--mut); box-shadow: inset 0 0 0 3px transparent; transition: background .18s, color .18s, box-shadow .18s; }
+.cards button b { font-size: 38px; font-weight: 700; color: #e9eaee; } .cards button span { font-size: 30px; line-height: 1.25; font-weight: 500; }
+.cards button:hover { background: #2f3035; } .cards button.on { background: #383a42; box-shadow: inset 0 0 0 3px #fff; color: #cfd1d8; } .cards button.on b { color: #fff; }
 .sg.wr { flex-wrap: wrap; max-width: 820px; justify-content: flex-end; } .sg.wr button { padding: 0 30px; }
 #drag { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100px; -webkit-app-region: drag; }
 html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main, html.el #qp, html.el #bar, html.el #seek, html.el .bub { -webkit-app-region: no-drag; } html.el #app { border-radius: 0; box-shadow: none; }
@@ -257,7 +261,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
 .pls { display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px; margin-top: 10px; }
 .pl .cv { aspect-ratio: 1; border-radius: 40px; box-shadow: 0 16px 40px rgba(0,0,0,.35); } .pl .pn { font-size: 40px; font-weight: 600; margin-top: 22px; } .pl .pc { font-size: 34px; color: var(--mut); margin-top: 4px; }
 #bset.open .av, #buser.open .av { box-shadow: inset 0 0 0 8px #fff, 0 0 40px rgba(255,255,255,.22); }
-.bub { transition: opacity .25s; } #app.pan .bub:not(.open) { opacity: .5; } #app.pan .bub:not(.open):hover { opacity: .85; }
+.bub { transition: opacity .25s; } #app.pan .bub:not(.open) { opacity: .88; } #app.pan .bub:not(.open):hover { opacity: 1; }
 #blib.open .ico::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; box-shadow: inset 0 0 0 7px #fff, 0 0 40px rgba(255,255,255,.22); }
 
 #prf .pcol { transition: left .55s cubic-bezier(.16,.8,.2,1); } #prf.ed .pcol { left: 33.3333%; }
@@ -420,7 +424,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       <div class="pcol">
         <div class="rv" id="pav"></div>
         <div class="np idle" id="np" aria-label="Teraz słucha"><div class="npi"><div class="npc" id="npc"></div><div class="npx"><div class="npl"><span id="npll">Teraz słucha</span><span class="npe" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="npt" id="npt"><span>Nic nie gra</span></div><div class="npa" id="npa"></div><div class="npb"><b id="npf"></b></div></div></div></div>
-        <div class="rv nrow"><div><div class="nm">Albert</div><div class="hdl">@albert</div></div><div class="acts"><button class="pbtn" id="pedit">Edytuj</button><button class="pbtn sq" id="pbook" aria-label="Udostępnij profil (kopiuje link)"></button></div></div>
+        <div class="rv nrow"><div><div class="nm">Guest</div><div class="hdl">@guest</div></div><div class="acts"><button class="pbtn" id="pedit">Edytuj</button><button class="pbtn sq" id="pbook" aria-label="Udostępnij profil (kopiuje link)"></button></div></div>
         <div class="rv stats">
           <div><div class="sv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.4l6.2-.9z"/></svg>128</div><div class="sl">Ulubione</div></div>
           <div><div class="sv"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="2.5" width="15" height="19" rx="3.5"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4" stroke="rgba(0,0,0,.4)" stroke-width="1.8" stroke-linecap="round"/></svg>12</div><div class="sl">Playlisty</div></div>
@@ -541,10 +545,10 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <div class="srow"><div class="frt"><div class="srt">Scena okna głównego</div><div class="srd">Obraz w siatce znaków, która pulsuje na rytm i reaguje na kursor. Matryca: okładka granego utworu. Profil: Twoje zdjęcie profilowe (bez zdjęcia: domyślny awatar). Poniższe opcje dotyczą obu.</div></div><div class="sg" id="sg-sc"><button data-v="profile">Profil</button><button data-v="matrix">Matryca</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Tryb nocny</div><div class="srd">Po dłuższym nieprzerwanym słuchaniu obraz powoli ciemnieje i zwalnia. Wraca do normy po kilku minutach przerwy.</div></div><button class="sw" role="switch" id="sw-night" aria-label="Tryb nocny" aria-checked="true"></button></div>
             <div class="srow" id="r-nmin"><div class="frt"><div class="srt">Kiedy zaczyna się ściemnianie</div><div class="srd">Ściemnianie zaczyna się po tym czasie i narasta przez kolejny taki sam odcinek, aż obraz jest o połowę ciemniejszy i wolniejszy.</div></div><div class="sg" id="sg-nmin"><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></div></div>
-            <div class="srow" id="r-msh"><div class="frt"><div class="srt">Kształt matrycy</div><div class="srd">Kółko i Equalizer są na środku okna. Zorza i Okładka na całą szerokość wypełniają całe okno.</div></div><div class="sg wr" id="sg-msh"><button data-v="circle">Kółko</button><button data-v="eq">Equalizer</button><button data-v="aurora">Zorza</button><button data-v="wide">Okładka na całą szerokość</button></div></div>
+            <div class="srow stk" id="r-msh"><div class="frt"><div class="srt">Kształt matrycy</div><div class="srd">Kółko, Equalizer i kształty z rytmem są na środku okna. Zorza i Okładka wypełniają całe okno.</div></div><div class="cards" id="sg-msh"><button data-v="circle"><b>Kółko</b><span>Klasyczne, na środku okna</span></button><button data-v="eq"><b>Equalizer</b><span>Słupki w rytm muzyki</span></button><button data-v="aurora"><b>Zorza</b><span>Wypełnia całe okno</span></button><button data-v="wide"><b>Okładka na całą szerokość</b><span>Obraz od krawędzi do krawędzi</span></button><button data-v="petals"><b>Płatki</b><span>Kwiat obraca się z każdym uderzeniem</span></button><button data-v="hex"><b>Sześciokąt</b><span>Z centrum wychodzą pierścienie</span></button><button data-v="orbit"><b>Orbity</b><span>Trzy satelity krążą w rytmie</span></button><button data-v="galaxy"><b>Galaktyka</b><span>Spiralne ramiona</span></button><button data-v="tiles"><b>Kafle</b><span>Kafelki wyskakują na uderzenie</span></button><button data-v="drops"><b>Krople</b><span>Łączące się, pulsujące krople</span></button></div></div>
             <div class="srow" id="r-zfx"><div class="frt"><div class="srt">Efekt zorzy</div><div class="srd">Zorza: klasyczne pasma. Rozproszona, Iskry i Pył to efekty z cząsteczkami. Mgławica to miękkie chmury.</div></div><div class="sg wr" id="sg-zfx"><button data-v="0">Zorza</button><button data-v="1">Rozproszona</button><button data-v="2">Iskry</button><button data-v="3">Pył</button><button data-v="5">Mgławica</button></div></div>
             <div class="srow" id="r-zpt"><div class="frt"><div class="srt">Cząsteczki</div><div class="srd">Losowo błyskające gwiazdy w tle zorzy, o różnej jasności. Wyłączone: znikają gwiazdy, a Rozproszona, Iskry i Pył pokazują zwykłą zorzę. Wybrany efekt się nie zmienia.</div></div><button class="sw" role="switch" id="sw-zpt" aria-label="Cząsteczki" aria-checked="true"></button></div>
-            <div class="srow" id="r-mfx"><div class="frt"><div class="srt">Efekt ożywienia obrazu</div><div class="srd">Jak obraz reaguje na rytm i kursor.</div></div><div class="sg wr" id="sg-mfx"><button data-v="0">Fale</button><button data-v="2">Rozsypka</button><button data-v="3">Ciecz</button><button data-v="5">Deszcz</button></div></div>
+            <div class="srow stk" id="r-mfx"><div class="frt"><div class="srt">Efekt ożywienia obrazu</div><div class="srd">Jak obraz reaguje na rytm. Wstrzymane do czasu nowych pomysłów, więc domyślnie wyłączone. Możesz wypróbować dowolny.</div></div><div class="cards" id="sg-mfx"><button data-v="99"><b>Brak</b><span>Bez efektu (domyślnie)</span></button><button data-v="10"><b>Puls</b><span>Obraz oddycha na stopę</span></button><button data-v="11"><b>Fala uderzeniowa</b><span>Pierścień od środka na każdy bit</span></button><button data-v="12"><b>Eksplozja</b><span>Znaki rozpryskują się na uderzenie</span></button><button data-v="13"><b>Ciecz</b><span>Obraz faluje mocniej na rytm</span></button><button data-v="14"><b>Glitch</b><span>Przesunięte pasma na bit i werbel</span></button><button data-v="15"><b>Aberracja</b><span>Rozszczepienie kolorów</span></button><button data-v="16"><b>Deszcz</b><span>Krople spadają na każdy bit</span></button><button data-v="17"><b>Skan</b><span>Radar obraca się co uderzenie</span></button><button data-v="18"><b>Mozaika</b><span>Pikselizacja na stopę</span></button></div></div>
             <div class="srow" id="r-mwv"><div class="frt"><div class="srt">Fala w rytm</div><div class="srd">Okręgi rozchodzące się od środka na uderzeniach rytmu. Działa tylko przy kształtach na środku (Kółko, Equalizer). Przy motywach na całą szerokość jest wyłączona.</div></div><button class="sw" role="switch" id="sw-mwv" aria-label="Fala w rytm" aria-checked="true"></button></div>
             <div class="srow"><div class="frt"><div class="srt">Kolory elementów</div><div class="srd" id="th-d"></div></div><div class="sg" id="sg-th"><button data-v="def">Domyślne</button><button data-v="simple">Simple</button><button data-v="custom">Custom</button><button data-v="track">Z utworu</button></div></div>
             <div class="srow" id="th-simple" hidden><div class="frt"><div class="srt">Kolor akcentu</div><div class="srd">Dotyczy przycisku odtwarzania, suwaków, przełączników i włączonych trybów. Ikony sterowania zostają neutralne.</div></div><div class="sws"><span id="th-pc" style="display:contents"></span><input type="color" class="cin" id="th-ci" aria-label="Własny kolor akcentu"></div></div>
@@ -640,8 +644,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var S = { np: true, dc: false, phys: 'light', particles: true, step: 5, started: false, i: 0, pos: 48, playing: false, vol: 0.7, muted: false, shuf: false, rep: false, que: false };
   var DC_ID = '', DC_ART = false;
   try { var sv0 = JSON.parse(localStorage.getItem('plr.social') || 'null'); if (sv0) { S.np = sv0.np !== false; S.dc = !!sv0.dc; DC_ID = typeof sv0.dcid === 'string' ? sv0.dcid.replace(/\D/g, '').slice(0, 25) : ''; DC_ART = !!sv0.dcart; } } catch (e) {}
-  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 0, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true };
-  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if ([0, 2, 3, 5].indexOf(ui0.mfx) >= 0) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; } } catch (e) {}
+  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true };
+  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; } } catch (e) {}
   function saveSoc() { try { localStorage.setItem('plr.social', JSON.stringify({ np: S.np, dc: S.dc, dcid: DC_ID, dcart: DC_ART })); } catch (e) {} }
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function coverBg(T) { var g = 'conic-gradient(from 200deg, ' + T.c[0] + ', ' + T.c[1] + ', ' + T.c[2] + ', ' + T.c[0] + ')'; return T.cover ? "url('" + T.cover + "') center/cover no-repeat, " + g : g; }
@@ -676,7 +680,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.6', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.7', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -762,8 +766,9 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var PAN = { prf: ['prf', 'buser'], lib: ['ovlib', 'blib'], set: ['ovset', 'bset'] };
   var fi = 0, ptrT = -1e9, openTs = 0, dAcc = 0, mtAcc = 0, lastFull = 0, tkS = -1, tkP = '';
   var CUS = { c: ['#4d3dd1', '#e0488f', '#f59e0b'], style: 'mass', ang: 135, speed: 1, blur: 16, grain: 0.17, sat: 1.2 };
-  var PF = { name: 'Albert', handle: 'albert', photo: '', orig: '', adj: null, pal: null, theme: 'auto', custom: null }, edOpen = false, cropOn = false, mspeed = 1;
-  try { var svd = JSON.parse(localStorage.getItem('plr.profile') || 'null'); if (svd) Object.assign(PF, svd); } catch (e) {}
+  function guestId() { var a = new Uint32Array(1); try { crypto.getRandomValues(a); } catch (e) { a[0] = Math.floor(Math.random() * 4294967296); } return 'guest' + String(1000 + a[0] % 9000); }
+  var PF = { name: 'Guest', handle: guestId(), photo: '', orig: '', adj: null, pal: null, theme: 'auto', custom: null }, edOpen = false, cropOn = false, mspeed = 1;
+  try { var svd = JSON.parse(localStorage.getItem('plr.profile') || 'null'); if (svd) Object.assign(PF, svd); else localStorage.setItem('plr.profile', JSON.stringify(PF)); } catch (e) {}
   PF.custom = Object.assign({}, CUS, PF.custom || {}); if (!PF.custom.c || PF.custom.c.length < 3) PF.custom.c = CUS.c.slice(); if (PF.theme === 'green') PF.theme = 'auto';
   function savePF() { try { localStorage.setItem('plr.profile', JSON.stringify(PF)); } catch (e) {} }
   function setImg(el, url) { if (url) { el.classList.add('hasimg'); el.style.background = 'url(' + url + ') center/cover no-repeat'; } else { el.classList.remove('hasimg'); el.style.background = ''; } }
@@ -914,6 +919,36 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   /* biblioteka (placeholder) */
 
   /* biblioteka: import z komputera, playlisty, prawdziwe odtwarzanie + analiza dźwięku */
+  /* silnik rytmu: trzy pasma (stopa / werbel / hi-hat), wykrywanie narastania energii z progiem adaptacyjnym.
+     Analizator jest PRZED kompresorem i głośnością, więc głośność ani limiter nie zmieniają wykrywania. */
+  var ra = null, rdat = null, RH = { k: 0, s: 0, h: 0, n: 0, ns: 0, nh: 0, a: 9, e: 0, kv: 0, iv: 0.5 };
+  var RB = [{ lo: 40, hi: 150, ref: 0.13, ev: 'k', cn: 'n', cv: 'k' }, { lo: 1500, hi: 4500, ref: 0.1, ev: 's', cn: 'ns' }, { lo: 6000, hi: 14000, ref: 0.1, ev: 'h', cn: 'nh' }].map(function (b) { b.pe = 0; b.m = 0; b.sd = 0.05; b.cool = 0; b.i0 = -1; b.i1 = 0; b.sm = 0; b.base = 0; return b; });
+  function rhHit(b, str) { RH[b.ev] = Math.max(RH[b.ev], str); RH[b.cn]++; if (b.ev === 'k') { if (RH.a > 0.25 && RH.a < 1.2) RH.iv += (RH.a - RH.iv) * 0.3; RH.a = 0; RH.kv = str; } }
+  function rhUpdate(dt) {
+    var j, b, sr = actx ? actx.sampleRate : 44100, nb = ra.frequencyBinCount, hz = sr / ra.fftSize, tot = 0, tn = 0;
+    ra.getFloatFrequencyData(rdat);
+    for (var q = 0; q < 3; q++) {
+      b = RB[q];
+      if (b.i0 < 0 || b.sr !== sr) { b.sr = sr; b.i0 = Math.max(1, Math.round(b.lo / hz)); b.i1 = Math.min(nb - 1, Math.max(b.i0, Math.round(b.hi / hz))); }
+      var sum = 0, c = 0; for (j = b.i0; j <= b.i1; j++) { var v = rdat[j]; if (v > -140) { sum += Math.pow(10, v / 20); } c++; }
+      var e = sum / Math.max(1, c) * 6; tot += e; tn++;
+      b.sm += (e - b.sm) * Math.min(1, dt * 12);          /* wolna obwiednia */
+      var fx = Math.max(0, e - b.pe); b.pe = e;           /* narastanie od ostatniej klatki */
+      var rel = fx;                                       /* narastanie energii pasma */
+      b.pk = Math.max(rel, (b.pk || 0) * Math.exp(-dt / 2.5));  /* niedawny szczyt narastania */
+      b.base += (e - b.base) * Math.min(1, dt * 0.8);
+      b.cool -= dt;
+      var thr = Math.max(0.4 * b.pk, 0.25 * b.base + 0.0006);
+      if (rel > thr && b.cool <= 0 && e > 0.004) { b.cool = q === 0 ? 0.17 : 0.1; rhHit(b, Math.min(1, 0.6 + 0.4 * rel / (b.pk + 1e-6))); }
+    }
+    RH.e = Math.min(1, tot * 0.9);
+  }
+  var rhT = 0, rhLast = 0;
+  function rhPump() { var n = performance.now(), dt = Math.min(0.1, (n - rhLast) / 1000); rhLast = n; if (ra && an && S.playing && !AU.paused && dt > 0.002) { rhUpdate(dt); rhLive = true; } }
+  var rhLive = false, rhSeen = 0;
+  function rhDecay(dt) { var f = Math.exp(-dt / 0.16); RH.k *= f; RH.s *= Math.exp(-dt / 0.12); RH.h *= Math.exp(-dt / 0.07); RH.a += dt; }
+  var rhSyn = 0;
+  function rhSynth(dt, t) { rhSyn += dt; if (rhSyn >= 0.48) { rhSyn -= 0.48; RH.k = 1; RH.n++; RH.a = 0; RH.kv = 0.9; if ((RH.n & 1) === 0) { RH.s = 0.8; RH.ns++; } } if (Math.sin(t * 25) > 0.9) { RH.h = Math.max(RH.h, 0.5); } }
   var bt = 0, agc = 0.2, avgN = 0.5, AU = $('au'), actx = null, an = null, fdat = null, curLoaded = null, idb = null, LIB = { tab: 'pl', open: null, pls: [] }, lastCur = null, dlgCb = null;
   try { var pj = JSON.parse(localStorage.getItem('plr.pls') || '[]'); if (Array.isArray(pj)) LIB.pls = pj; } catch (e) {}
   function savePls() { try { localStorage.setItem('plr.pls', JSON.stringify(LIB.pls)); } catch (e) { toast('Nie udało się zapisać playlist (brak miejsca w przeglądarce)'); } }
@@ -1176,7 +1211,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
         var AC = window.AudioContext || window.webkitAudioContext; actx = new AC();
         [DA, DB].forEach(function (d) { var s = actx.createMediaElementSource(d.el); d.l = actx.createBiquadFilter(); d.l.type = 'lowshelf'; d.l.frequency.value = 180; d.l.gain.value = 0; d.g = actx.createGain(); d.g.gain.value = d === DA ? 1 : 0; d.gv = d === DA ? 1 : 0; s.connect(d.l); d.l.connect(d.g); });
         var pv = null; EQF.forEach(function (f, i) { var bq = actx.createBiquadFilter(); bq.type = f[0]; bq.frequency.value = f[1]; bq.Q.value = f[2]; bq.gain.value = AUD.eq[i]; eqN.push(bq); if (pv) pv.connect(bq); pv = bq; });
-        DA.g.connect(eqN[0]); DB.g.connect(eqN[0]);
+        DA.g.connect(eqN[0]); DB.g.connect(eqN[0]); var tp = actx.createGain(); DA.g.connect(tp); DB.g.connect(tp); ra = actx.createAnalyser(); ra.fftSize = 2048; ra.smoothingTimeConstant = 0; tp.connect(ra); rdat = new Float32Array(ra.frequencyBinCount); var rz = actx.createGain(); rz.gain.value = 0; ra.connect(rz); rz.connect(actx.destination);
         var cp = actx.createDynamicsCompressor(); cp.threshold.value = -3; cp.knee.value = 0; cp.ratio.value = 20; cp.attack.value = 0.003; cp.release.value = 0.12; pv.connect(cp);
         mgN = actx.createGain(); mgN.gain.value = S.muted ? 0 : S.vol; mgV = mgN.gain.value; cp.connect(mgN); mgN.connect(actx.destination);
         an = actx.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.75; cp.connect(an); var zg = actx.createGain(); zg.gain.value = 0; an.connect(zg); zg.connect(actx.destination); fdat = new Uint8Array(an.frequencyBinCount);
@@ -1247,7 +1282,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (S.pos !== posAu && Math.abs(AU.currentTime - S.pos) > 0.5) { try { AU.currentTime = S.pos; } catch (e) {} posAu = S.pos; } else if (!AU.paused) { S.pos = AU.currentTime; posAu = S.pos; }
     if (S.playing && AU.paused && !AU.ended) { var pr = AU.play(); if (pr && pr.catch) pr.catch(function () { S.playing = false; render(); }); }
     else if (!S.playing && !AU.paused) AU.pause();
-    var lv = 0; bt = 0; if (an && S.playing && !AU.paused) { an.getByteFrequencyData(fdat); var mx = 0, i; for (i = 0; i < 8; i++) if (fdat[i] > mx) mx = fdat[i]; var raw = mx / 255; agc = Math.max(raw, agc * Math.pow(0.97, dt * 60), 0.12); lv = raw / agc; avgN += (lv - avgN) * Math.min(1, dt * 2.5); bt = Math.min(1, Math.max(0, lv - avgN - 0.03) * 3.4); }
+    var lv = 0; bt = 0; rhDecay(dt); if (an && S.playing && !AU.paused) { an.getByteFrequencyData(fdat); var mx = 0, i; for (i = 0; i < 8; i++) if (fdat[i] > mx) mx = fdat[i]; var raw = mx / 255; agc = Math.max(raw, agc * Math.pow(0.97, dt * 60), 0.12); lv = raw / agc; if (ra && !rhT) { rhLast = performance.now(); rhT = setInterval(rhPump, 10); } bt = RH.k; if (RH.n !== rhSeen) { rhSeen = RH.n; bt = 1; } }
     return lv;
   }
   function markCur() { var id = TR[S.i] && TR[S.i].id || null; if (id === lastCur) return; lastCur = id; Array.prototype.forEach.call(document.querySelectorAll('.tk'), function (e) { e.classList.toggle('cur', e.dataset.id === id); }); }
@@ -1426,7 +1461,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('fb2').addEventListener('click', function () { var v = parseFloat($('fa3').value); if (v) $('fa3').value = Math.round(v * 2 * 10) / 10; });
   $('fbh').addEventListener('click', function () { var v = parseFloat($('fa3').value); if (v) $('fa3').value = Math.round(v / 2 * 10) / 10; });
   audUi();
-  if (/[#&]test\b/.test(location.hash)) window.__t = { UI: UI, S: S, TR: TR, AUD: AUD, getXF: function () { return XF; }, getPLN: function () { return PLN; }, DC: function () { return DC; }, DO: function () { return DO; }, QU: function () { return QU; }, mixScore: mixScore, mixPlan: mixPlan, anPump: anPump };
+  if (/[#&]test\b/.test(location.hash)) window.__t = { UI: UI, S: S, TR: TR, AUD: AUD, getXF: function () { return XF; }, rh: function () { return { bt: RH.k, kn: RH.n, sn: RH.ns, hn: RH.nh, ks: RH.e }; }, getPLN: function () { return PLN; }, DC: function () { return DC; }, DO: function () { return DO; }, QU: function () { return QU; }, mixScore: mixScore, mixPlan: mixPlan, anPump: anPump };
   idbOpen(function () { kvGet('dir-tk', function (h) { if (h) { DIR.tk = h; flUi(); } }); kvGet('dir-cv', function (h) { if (h) { DIR.cv = h; flUi(); } }); idbAll(function (rs) { rs.sort(function (a, b) { return (a.at || 0) - (b.at || 0); }); rs.forEach(function (r) { if (r.blob) addTrack(r, r.blob); }); renderLib(); memLocal(); audUi(); setTimeout(anPump, 1500); }); });
   renderLib();
   /* skróty + ustawienia */
@@ -1524,7 +1559,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     document.addEventListener('pointermove', function (ev) { var r = app.getBoundingClientRect(); cur = { x: (ev.clientX - r.left) / scale, y: (ev.clientY - r.top) / scale }; });
     document.addEventListener('pointerleave', function () { cur = null; });
     document.addEventListener('pointermove', function () { ptrT = last; });
-    var buf = new Float32Array(12), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pk = 0, buf = new Float32Array(12), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(CW * scale * dpr); cv.height = Math.round(CH * scale * dpr); }
     function setReg(n) { REG = n; OY = REGS[n][0]; CH = REGS[n][1]; cv.style.top = OY + 'px'; cv.style.height = CH + 'px'; resize(); }
     /* układ: poziomy (przy dole) albo pionowy (przy lewej ścianie, gdy otwarta kolejka) */
@@ -1554,7 +1589,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
         s.ico.style.transform = 'translate(' + (s.x - s.hx).toFixed(2) + 'px,' + (s.y - s.hy).toFixed(2) + 'px) scale(' + s.s.toFixed(3) + ')';
       });
       pickReg(); if (!ok) return; var px = scale * dpr; gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(loc.uSize, CW, CH); gl.uniform1f(loc.uPx, px); gl.uniform1f(loc.uK, 96); gl.uniform1f(loc.uK2, 14); gl.uniform4fv(loc.uS, buf); gl.uniform3f(loc.uCol, 0.125, 0.129, 0.141); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(loc.uSize, CW, CH); gl.uniform1f(loc.uPx, px); gl.uniform1f(loc.uK, 96); gl.uniform1f(loc.uK2, 14); gl.uniform4fv(loc.uS, buf); pk += ((app.classList.contains('pan') ? 1 : 0) - pk) * Math.min(1, dt * 8); gl.uniform3f(loc.uCol, 0.125 + 0.15 * pk, 0.129 + 0.155 * pk, 0.141 + 0.17 * pk); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function calm() { var i, s0; for (i = 0; i < sh.length; i++) { s0 = sh[i]; if (s0.drag || s0.hover || s0.press || Math.abs(s0.vx) + Math.abs(s0.vy) + Math.abs(s0.vs) > 14) return false; if (cur && Math.hypot(cur.x - s0.hx, cur.y - s0.hy) < 340) return false; } return true; }
     return { calm: calm, resize: resize, frame: frame, setLayout: setLayout, sh: sh, ok: function () { return ok; } };
@@ -1586,9 +1621,9 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       S.started = true; if (lv < 0) { S.pos += dt; if (S.pos >= TR[S.i].d) next(true); }
       if (ts - lastFull > 500) { lastFull = ts; render(); } else { var Tq = TR[S.i], pq = (S.pos / Tq.d * 100).toFixed(2) + '%'; if (pq !== tkP) { tkP = pq; $('sf').style.width = pq; $('sk').style.left = pq; } var sq = Math.floor(S.pos); if (sq !== tkS) { tkS = sq; $('tl0').textContent = fmt(S.pos); } }
     }
-    var rl = lv >= 0 && an, target = S.playing ? (rl ? 0.5 + Math.min(1, lv * 1.7) * 0.7 : 1) : 0.25; energy += (target - energy) * Math.min(1, dt * (rl ? 10 : 3));
-    var beat = S.playing ? (rl ? bt : Math.pow(Math.max(0, Math.sin(t * 6.3)), 6) * 0.5 + Math.sin(t * 2.1) * 0.1) : 0;
-    if (window.__sim) { energy = window.__sim.e; beat = window.__sim.b; }
+    var rl = lv >= 0 && an && ra, target = S.playing ? (rl ? 0.5 + Math.min(1, lv * 1.7) * 0.7 : 1) : 0.25; energy += (target - energy) * Math.min(1, dt * (rl ? 10 : 3));
+    if (S.playing && !rl) rhSynth(dt, t); var beat = S.playing ? (rl ? bt : Math.pow(Math.max(0, Math.sin(t * 6.3)), 6) * 0.5 + Math.sin(t * 2.1) * 0.1) : 0;
+    if (window.__sim) { energy = window.__sim.e; beat = window.__sim.b; if (window.__sim.rh) Object.assign(RH, window.__sim.rh); }
     imTick(dt); var Tn = TR[S.i], covered = openId && ts - openTs > 800, idleScene = !S.playing && ts - ptrT > 2500 && IM.e === IM.t;
     mtAcc += dt;
     if (!covered && !(idleScene && (fi & 1))) { scFx(mtAcc, t, energy, beat, Tn); mtAcc = 0; }
@@ -1886,7 +1921,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' gl += vec3(1.) * exp(-max(din, 0.) / 2.2) * .5;\n' +
     ' vec3 col = mix(hole, gl, smoothstep(-aa, aa, din)); col *= 1. - .1 * pow(length(p / uSize * 2.), 2.6) * smoothstep(-2., 40., din); col += (hs(gl_FragCoord.xy) - .5) * .014; o = vec4(col, 1.); }';
   var FMAT = '#version 300 es\n' +
-    'precision highp float; out vec4 o; uniform vec2 uSize, uView; uniform float uPx, uT, uB, uE, uP, uMx, uFx, uSh, uAv, uSt, uVol, uDim, uWv[4]; uniform sampler2D uA, uBt; uniform vec3 uLa, uLb, uMs; uniform vec4 uR[8];\n' +
+    'precision highp float; out vec4 o; uniform vec2 uSize, uView; uniform float uPx, uT, uB, uE, uP, uMx, uFx, uSh, uAv, uSt, uVol, uDim, uWv[4]; uniform sampler2D uA, uBt; uniform vec3 uLa, uLb, uMs; uniform vec4 uR[8]; uniform vec4 uRh; uniform vec3 uRn;\n' +
     'float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n' +
     'float bx(vec2 q, vec2 b){ vec2 d = abs(q) - b; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }\n' +
     'float pls(vec2 q, float l){ return min(bx(q, vec2(l, .055)), bx(q, vec2(.055, l))); }\n' +
@@ -1896,6 +1931,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' vec2 p = vec2(gl_FragCoord.x / uPx, uSize.y - gl_FragCoord.y / uPx) - vec2(uSize.x * .5, uView.y * .5);\n' +
     ' vec2 cid = floor(p / CELL), cc = (cid + .5) * CELL, cu = p / CELL - cid - .5; float aa = .75 / (CELL * uPx), B = abs(uB);\n' +
     ' vec2 d = vec2(0.); float lit = 0.;\n' +
+    ' float rK = uRh.x, rS = uRh.y, rH = uRh.z, rn = uRn.x, rag = uRn.y, riv = max(.2, uRn.z), nb = rn + 1. - exp(-rag * 12.);\n' +
     ' for (int i = 0; i < 8; i++){ if (uR[i].w > 0.){ vec2 q = cc - uR[i].xy; float l = length(q) + 1e-3, x = l - uR[i].z * 760.; float w = uR[i].w * exp(-x * x / 24200.) * exp(-uR[i].z * 1.1); d += q / l * w * 26.; lit += w * .55; } }\n' +
     ' vec2 dm = cc - uMs.xy; float cg = exp(-dot(dm, dm) / 57800.); d -= dm * uMs.z * cg * .3; lit += uMs.z * cg * .35;\n' +
     ' d += vec2(sin(cc.y * .0045 + uT * .7), cos(cc.x * .0042 + uT * .6)) * (4. + 9. * uP);\n' +
@@ -1905,9 +1941,19 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' else if (fx == 3){ float a = 38. * (.35 + .9 * uE + .6 * B); d += a * vec2(sin(cc.y * .006 + uT * .9 + sin(cc.x * .004 + uT * .6) * 2.), cos(cc.x * .006 - uT * .8 + cos(cc.y * .005 + uT * .7) * 2.)); }\n' +
     ' else if (fx == 4){ float rs = floor(uT * 9.), rh = hs(vec2(cid.y, rs)), on = step(.92 - .3 * B, rh); d.x += on * (hs(vec2(cid.y, rs + 3.)) - .5) * (200. + 400. * B); }\n' +
     ' else if (fx == 5){ float cx = cid.x, spd = .25 + hs(vec2(cx, 1.)) * .55, tp = fract(uT * spd + hs(vec2(cx, 2.))), y01 = (cc.y + uView.y * .5) / uView.y, dist = fract(tp - y01), on = step(.62 - uE * .25, hs(vec2(cx, 3.))); lit += on * exp(-dist * 7.) * .75; }\n' +
+    ' else if (fx == 10){ float rr = length(cc); d += cc / (rr + 1.) * (rK * 120. + rS * 30.) * exp(-rr / 1300.); lit += rK * .6 * exp(-rr / 1000.) + rH * .08; }\n' +
+    ' else if (fx == 11){ float x = length(cc) - rag * 1500., f = exp(-x * x / 22000.) * exp(-rag * 1.1); d += cc / (length(cc) + 1.) * f * 90.; lit += f * 1.1; }\n' +
+    ' else if (fx == 12){ vec2 h2 = vec2(hs(cid + rn), hs(cid + rn + 7.3)) - .5; float ex = rK * rK; d += h2 * 420. * ex; lit += ex * .35 * hs(cid + 3.1 + rn) + rS * .08; }\n' +
+    ' else if (fx == 13){ float a = 14. + 70. * rK + 20. * rS; d += a * vec2(sin(cc.y * .006 + uT * .9 + nb * .8 + sin(cc.x * .004 + uT * .6) * 2.), cos(cc.x * .006 - uT * .8 - nb * .7 + cos(cc.y * .005 + uT * .7) * 2.)); lit += rK * .12; }\n' +
+    ' else if (fx == 14){ float rs = floor(uT * 14.), rh = hs(vec2(cid.y, rn + (rS > .2 ? rs : 0.))), on = step(.9 - .55 * max(rK, rS), rh); d.x += on * (hs(vec2(cid.y, rn + 3.)) - .5) * (120. + 700. * rK); lit += on * rK * .25; }\n' +
+    ' else if (fx == 15){ d += cc / (length(cc) + 1.) * rK * 24.; lit += rK * .1; }\n' +
+    ' else if (fx == 16){ float cx = cid.x, y01 = (cc.y + uView.y * .5) / uView.y, acc = 0.; for (int k = 0; k < 3; k++){ float fk = float(k), age = rag + fk * riv, on = step(.7, hs(vec2(cx, rn - fk + 5.))), head = age * (.9 + hs(vec2(cx, 9.)) * .6), dist = head - y01; acc += on * step(0., dist) * exp(-dist * 6.) * exp(-age * .55); } lit += acc * 1.4 * (.6 + .4 * rK); }\n' +
+    ' else if (fx == 17){ float an = atan(cc.y, cc.x), sa = nb * .7854, da = mod(sa - an + 3.1416, 6.2832) - 3.1416, sw = step(0., da) * exp(-da * 1.7) * smoothstep(1500., 200., length(cc)); lit += sw * 1.8 + rK * .25; d += cc / (length(cc) + 1.) * sw * 26.; }\n' +
+    ' else if (fx == 18){ lit += rK * .15 * hs(cid + rn); }\n' +
     ' vec2 sp = (cc + d) * (1. - .035 * uB), uv; float r = length(cc), Rc = 760. * (1. + .03 * uB), m, inb = 1.;\n' +
+    ' if (fx == 18){ float bl = CELL * (1. + floor(rK * 5.)); sp = (floor(sp / bl) + .5) * bl; }\n' +
     ' if (sh == 5){ float sx = (sp.x + uT * 24.) / SQ + .5; uv = vec2(1. - abs(1. - mod(sx, 2.)), .5 - sp.y / SQ); }\n' +
-    ' else if (sh == 7) uv = vec2(sp.x / uSize.x + .5, .5 - sp.y / uSize.x);\n' +
+    ' else if (sh == 7 || sh == 14) uv = vec2(sp.x / uSize.x + .5, .5 - sp.y / uSize.x);\n' +
     ' else { uv = vec2(sp.x / SQ + .5, .5 - sp.y / SQ); inb = sh == 6 ? 1. : step(0., uv.x) * step(uv.x, 1.) * step(0., uv.y) * step(uv.y, 1.); }\n' +
     ' if (sh == 0) m = smoothstep(Rc, Rc * .5, r);\n' +
     ' else if (sh == 1){ float an = atan(cc.y, cc.x), rr = length(cc - uMs.xy * .15 * uMs.z) / (1. + .14 * sin(an * 3. + uT * .8) + .09 * sin(an * 5. - uT * 1.1) + .06 * uB); m = smoothstep(Rc, Rc * .5, rr); }\n' +
@@ -1916,6 +1962,15 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' else if (sh == 4){ float bi = floor(cc.x / 60.), amp = clamp((.22 + .78 * vn(vec2(bi * .7, uT * 1.3)) * (.35 + uE * .9 + .25 * B)) * uVol, 0., 1.2), gap = step(.2, fract(cc.x / 60.)); m = (1. - smoothstep(Rc * .85 * amp - 30., Rc * .85 * amp + 30., abs(cc.y))) * gap * (1. - smoothstep(Rc * 1.1, Rc * 1.7, abs(cc.x))); }\n' +
     ' else if (sh == 5) m = smoothstep(uView.y * .5, uView.y * .5 - 220., abs(cc.y)) * (.4 + .6 * smoothstep(uSize.x * .5, 120., abs(cc.x)));\n' +
     ' else if (sh == 6) m = av > 0 ? smoothstep(uView.y * .5, uView.y * .5 - 90., abs(cc.y)) * smoothstep(uSize.x * .5, uSize.x * .5 - 90., abs(cc.x)) : smoothstep(uView.y * .5, uView.y * .2, abs(cc.y) + 60. * sin(cc.x * .003 + uT * .4));\n' +
+    ' else if (sh == 10){ float an = atan(cc.y, cc.x), rr = Rc * .84 * (.5 + .5 * pow(abs(cos(3. * (an - nb * .2618))), .8) * (.85 + .25 * rK)); m = smoothstep(rr, rr * .55, r); }\n' +
+    ' else if (sh == 11){ vec2 q = abs(cc); float hd = max(q.x * .866 + q.y * .5, q.y), rng = abs(hd - (Rc * .2 + rag * 700.)); m = max(smoothstep(Rc * .7 * (1. + .05 * rK), Rc * .4, hd), (1. - smoothstep(10., 60., rng)) * smoothstep(Rc * .7, Rc * .45, hd) * exp(-rag * 1.5)); }\n' +
+    ' else if (sh == 12){ float an = atan(cc.y, cc.x), rr = Rc * .8 * (.38 + .62 * pow(abs(cos(2.5 * (an - nb * .6283))), 2.2)); m = smoothstep(rr * (1. + .05 * rK), rr * .45, r); }\n' +
+    ' else if (sh == 13){ float ph2 = nb * .45, ox = Rc * (.12 + .5 * abs(sin(ph2 * .5))), oy = Rc * .1 * cos(ph2); m = smoothstep(Rc * .85, Rc * .5, r) * (1. - smoothstep(Rc * .72, Rc * .5, length(cc - vec2(ox, oy)))) * (1. + .25 * rK); m = clamp(m, 0., 1.); }\n' +
+    ' else if (sh == 14){ float y0 = (170. + 120. * rK) * sin(cc.x * .0032 + uT * .7 + nb * .5), wd = 120. + 90. * rK + 40. * rS; m = smoothstep(wd + 110., wd, abs(cc.y - y0)) * smoothstep(uSize.x * .5, uSize.x * .5 - 300., abs(cc.x)); }\n' +
+    ' else if (sh == 15){ float s0 = Rc * .72; m = smoothstep(s0 * .36, s0 * .2, r); for (int k = 0; k < 3; k++){ float ak = nb * 1.0472 + float(k) * 2.0944; vec2 sp2 = vec2(cos(ak), sin(ak)) * s0 * (.82 + .06 * rK); m = max(m, smoothstep(s0 * .2 * (1. + .5 * rK), s0 * .1, length(cc - sp2))); } m = max(m, (1. - smoothstep(6., 26., abs(r - s0 * .82))) * .35); }\n' +
+    ' else if (sh == 16){ float an = atan(cc.y, cc.x), arm = .5 + .5 * cos(2. * (an - r * .0065 + nb * .35)); m = clamp(smoothstep(Rc * .88, Rc * .3, r) * (.12 + .88 * pow(arm, 2.4)) * (1. + .3 * rK) + smoothstep(Rc * .25, 0., r) * .7, 0., 1.); }\n' +
+    ' else if (sh == 17){ vec2 tq = cc / 150., tc = floor(tq + .5), tf = fract(tq + .5) - .5; float on = step(.55, hs(tc + rn * 1.3)), sz = .3 + .16 * on * rK + .08 * rS; m = smoothstep(.04, -.04, bx(tf, vec2(sz))) * smoothstep(Rc * .85, Rc * .55, r) * (.45 + .55 * min(1., on * (.4 + rK))); }\n' +
+    ' else if (sh == 18){ float f = 0.; for (int k = 0; k < 5; k++){ float fk = float(k), ak = uT * (.5 + .13 * fk) + fk * 1.9 + nb * .12; vec2 pk = vec2(cos(ak), sin(ak * 1.3)) * Rc * (.3 + .04 * fk), dq = cc - pk; float rk = Rc * (.11 + .02 * fk) * (1. + .5 * rK); f += rk * rk / (dot(dq, dq) + 1.); } f += (Rc * .17) * (Rc * .17) * (1. + .4 * rK) / (r * r + 1.); m = smoothstep(.9, 1.5, f); }\n' +
     ' else m = smoothstep(uView.y * .5, uView.y * .5 - 260., abs(cc.y)) * smoothstep(uSize.x * .5, uSize.x * .5 - 300., abs(cc.x));\n' +
     ' float stv = 0.; float hh = hs(cid), tt = uMx * 1.7 - .35 * length(cc) / 800. - hh * .35, k = smoothstep(.4, .6, tt); vec3 lw = vec3(.299, .587, .114), ca, cb, col; float L;\n' +
     ' if (sh == 6){ float w1 = .5 + .5 * sin(cc.x * .0072 + uT * .9 + 2.2 * sin(cc.y * .0065 + uT * .5) + 1.4 * sin(cc.x * .0021 - uT * .3)), w2 = .5 + .5 * sin(cc.x * .0034 - uT * .5 + cc.y * .004); L = clamp(pow(w1, 1.6) * (.55 + .6 * w2) * (.75 + .45 * uE + .3 * B) * (.8 + .4 * sin(cc.x * .0013 + uT * .2)), 0., 1.);\n' +
@@ -1930,7 +1985,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' }\n' +
     ' col = mix(mix(texture(uA, vec2(.3, .3)).rgb, texture(uA, vec2(.7, .6)).rgb, w2), mix(texture(uBt, vec2(.3, .3)).rgb, texture(uBt, vec2(.7, .6)).rgb, w2), k); col = col * 1.2 + .04; if (av > 0){ vec2 uvc = vec2(.5) + .34 * vec2(cos(6.2832 * w2), sin(6.2832 * w2)); col = mix(texture(uA, uvc).rgb, texture(uBt, uvc).rgb, k) * 1.25 + .05; } if (uSt > .5){ float cyc = uT / (2.4 + 3.6 * hs(cid + 11.)) + hs(cid + 17.), sn = floor(cyc), sph = fract(cyc); float act = step(hs(cid + sn * 7.13 + 3.), .03 + .02 * B + .015 * uE); stv = act * (1. - exp(-sph * 30.)) * exp(-sph * 5.5) * (.3 + .6 * hs(cid + sn * 3.7 + 9.)); if (stv > L * m){ vec2 sc = vec2(.5) + .34 * vec2(cos(6.2832 * hs(cid + sn)), sin(6.2832 * hs(cid + sn))); col = mix(texture(uA, sc).rgb, texture(uBt, sc).rgb, k) * 1.2 + .12; } } }\n' +
     ' else {\n' +
-    '  if (fx == 4){ vec2 o2 = vec2(.012 + .03 * B, 0.); ca = vec3(texture(uA, uv + o2).r, texture(uA, uv).g, texture(uA, uv - o2).b); cb = vec3(texture(uBt, uv + o2).r, texture(uBt, uv).g, texture(uBt, uv - o2).b); }\n' +
+    '  if (fx == 4 || fx == 15){ vec2 o2 = fx == 15 ? vec2(.008 + .09 * rK, .03 * rK * sin(nb)) : vec2(.012 + .03 * B, 0.); ca = vec3(texture(uA, uv + o2).r, texture(uA, uv).g, texture(uA, uv - o2).b); cb = vec3(texture(uBt, uv + o2).r, texture(uBt, uv).g, texture(uBt, uv - o2).b); }\n' +
     '  else { ca = texture(uA, uv).rgb; cb = texture(uBt, uv).rgb; }\n' +
     '  col = mix(ca, cb, k); float la = pow(clamp((dot(ca, lw) - uLa.x) / (uLa.y - uLa.x), 0., 1.), uLa.z), lb = pow(clamp((dot(cb, lw) - uLb.x) / (uLb.y - uLb.x), 0., 1.), uLb.z); L = mix(la, lb, k);\n' +
     ' }\n' +
@@ -1995,7 +2050,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     } else if (name === 'matrix') {
       var M = SCN.g, rq = new Float32Array(32), j;
       for (j = 0; j < 8; j++) { var rr = M.rp[j]; if (rr) { rq[j * 4] = rr.x; rq[j * 4 + 1] = rr.y; rq[j * 4 + 2] = M.t - rr.t0; rq[j * 4 + 3] = (M.t - rr.t0 < 3.4) ? rr.a : 0; } }
-      gl.uniform2f(u(name, 'uSize'), MW * qw, 1564); gl.uniform2f(u(name, 'uView'), MW * qw, IM.mh); gl.uniform1f(u(name, 'uFx'), SCN.fx); gl.uniform1f(u(name, 'uSh'), SCN.sh);
+      gl.uniform2f(u(name, 'uSize'), MW * qw, 1564); gl.uniform2f(u(name, 'uView'), MW * qw, IM.mh); gl.uniform4f(u(name, 'uRh'), RH.k, RH.s, RH.h, 0); gl.uniform3f(u(name, 'uRn'), RH.n % 4096, Math.min(RH.a, 8), RH.iv); gl.uniform1f(u(name, 'uFx'), SCN.fx); gl.uniform1f(u(name, 'uSh'), SCN.sh);
       gl.uniform1fv(u(name, 'uWv'), new Float32Array(waveOn() ? SCN.wv : [-1, -1, -1, -1])); gl.uniform1f(u(name, 'uB'), SCN.mk.k); gl.uniform1f(u(name, 'uAv'), SCN.av || 0); gl.uniform1f(u(name, 'uSt'), SCN.st ? 1 : 0); gl.uniform1f(u(name, 'uVol'), SCN.vn); gl.uniform1f(u(name, 'uDim'), SCN.dim); gl.uniform1f(u(name, 'uT'), SCN.ph); gl.uniform1f(u(name, 'uE'), clamp(energy - 0.3, 0, 1) * SCN.pl); gl.uniform1f(u(name, 'uP'), SCN.pl);
       gl.uniform4fv(u(name, 'uR'), rq); gl.uniform3f(u(name, 'uMs'), M.dx, M.dy, M.ds);
       gl.uniform1f(u(name, 'uMx'), SCN.mixT); gl.uniform3f(u(name, 'uLa'), SCN.lv[0][0], SCN.lv[0][1], SCN.lv[0][2]); gl.uniform3f(u(name, 'uLb'), SCN.lv[1][0], SCN.lv[1][1], SCN.lv[1][2]); gl.uniform1i(u(name, 'uA'), 0); gl.uniform1i(u(name, 'uBt'), 1);
@@ -2113,10 +2168,10 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     }
   }
   SCN.mk = { k: 0, v: 0, pb: 0 }; SCN.fx = 0; SCN.sh = 0; SCN.wv = [-1, -1, -1, -1]; SCN.wn = 0; SCN.vf = 0.8; SCN.vn = 1; SCN.dim = 1; var NT = { t: 0, r: 0, k: 0 };
-  var SHMAP = { circle: 0, eq: 4, aurora: 6, wide: 7 };
+  var SHMAP = { circle: 0, eq: 4, aurora: 6, wide: 7, petals: 10, hex: 11, star: 12, moon: 13, ribbon: 14, orbit: 15, galaxy: 16, tiles: 17, drops: 18 };
   function waveOn() { return UI.mwave && (UI.mshape === 'circle' || UI.mshape === 'eq'); }
   function matFx(dt, t, energy, beat) {
-    var G = SCN.g, K = SCN.mk, kick = S.playing && beat > 0.5 && K.pb <= 0.5; K.pb = beat; G.t += dt;
+    var G = SCN.g, K = SCN.mk, kick = S.playing && (beat > 0.5 && K.pb <= 0.5 || RH.n !== K.pn); K.pb = beat; K.pn = RH.n; G.t += dt;
     if (G.pin) { var mv = Math.hypot(G.mx - G.lx, G.my - G.ly); if (mv > 90) { ripple(G.mx, G.my, clamp(mv / 300, 0.3, 0.9)); G.lx = G.mx; G.ly = G.my; } }
     G.dx += (G.mx - G.dx) * Math.min(1, dt * 12); G.dy += (G.my - G.dy) * Math.min(1, dt * 12); G.ds += ((G.pin ? 1 : 0) - G.ds) * Math.min(1, dt * 5);
     for (var wi = 0; wi < 4; wi++) { if (SCN.wv[wi] >= 0) { SCN.wv[wi] += dt; if (SCN.wv[wi] > 3.5) SCN.wv[wi] = -1; } }
