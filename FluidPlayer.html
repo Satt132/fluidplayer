@@ -38,7 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* scena: biały pokój z płytą na stojaku */
 #room { position: absolute; inset: 0; overflow: hidden; border-radius: 30px; pointer-events: none; }
 #main:not([data-sc=room]) #room { display: none; } #main:not([data-sc=dark]) #stage, #main:not([data-sc=dark]) #fx { display: none; }
-#main:not([data-sc=matrix]) #glc { display: none; } #main:not([data-sc=glass]) #scg { display: none; } #main:not([data-sc=water]) #scw, #main:not([data-sc=tiles]) #sct, #main:not([data-sc=poster]) #scp { display: none; }
+#main:not([data-sc=matrix]) #glc, #main:not([data-sc=matrix]) #tlc, #main[data-mask=tiles] #glc, #main[data-mask=off] #glc, #main:not([data-mask=tiles]):not([data-mask=off]) #tlc { display: none; } #main:not([data-sc=glass]) #scg { display: none; } #main:not([data-sc=water]) #scw, #main:not([data-sc=tiles]) #sct, #main:not([data-sc=poster]) #scp { display: none; }
 .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
 #rlight { position: absolute; inset: 0; background: #f6f5f2; isolation: isolate; }
 #rlight i { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0; }
@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 #gtm { top: 772px; font-size: 30px; line-height: 38px; color: #9a9da6; font-variant-numeric: tabular-nums; }
 
 /* sceny: woda, kafelki, plakat */
-#glc { position: absolute; left: 0; top: 0; width: 2792px; height: 1564px; border-radius: 30px; pointer-events: none; }
+#glc, #tlc { position: absolute; left: 0; top: 0; width: 2792px; height: 1564px; border-radius: 30px; pointer-events: none; }
 #scw, #sct, #scp { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; pointer-events: none; }
 #wcard { position: absolute; left: 50%; top: 150px; width: 640px; margin-left: -320px; color: #fff; text-align: center; pointer-events: auto; }
 #wcov { width: 580px; height: 580px; margin: 0 auto; border-radius: 46px; box-shadow: 0 56px 110px rgba(0,0,0,.5), 0 16px 34px rgba(0,0,0,.34); }
@@ -406,7 +406,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   <div id="drag" aria-hidden="true"></div>
   <section class="isl" id="main" aria-label="Główne okno">
     <canvas id="fx" aria-hidden="true"></canvas>
-    <canvas id="glc" aria-hidden="true"></canvas>
+    <canvas id="glc" aria-hidden="true"></canvas><canvas id="tlc" aria-hidden="true"></canvas>
     <button id="scbtn" aria-label="Zmień scenę: Profil albo Matryca" title="Scena: Profil / Matryca"><i id="scb-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-5.6 7-5.6s6.2 1.6 7 5.6"/></svg></i><i id="scb-m"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" opacity=".5"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1" opacity=".5"/></svg></i></button>
     <div id="scg"><div id="gtile"><div id="gcov"></div><div id="gti"></div><div id="ga"></div><div class="mono" id="gtm"></div></div></div>
     <div id="scw"><div id="wcard"><div id="wcov"></div><div id="wti"></div><div id="wa"></div><div id="wsk"><div id="wsf"></div></div><div id="wtm" class="mono"><span id="wt0"></span><span id="wt1"></span></div><div id="wct"><button id="wsh" aria-label="Losowo"></button><button id="wpr" aria-label="Poprzedni"></button><button id="wpl" aria-label="Odtwarzaj"></button><button id="wnx" aria-label="Następny"></button><button id="wrp" aria-label="Powtarzaj"></button></div></div></div>
@@ -545,6 +545,11 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <div class="srow"><div class="frt"><div class="srt">Scena okna głównego</div><div class="srd">Obraz w siatce znaków, która pulsuje na rytm i reaguje na kursor. Matryca: okładka granego utworu. Profil: Twoje zdjęcie profilowe (bez zdjęcia: domyślny awatar). Poniższe opcje dotyczą obu.</div></div><div class="sg" id="sg-sc"><button data-v="profile">Profil</button><button data-v="matrix">Matryca</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Tryb nocny</div><div class="srd">Po dłuższym nieprzerwanym słuchaniu obraz powoli ciemnieje i zwalnia. Wraca do normy po kilku minutach przerwy.</div></div><button class="sw" role="switch" id="sw-night" aria-label="Tryb nocny" aria-checked="true"></button></div>
             <div class="srow" id="r-nmin"><div class="frt"><div class="srt">Kiedy zaczyna się ściemnianie</div><div class="srd">Ściemnianie zaczyna się po tym czasie i narasta przez kolejny taki sam odcinek, aż obraz jest o połowę ciemniejszy i wolniejszy.</div></div><div class="sg" id="sg-nmin"><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></div></div>
+            <div class="srow stk" id="r-mask"><div class="frt"><div class="srt">Maska</div><div class="srd">Jak okładka jest pokazana w oknie głównym. Każda maska ma własne ustawienia poniżej.</div></div><div class="cards" id="sg-mask"><button data-v="pixel"><b>Pikselowa</b><span>Matryca znaków (domyślna)</span></button><button data-v="tiles"><b>Kafelkowa</b><span>Szklane kafelki ze sprężystą fizyką</span></button><button data-v="off"><b>Wyłączona</b><span>Sama okładka, bez maski</span></button></div></div>
+            <div class="srow" id="r-tgr"><div class="frt"><div class="srt">Siatka kafelków</div><div class="srd">Liczba kafelków w rzędzie.</div></div><div class="sg wr" id="sg-tgr"><button data-v="4">4×4</button><button data-v="5">5×5</button><button data-v="6">6×6</button><button data-v="7">7×7</button></div></div>
+            <div class="srow" id="r-tpal"><div class="frt"><div class="srt">Kolory kafelków</div><div class="srd">„Z okładki” bierze kolor każdego kafelka z okładki utworu.</div></div><div class="sg wr" id="sg-tpal"><button data-v="cover">Z okładki</button><button data-v="lime">Limonka</button><button data-v="ice">Lód</button><button data-v="rose">Róż</button><button data-v="sun">Słońce</button></div></div>
+            <div class="srow" id="r-tk"><div class="frt"><div class="srt">Sprężystość</div><div class="srd">Jak szybko kafelki wracają po uderzeniu.</div></div><div class="sg wr" id="sg-tk"><button data-v="0.7">Miękka</button><button data-v="1">Normalna</button><button data-v="1.5">Sztywna</button></div></div>
+            <div class="srow" id="r-tw"><div class="frt"><div class="srt">Fale w siatce</div><div class="srd">Jak mocno uderzenie rozchodzi się na sąsiednie kafelki.</div></div><div class="sg wr" id="sg-tw"><button data-v="0.5">Słabe</button><button data-v="1">Normalne</button><button data-v="1.7">Mocne</button></div></div>
             <div class="srow stk" id="r-msh"><div class="frt"><div class="srt">Kształt matrycy</div><div class="srd">Kółko, Equalizer i kształty z rytmem są na środku okna. Zorza i Okładka wypełniają całe okno.</div></div><div class="cards" id="sg-msh"><button data-v="circle"><b>Kółko</b><span>Klasyczne, na środku okna</span></button><button data-v="eq"><b>Equalizer</b><span>Słupki w rytm muzyki</span></button><button data-v="aurora"><b>Zorza</b><span>Wypełnia całe okno</span></button><button data-v="wide"><b>Okładka na całą szerokość</b><span>Obraz od krawędzi do krawędzi</span></button><button data-v="petals"><b>Płatki</b><span>Kwiat obraca się z każdym uderzeniem</span></button><button data-v="hex"><b>Sześciokąt</b><span>Z centrum wychodzą pierścienie</span></button><button data-v="orbit"><b>Orbity</b><span>Trzy satelity krążą w rytmie</span></button><button data-v="galaxy"><b>Galaktyka</b><span>Spiralne ramiona</span></button><button data-v="tiles"><b>Kafle</b><span>Kafelki wyskakują na uderzenie</span></button><button data-v="drops"><b>Krople</b><span>Łączące się, pulsujące krople</span></button></div></div>
             <div class="srow" id="r-zfx"><div class="frt"><div class="srt">Efekt zorzy</div><div class="srd">Zorza: klasyczne pasma. Rozproszona, Iskry i Pył to efekty z cząsteczkami. Mgławica to miękkie chmury.</div></div><div class="sg wr" id="sg-zfx"><button data-v="0">Zorza</button><button data-v="1">Rozproszona</button><button data-v="2">Iskry</button><button data-v="3">Pył</button><button data-v="5">Mgławica</button></div></div>
             <div class="srow" id="r-zpt"><div class="frt"><div class="srt">Cząsteczki</div><div class="srd">Losowo błyskające gwiazdy w tle zorzy, o różnej jasności. Wyłączone: znikają gwiazdy, a Rozproszona, Iskry i Pył pokazują zwykłą zorzę. Wybrany efekt się nie zmienia.</div></div><button class="sw" role="switch" id="sw-zpt" aria-label="Cząsteczki" aria-checked="true"></button></div>
@@ -644,8 +649,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var S = { np: true, dc: false, phys: 'light', particles: true, step: 5, started: false, i: 0, pos: 48, playing: false, vol: 0.7, muted: false, shuf: false, rep: false, que: false };
   var DC_ID = '', DC_ART = false;
   try { var sv0 = JSON.parse(localStorage.getItem('plr.social') || 'null'); if (sv0) { S.np = sv0.np !== false; S.dc = !!sv0.dc; DC_ID = typeof sv0.dcid === 'string' ? sv0.dcid.replace(/\D/g, '').slice(0, 25) : ''; DC_ART = !!sv0.dcart; } } catch (e) {}
-  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true };
-  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; } } catch (e) {}
+  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mask: 'pixel', tn: 5, tp: 'cover', tk: 1, tw: 1, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true };
+  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; if (['pixel', 'tiles', 'off'].indexOf(ui0.mask) >= 0) UI.mask = ui0.mask; if ([4, 5, 6, 7].indexOf(ui0.tn) >= 0) UI.tn = ui0.tn; if (['cover', 'lime', 'ice', 'rose', 'sun'].indexOf(ui0.tp) >= 0) UI.tp = ui0.tp; if ([0.7, 1, 1.5].indexOf(ui0.tk) >= 0) UI.tk = ui0.tk; if ([0.5, 1, 1.7].indexOf(ui0.tw) >= 0) UI.tw = ui0.tw; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; } } catch (e) {}
   function saveSoc() { try { localStorage.setItem('plr.social', JSON.stringify({ np: S.np, dc: S.dc, dcid: DC_ID, dcart: DC_ART })); } catch (e) {} }
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function coverBg(T) { var g = 'conic-gradient(from 200deg, ' + T.c[0] + ', ' + T.c[1] + ', ' + T.c[2] + ', ' + T.c[0] + ')'; return T.cover ? "url('" + T.cover + "') center/cover no-repeat, " + g : g; }
@@ -680,7 +685,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.7', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.8', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -1998,7 +2003,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' vec3 gc = col * (.55 + .95 * Li) * mix(.6, 1., smoothstep(0., .2, Li)); gc = mix(gc, vec3(1.), .22 * smoothstep(.75, 1., Li));\n' +
     ' vec3 bg = vec3(.062, .066, .076) + col * Li * .06 * m; o = vec4((bg + gc * cov) * uDim, 1.);\n' +
     '}\n';
-  function glcResize() { var cv = $('glc'); if (!cv) return; var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(MW * scale * d); cv.height = Math.round(1564 * scale * d); }
+  function glcResize() { var cv = $('glc'); if (!cv) return; var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(MW * scale * d); cv.height = Math.round(1564 * scale * d); var t2 = $('tlc'); if (t2) { t2.width = cv.width; t2.height = cv.height; } }
   function glMake(name, fs) {
     var gl = SCN.gl; if (SCN.pr[name]) return SCN.pr[name];
     function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
@@ -2178,6 +2183,82 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (kick) { K.v += 5.5; ripple(0, 0, 0.8); if (waveOn()) SCN.wv[SCN.wn++ % 4] = 0; }
     K.v += (-70 * K.k - 7 * K.v) * dt; K.k += K.v * dt;
   }
+  /* maska kafelkowa: szklane kafelki, sprężyny sprzężone z sąsiadami, światło z masą, rytm z RH */
+  var TPAL = { lime: { hot: [205, 232, 20], mid: [70, 176, 50], glow: [80, 190, 40] }, ice: { hot: [120, 230, 255], mid: [50, 130, 220], glow: [60, 140, 230] }, rose: { hot: [255, 190, 90], mid: [225, 70, 140], glow: [230, 80, 150] }, sun: { hot: [255, 236, 90], mid: [245, 150, 40], glow: [245, 160, 50] } };
+  var TL = { n: 0, t: [], col: [], tgt: [], L: { x: 0.5, y: 0.5, vx: 0, vy: 0 }, px: 0, py: 0, on: false, press: false, T: 0, acc: 0, seen: [0, 0, 0], ck: 0, cvs: null, grain: null, dm: '', bk: 0 };
+  function tlBuild(n) { TL.n = n; TL.t = []; TL.col = []; TL.tgt = []; for (var i = 0; i < n * n; i++) { TL.t.push({ z: 0, vz: 0, h: 0, vh: 0, sp: 0, tx: 0, ty: 0, vtx: 0, vty: 0 }); TL.col.push([120, 120, 130]); TL.tgt.push([120, 120, 130]); } TL.ck = 0; }
+  function tlMix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function tlRgb(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+  function tlSs(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+  function tlKick(s) { var c = (TL.n - 1) / 2, n = TL.n; TL.t.forEach(function (t, i) { var d = Math.hypot(i % n - c, ((i / n) | 0) - c); t.vz += s * 9 / (1 + d * 0.9); t.vh += s * 0.9 / (1 + d * 0.6); }); }
+  function tlSnare() { for (var q = 0; q < 3; q++) { var t = TL.t[(Math.random() * TL.t.length) | 0]; t.vz -= 5; t.vh += 3.2; } }
+  function tlHat() { var t = TL.t[(Math.random() * TL.t.length) | 0]; t.sp = 1; t.vh += 1.6; }
+  function tlGeom() { var w = MW * qw, side = Math.max(300, Math.min(IM.mh - 110, w - 110, 1240)); return { w: w, cx: w / 2, cy: IM.mh / 2, side: side, cell: side / TL.n }; }
+  (function () {
+    var mn = $('main');
+    function setP(ev) { var r = mn.getBoundingClientRect(); TL.px = (ev.clientX - r.left) / scale; TL.py = (ev.clientY - r.top) / scale; }
+    mn.addEventListener('pointermove', function (ev) { setP(ev); TL.on = true; });
+    mn.addEventListener('pointerleave', function () { TL.on = false; TL.press = false; });
+    mn.addEventListener('pointerdown', function (ev) {
+      if (UI.mask !== 'tiles' || ev.target.closest('button') || !TL.n) return; setP(ev); TL.press = true; var g = tlGeom(), n = TL.n, gx = (TL.px - (g.cx - g.side / 2)) / g.cell - 0.5, gy = (TL.py - (g.cy - g.side / 2)) / g.cell - 0.5;
+      TL.t.forEach(function (t, i) { var d = Math.hypot(i % n - gx, ((i / n) | 0) - gy); t.vz -= 12 * Math.exp(-d * d / 1.1); });
+    });
+    mn.addEventListener('pointerup', function () { TL.press = false; });
+  })();
+  function tlColors() {
+    if (!SCN.cv) return; var n = TL.n, c = TL.cvs || (TL.cvs = document.createElement('canvas')); c.width = c.height = n; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(SCN.cv, 0, 0, n, n); var d = x.getImageData(0, 0, n, n).data, i;
+    for (i = 0; i < n * n; i++) { var r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], m = (r + g + b) / 3; TL.tgt[i] = [clamp(m + (r - m) * 1.35, 0, 255), clamp(m + (g - m) * 1.35, 0, 255), clamp(m + (b - m) * 1.35, 0, 255)]; }
+  }
+  function tlPhys(h, g) {
+    var n = TL.n, ks = 60 * UI.tk, kc = 40 * UI.tw, L = TL.L, tx, ty, i, x, y, t, sum, c;
+    if (TL.on) { tx = (TL.px - (g.cx - g.side / 2)) / g.side; ty = (TL.py - (g.cy - g.side / 2)) / g.side; } else { tx = 0.5 + 0.30 * Math.sin(TL.T * 0.55) + 0.08 * Math.sin(TL.T * 1.7); ty = 0.5 + 0.26 * Math.sin(TL.T * 0.43 + 1.2) + 0.08 * Math.cos(TL.T * 1.3); }
+    L.vx += ((tx - L.x) * 38 - L.vx * 9) * h; L.vy += ((ty - L.y) * 38 - L.vy * 9) * h; L.x += L.vx * h; L.y += L.vy * h;
+    var gx0 = L.x * n - 0.5, gy0 = L.y * n - 0.5, sig = 1.15 + 0.5 * RH.k, press = TL.press && TL.on;
+    for (i = 0; i < n * n; i++) {
+      t = TL.t[i]; x = i % n; y = (i / n) | 0; sum = 0; c = 0;
+      if (x > 0) { sum += TL.t[i - 1].z; c++; } if (x < n - 1) { sum += TL.t[i + 1].z; c++; } if (y > 0) { sum += TL.t[i - n].z; c++; } if (y < n - 1) { sum += TL.t[i + n].z; c++; }
+      var d2 = (x - gx0) * (x - gx0) + (y - gy0) * (y - gy0), th = Math.exp(-d2 / (sig * sig)), tz = th * 0.55 - (press ? th * 0.5 : 0);
+      t.vz += (-ks * (t.z - tz) - 5.2 * t.vz + kc * (sum - c * t.z) / Math.max(1, c)) * h;
+      t.vh += (-22 * (t.h - th) - 6.5 * t.vh) * h;
+      var ax = (gx0 - x) * 0.012 * th, ay = (gy0 - y) * 0.012 * th; t.vtx += (-80 * (t.tx - ax) - 9 * t.vtx) * h; t.vty += (-80 * (t.ty - ay) - 9 * t.vty) * h; t.sp = Math.max(0, t.sp - h * 4);
+    }
+    for (i = 0; i < n * n; i++) { t = TL.t[i]; t.z = clamp(t.z + t.vz * h, -1.2, 1.6); t.h += t.vh * h; t.tx += t.vtx * h; t.ty += t.vty * h; }
+  }
+  function tlRR(x, p, y, w, h, r) { x.beginPath(); x.moveTo(p + r, y); x.arcTo(p + w, y, p + w, y + h, r); x.arcTo(p + w, y + h, p, y + h, r); x.arcTo(p, y + h, p, y, r); x.arcTo(p, y, p + w, y, r); x.closePath(); }
+  function tlFx(dt, T) {
+    var cv = $('tlc'), x = cv.getContext('2d'); if (glEnsure()) { lightCols(dt, T); coverTexSync(T); }
+    if (!TL.n || TL.n !== UI.tn) tlBuild(UI.tn);
+    var k = cv.width / MW, g = tlGeom(), n = TL.n, i, t;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(k, 0, 0, k, 0, 0);
+    if (UI.mask === 'off') {
+      var s = g.side * 0.86 * (1 + RH.k * 0.012 * SCN.vn), px = g.cx - s / 2, py = g.cy - s / 2; x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; x.shadowOffsetY = 24; tlRR(x, px, py, s, s, s * 0.09); x.fillStyle = '#222'; x.fill(); x.restore();
+      x.save(); tlRR(x, px, py, s, s, s * 0.09); x.clip(); if (SCN.cv) x.drawImage(SCN.cv, px, py, s, s); x.restore(); return;
+    }
+    var kn = RH.n, ks = RH.ns, kh = RH.nh, sm = S.playing ? 1 : 0;
+    if (TL.seen[0] !== kn) { if (sm) tlKick(SCN.vn); TL.seen[0] = kn; } if (TL.seen[1] !== ks) { if (sm) tlSnare(); TL.seen[1] = ks; } if (TL.seen[2] !== kh) { if (sm) tlHat(); TL.seen[2] = kh; }
+    TL.T += dt; TL.acc += Math.min(dt, 0.05); while (TL.acc >= 1 / 240) { tlPhys(1 / 240, g); TL.acc -= 1 / 240; }
+    TL.ck -= dt; if (TL.ck <= 0) { TL.ck = 0.4; tlColors(); }
+    var pal = UI.tp === 'cover' ? null : TPAL[UI.tp], cell = g.cell, gap = cell * 0.055, ox = g.cx - g.side / 2, oy = g.cy - g.side / 2, tf = Math.min(1, dt * 3);
+    for (i = 0; i < n * n; i++) { var cc = TL.col[i], tg = TL.tgt[i]; cc[0] += (tg[0] - cc[0]) * tf; cc[1] += (tg[1] - cc[1]) * tf; cc[2] += (tg[2] - cc[2]) * tf; }
+    if (!TL.grain) { var gc = document.createElement('canvas'); gc.width = gc.height = 128; var gx = gc.getContext('2d'), gd = gx.createImageData(128, 128); for (i = 0; i < gd.data.length; i += 4) { var v = Math.random() * 255; gd.data[i] = gd.data[i + 1] = gd.data[i + 2] = v; gd.data[i + 3] = 16; } gx.putImageData(gd, 0, 0); TL.grain = x.createPattern(gc, 'repeat'); }
+    function pc(i) { if (pal) return { hot: pal.hot, mid: pal.mid, glow: pal.glow }; var c = TL.col[i]; return { hot: tlMix(c, [255, 250, 190], 0.5), mid: c, glow: c }; }
+    x.globalCompositeOperation = 'lighter';
+    for (i = 0; i < n * n; i++) { t = TL.t[i]; var hh = clamp(t.h, 0, 1.2); if (hh < 0.03) continue; var cx = ox + (i % n + 0.5) * cell, cy = oy + (((i / n) | 0) + 0.5) * cell + cell * 0.12, P = pc(i), gcol = tlMix(P.glow, P.hot, tlSs(0.6, 1, hh)), gr = x.createRadialGradient(cx, cy, 0, cx, cy, cell * 1.5); gr.addColorStop(0, tlRgb(gcol, 0.34 * hh)); gr.addColorStop(1, tlRgb(gcol, 0)); x.fillStyle = gr; x.fillRect(cx - cell * 1.6, cy - cell * 1.6, cell * 3.2, cell * 3.2); }
+    x.globalCompositeOperation = 'source-over';
+    var order = []; for (i = 0; i < n * n; i++) order.push(i); order.sort(function (a, b) { return TL.t[a].z - TL.t[b].z; });
+    order.forEach(function (q) {
+      t = TL.t[q]; var gx2 = q % n, gy2 = (q / n) | 0, z = t.z, hh = clamp(t.h, 0, 1.15), P = pc(q), cool = [236, 241, 240];
+      var sc = 1 + z * 0.085, cx = ox + (gx2 + 0.5) * cell + t.tx * cell * 3, cy = oy + (gy2 + 0.5) * cell + t.ty * cell * 3 - z * cell * 0.04, s = (cell - gap) * sc, r = s * 0.2;
+      cool = tlMix(cool, P.mid, 0.16); var col = tlMix(cool, P.mid, tlSs(0.08, 0.55, hh)); col = tlMix(col, P.hot, clamp(tlSs(0.62, 1.02, hh) + t.sp * 0.5, 0, 1)); var a = 0.11 + 0.81 * tlSs(0.05, 0.7, hh), up = Math.max(0, z);
+      x.save(); x.shadowColor = 'rgba(0,0,0,' + (0.3 + 0.2 * up) + ')'; x.shadowBlur = cell * (0.14 + 0.3 * up); x.shadowOffsetY = cell * (0.05 + 0.12 * up); tlRR(x, cx - s / 2, cy - s / 2, s, s, r);
+      var fg = x.createLinearGradient(cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2); fg.addColorStop(0, tlRgb(tlMix(col, [255, 255, 255], 0.35), a)); fg.addColorStop(0.55, tlRgb(col, a)); fg.addColorStop(1, tlRgb(tlMix(col, [0, 0, 0], 0.14 + 0.1 * hh), a)); x.fillStyle = fg; x.fill(); x.restore();
+      x.save(); tlRR(x, cx - s / 2, cy - s / 2, s, s, r); x.clip(); x.fillStyle = TL.grain; x.fill();
+      var gl = x.createRadialGradient(cx - s * 0.15 + t.tx * s * 8, cy - s * 0.2 + t.ty * s * 8, 0, cx, cy, s * 0.75); gl.addColorStop(0, tlRgb(tlMix(col, [255, 255, 255], 0.45), 0.28 * hh + 0.06)); gl.addColorStop(1, tlRgb(col, 0)); x.fillStyle = gl; x.fillRect(cx - s / 2, cy - s / 2, s, s);
+      var ed = x.createLinearGradient(cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2); ed.addColorStop(0, 'rgba(255,255,255,.3)'); ed.addColorStop(0.25, 'rgba(255,255,255,0)'); ed.addColorStop(0.8, 'rgba(0,0,0,0)'); ed.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = ed; x.fillRect(cx - s / 2, cy - s / 2, s, s); x.restore();
+      tlRR(x, cx - s / 2 + 1.5, cy - s / 2 + 1.5, s - 3, s - 3, r - 1); x.strokeStyle = 'rgba(255,255,255,' + (0.2 + 0.4 * hh) + ')'; x.lineWidth = 2.2; x.stroke();
+    });
+    if (SCN.dim < 1) { x.fillStyle = 'rgba(15,16,19,' + ((1 - SCN.dim) * 0.6).toFixed(3) + ')'; x.fillRect(0, 0, MW, 1564); }
+  }
   function scFx(dt, t, energy, beat, T) {
     var sc = UI.scene;
     if (sc === 'matrix' || sc === 'profile') {
@@ -2186,6 +2267,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       if (S.playing) { NT.t += dt; NT.r = 0; } else { NT.r += dt; if (NT.r > 300) NT.t = 0; }
       var nm = UI.nmin * 60, ntg = UI.night ? clamp((NT.t - nm) / nm, 0, 1) : 0; if (window.__sim && window.__sim.n != null) ntg = window.__sim.n;
       NT.k += (ntg - NT.k) * Math.min(1, dt * 0.6); SCN.dim = 1 - 0.5 * NT.k; var slow = 1 - 0.5 * NT.k;
+      if (UI.mask !== 'pixel') { if (TL.dm !== UI.mask) { TL.dm = UI.mask; $('main').dataset.mask = UI.mask; } tlFx(dt * slow, T); return; }
+      if (TL.dm !== 'pixel') { TL.dm = 'pixel'; $('main').dataset.mask = 'pixel'; }
       SCN.fx = UI.mfx; SCN.sh = SHMAP[UI.mshape] || 0; SCN.st = UI.zpart && SCN.sh === 6; SCN.av = SCN.sh === 6 ? (UI.zpart || UI.zfx === 0 || UI.zfx === 5 ? UI.zfx : 0) : 0; matFx(dt * slow, t, energy, beat * SCN.pl * SCN.vn); glScene('matrix', dt * slow, energy, beat, T); return;
     }
     if (sc === 'glass') {
@@ -2208,7 +2291,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   function syncMat() {
     $('sw-night').setAttribute('aria-checked', UI.night ? 'true' : 'false'); $('r-nmin').style.opacity = UI.night ? 1 : 0.45; $('r-nmin').style.pointerEvents = UI.night ? '' : 'none';
     Array.prototype.forEach.call($('sg-nmin').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.nmin); });
-    var m = UI.scene === 'matrix' || UI.scene === 'profile', za = m && UI.mshape === 'aurora'; ['r-msh', 'r-mwv'].forEach(function (id) { $(id).hidden = !m; }); $('r-mfx').hidden = !m || za; ['r-zfx', 'r-zpt'].forEach(function (id) { $(id).hidden = !za; });
+    var ms = UI.scene === 'matrix' || UI.scene === 'profile', m = ms && UI.mask === 'pixel', za = m && UI.mshape === 'aurora'; $('r-mask').hidden = !ms; ['r-tgr', 'r-tpal', 'r-tk', 'r-tw'].forEach(function (id) { $(id).hidden = !(ms && UI.mask === 'tiles'); });
+    Array.prototype.forEach.call($('sg-mask').children, function (b) { b.classList.toggle('on', b.dataset.v === UI.mask); }); Array.prototype.forEach.call($('sg-tgr').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.tn); }); Array.prototype.forEach.call($('sg-tpal').children, function (b) { b.classList.toggle('on', b.dataset.v === UI.tp); }); Array.prototype.forEach.call($('sg-tk').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.tk); }); Array.prototype.forEach.call($('sg-tw').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.tw); }); ['r-msh', 'r-mwv'].forEach(function (id) { $(id).hidden = !m; }); $('r-mfx').hidden = !m || za; ['r-zfx', 'r-zpt'].forEach(function (id) { $(id).hidden = !za; });
     Array.prototype.forEach.call($('sg-zfx').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.zfx); }); $('sw-zpt').setAttribute('aria-checked', UI.zpart ? 'true' : 'false');
     Array.prototype.forEach.call($('sg-msh').children, function (b) { b.classList.toggle('on', b.dataset.v === UI.mshape); });
     Array.prototype.forEach.call($('sg-mfx').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.mfx); });
@@ -2216,6 +2300,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   }
   $('sg-msh').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { UI.mshape = b.dataset.v; saveUI(); syncMat(); } });
   $('sg-mfx').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { UI.mfx = +b.dataset.v; saveUI(); syncMat(); } });
+  [['sg-mask', function (v) { UI.mask = v; }], ['sg-tgr', function (v) { UI.tn = +v; }], ['sg-tpal', function (v) { UI.tp = v; }], ['sg-tk', function (v) { UI.tk = +v; }], ['sg-tw', function (v) { UI.tw = +v; }]].forEach(function (q) { $(q[0]).addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { q[1](b.dataset.v); saveUI(); syncMat(); } }); });
   $('sw-mwv').addEventListener('click', function () { if (this.disabled) return; UI.mwave = !UI.mwave; saveUI(); syncMat(); });
   $('sg-sc').addEventListener('click', function () { syncMat(); });
   if (window.__t) { window.__t.TH = TH; window.__t.memSave = memSave; window.__t.thCol = thCol; window.__t.thWarn = thWarn; }
