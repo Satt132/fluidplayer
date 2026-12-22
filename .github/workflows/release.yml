@@ -1,0 +1,38 @@
+name: Release (Windows)
+
+# Uruchamia się po wypchnięciu tagu, np. v0.9.1, albo ręcznie z zakładki Actions.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Zapisz instalator jako artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluidPlayer-instalator
+          path: dist/*.exe
+      - name: Utwórz Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/*.exe \
+            --title "FluidPlayer ${{ github.ref_name }}" \
+            --notes "Instalator na Windows 10/11 (x64). Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to. Lista zmian w CHANGELOG.md."

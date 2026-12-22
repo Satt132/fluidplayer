@@ -17,6 +17,9 @@ Właściciel: Albert (pisze po polsku, odpowiadaj po polsku). Projekt prywatny, 
 - Scena WebGL: jedna kanwa `#glc`, shader `FMAT` (matryca znaków 20 px). Kształty (`sh`): 0 koło, 4 equalizer, 6 zorza, 7 szeroka. Efekty (`fx`): 0/2/3/5. Warianty zorzy (`av`): 0 klasyczna, 1 rozproszona, 2 iskry, 3 pył, 5 mgławica (4, 6, 7 odrzucone, kod zostaje w shaderze). Sceny: `profile` (zdjęcie profilowe pod maską) i `matrix` (okładka utworu).
 - Tryb nocny (`NT`): po długim słuchaniu przyciemnia i zwalnia. Głośność wpływa na wysokość fali (`SCN.vf`/`SCN.vn`).
 
+## Aplikacja Windows (Electron)
+`main.js` (okno bez ramki, proporcje 2840:1612, jedna instancja, uprawnienie `fileSystem` dla wyboru folderu), `preload.js` wystawia `window.fpApp.minimize/close`. W HTML: jeśli jest `window.fpApp`, `<html>` dostaje klasę `el`, a pasek `#drag` służy do przeciągania. Instalator (NSIS) buduje `.github/workflows/release.yml` po tagu `v*`. Nie testowano na prawdziwym Windowsie. Test lokalny: Electron pod `xvfb-run` z `--remote-debugging-port` i Playwright `connect_over_cdp`.
+
 ## Testowanie
 - `tools/stepper.py`: deterministyczny harness (podmienia `requestAnimationFrame`, `__step(n, dtms)`). Strona otwarta z `#test` udostępnia `window.__t` (S, TR, AUD, UI, SCN…) oraz `window.__sim` do wymuszania energii/beatu/trybu nocnego.
 - Chrome: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.

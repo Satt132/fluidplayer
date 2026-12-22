@@ -1,0 +1,33 @@
+{
+  "name": "fluidplayer",
+  "productName": "FluidPlayer",
+  "version": "0.9.1",
+  "description": "Prywatny odtwarzacz muzyki",
+  "main": "main.js",
+  "private": true,
+  "author": "Albert",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "pl.fluidplayer.app",
+    "productName": "FluidPlayer",
+    "files": ["main.js", "preload.js", "FluidPlayer.html", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FluidPlayer"
+    },
+    "compression": "normal"
+  }
+}

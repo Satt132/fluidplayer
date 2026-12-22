@@ -4,7 +4,12 @@ Prywatny odtwarzacz muzyki działający w przeglądarce. **Cały program to jede
 
 Projekt jest prywatny, do użytku własnego. Repozytorium nie ma licencji open source.
 
-## Jak go uruchomić
+## Wersja na Windows (program .exe)
+Gotowy instalator jest w zakładce **Releases** repozytorium (`FluidPlayer Setup ....exe`). Budują go automatycznie GitHub Actions po wypchnięciu tagu `vX.Y.Z`. Windows może ostrzec o nieznanym wydawcy: **Więcej informacji, Uruchom mimo to**. Dane programu są wtedy w `AppData` i zostają po aktualizacji (nowy instalator instalujesz na starym).
+
+Nowe wydanie: podbij `APP_VERSION` w `FluidPlayer.html` i `version` w `package.json`, dopisz `CHANGELOG.md`, commit, potem `git tag vX.Y.Z` i `git push origin vX.Y.Z`.
+
+## Jak go uruchomić w przeglądarce
 1. Pobierz `FluidPlayer.html` (na GitHubie: otwórz plik, przycisk „Download raw file").
 2. Otwórz go w Chrome lub Edge (dwuklik).
 3. W Bibliotece wskaż folder z własną muzyką.
@@ -26,6 +31,8 @@ Zmieniasz kod, podbijasz numer wersji (`APP_VERSION` w pliku) i dopisujesz wpis 
 - `FluidPlayer.html`: cały program.
 - `CLAUDE.md`: opis budowy dla Claude (i dla Ciebie).
 - `CHANGELOG.md`: lista zmian.
+- `main.js`, `preload.js`, `package.json`, `build/`: opakowanie Electron (okno programu na Windows).
+- `.github/workflows/release.yml`: budowanie instalatora.
 - `tools/`: skrypty testowe (Playwright). Zostały napisane w środowisku Claude i niektóre używają plików testowych, których tu nie ma, więc mogą wymagać poprawek.
 
 ## Czego NIE wolno wrzucać do repozytorium

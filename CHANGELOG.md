@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 (22.12.2026)
+- Wersja na Windows (Electron): okno bez ramki z własnymi przyciskami, instalator budowany przez GitHub Actions.
+- Minimalizuj i Zamknij działają w aplikacji; górny pasek służy do przeciągania okna.
+- Okno trzyma proporcje projektu; zmiany tylko w opakowaniu, wygląd bez zmian.
+
 ## 0.9.0 (22.12.2026)
 - Pierwsza wersja w repozytorium.
 - Ustawienia: nowa strona „Dane i wersja" (numer wersji, eksport i import ustawień do pliku JSON).

@@ -16,3 +16,5 @@ fluidplayer-dane-*.json
 *.pem
 __pycache__/
 node_modules/
+!build/icon.png
+dist/
