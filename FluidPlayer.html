@@ -656,7 +656,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.3', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.4', APP_DATE = '22.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -1546,6 +1546,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     var rl = lv >= 0 && an, target = S.playing ? (rl ? 0.5 + Math.min(1, lv * 1.7) * 0.7 : 1) : 0.25; energy += (target - energy) * Math.min(1, dt * (rl ? 10 : 3));
     var beat = S.playing ? (rl ? bt : Math.pow(Math.max(0, Math.sin(t * 6.3)), 6) * 0.5 + Math.sin(t * 2.1) * 0.1) : 0;
     if (window.__sim) { energy = window.__sim.e; beat = window.__sim.b; }
+    var qt = S.que ? 2 / 3 : 1; if (qw !== qt) { qw += (qt - qw) * Math.min(1, dt * 8); if (Math.abs(qt - qw) < 0.002) qw = qt; }
     imTick(dt); var Tn = TR[S.i], covered = openId && ts - openTs > 800, idleScene = !S.playing && ts - ptrT > 2500 && IM.e === IM.t;
     mtAcc += dt;
     if (!covered && !(idleScene && (fi & 1))) { scFx(mtAcc, t, energy, beat, Tn); mtAcc = 0; }
@@ -1922,10 +1923,11 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     if (T.cover) loadUrl(T.cover, function (im) { if (SCN.tk !== k) return; paintCover(T, im); upTex(1); SCN.lv[1] = levels(T); });
   }
   function u(pr, nm) { var L = SCN.loc[pr]; if (!(nm in L)) L[nm] = SCN.gl.getUniformLocation(SCN.pr[pr], nm); return L[nm]; }
+  var qw = 1; /* szerokość sceny: 1 normalnie, 2/3 gdy otwarty panel kolejki */
   function glDraw(name, T, dt, energy, beat) {
     var gl = SCN.gl, cv = $('glc'), pr = SCN.pr[name], d = DSK.cur;
     gl.useProgram(pr); var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    gl.viewport(0, 0, cv.width, cv.height);
+    gl.viewport(0, 0, Math.round(cv.width * qw), cv.height); if (qw < 1) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
     gl.uniform2f(u(name, 'uSize'), MW, MH); gl.uniform1f(u(name, 'uPx'), cv.width / MW); gl.uniform1f(u(name, 'uB'), beat);
     if (name === 'water') {
       gl.uniform1f(u(name, 'uT'), SCN.ph); gl.uniform1f(u(name, 'uE'), clamp(energy - 0.25, 0, 1) * SCN.pl); gl.uniform1f(u(name, 'uP'), SCN.pl);
@@ -1933,7 +1935,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb { -webkit-app-r
     } else if (name === 'matrix') {
       var M = SCN.g, rq = new Float32Array(32), j;
       for (j = 0; j < 8; j++) { var rr = M.rp[j]; if (rr) { rq[j * 4] = rr.x; rq[j * 4 + 1] = rr.y; rq[j * 4 + 2] = M.t - rr.t0; rq[j * 4 + 3] = (M.t - rr.t0 < 3.4) ? rr.a : 0; } }
-      gl.uniform2f(u(name, 'uSize'), MW, 1564); gl.uniform2f(u(name, 'uView'), MW, IM.mh); gl.uniform1f(u(name, 'uFx'), SCN.fx); gl.uniform1f(u(name, 'uSh'), SCN.sh);
+      gl.uniform2f(u(name, 'uSize'), MW * qw, 1564); gl.uniform2f(u(name, 'uView'), MW * qw, IM.mh); gl.uniform1f(u(name, 'uFx'), SCN.fx); gl.uniform1f(u(name, 'uSh'), SCN.sh);
       gl.uniform1fv(u(name, 'uWv'), new Float32Array(waveOn() ? SCN.wv : [-1, -1, -1, -1])); gl.uniform1f(u(name, 'uB'), SCN.mk.k); gl.uniform1f(u(name, 'uAv'), SCN.av || 0); gl.uniform1f(u(name, 'uSt'), SCN.st ? 1 : 0); gl.uniform1f(u(name, 'uVol'), SCN.vn); gl.uniform1f(u(name, 'uDim'), SCN.dim); gl.uniform1f(u(name, 'uT'), SCN.ph); gl.uniform1f(u(name, 'uE'), clamp(energy - 0.3, 0, 1) * SCN.pl); gl.uniform1f(u(name, 'uP'), SCN.pl);
       gl.uniform4fv(u(name, 'uR'), rq); gl.uniform3f(u(name, 'uMs'), M.dx, M.dy, M.ds);
       gl.uniform1f(u(name, 'uMx'), SCN.mixT); gl.uniform3f(u(name, 'uLa'), SCN.lv[0][0], SCN.lv[0][1], SCN.lv[0][2]); gl.uniform3f(u(name, 'uLb'), SCN.lv[1][0], SCN.lv[1][1], SCN.lv[1][2]); gl.uniform1i(u(name, 'uA'), 0); gl.uniform1i(u(name, 'uBt'), 1);

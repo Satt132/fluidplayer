@@ -1,7 +1,7 @@
 {
   "name": "fluidplayer",
   "productName": "FluidPlayer",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Prywatny odtwarzacz muzyki",
   "main": "main.js",
   "private": true,

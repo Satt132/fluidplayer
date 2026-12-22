@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.4 (22.12.2026)
+- Panel kolejki zajmuje 1/3 okna głównego, a scena zwęża się do pozostałych 2/3 i płynnie wraca po zamknięciu (jak przy edycji profilu).
+
 ## 0.9.3 (22.12.2026)
 - Przycisk kolejki ma ikonę kolejki i otwiera panel wysuwany z prawej (jak edycja profilu): skąd pochodzi kolejka (playlista albo wszystkie utwory), czy jest losowa, co gra teraz i co dalej. Kliknięcie utworu w panelu odtwarza go; zamknięcie: przycisk X, ponowne kliknięcie albo Esc (skrót Q).
 

@@ -9,7 +9,10 @@ async def main():
         await pg.evaluate("__step(3,50)")
         await pg.click('#que'); await pg.wait_for_timeout(900); await pg.evaluate("__step(2,50)"); await pg.wait_for_timeout(300); await pg.evaluate("__step(1,50)")
         print('on', await pg.evaluate("[document.getElementById('qp').classList.contains('on'), document.getElementById('que').getAttribute('aria-pressed'), document.getElementById('qinfo').innerText, document.getElementById('qlist').children.length]"))
-        await pg.screenshot(path='/tmp/q1.png')
+        for _ in range(30):
+            await pg.evaluate('__step(1,50)')
+        await pg.wait_for_timeout(300); await pg.evaluate('__step(1,50)')
+        print('szerokosc sceny qw -> sprawdz zrzut'); await pg.screenshot(path='/tmp/q1.png')
         await pg.evaluate("document.getElementById('shuf').click()"); await pg.evaluate("__step(2,50)")
         print('shuf', await pg.evaluate("document.getElementById('qinfo').innerText.replace(/\\n/g,' | ')"), await pg.evaluate("document.getElementById('qnh').textContent"))
         await pg.evaluate("document.getElementById('shuf').click()"); await pg.evaluate("__step(2,50)")
