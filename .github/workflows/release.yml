@@ -1,9 +1,11 @@
 name: Release (Windows)
 
-# Uruchamia się po wypchnięciu tagu, np. v0.9.1, albo ręcznie z zakładki Actions.
+# Uruchamia się po każdym wypchnięciu zmian na main i ręcznie z zakładki Actions.
+# Release powstaje tylko wtedy, gdy wersja z package.json nie ma jeszcze wydania (tag vX.Y.Z tworzy się sam).
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['FluidPlayer.html', 'main.js', 'preload.js', 'package.json', 'build/**', '.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,12 +29,17 @@ jobs:
         with:
           name: FluidPlayer-instalator
           path: dist/*.exe
-      - name: Utwórz Release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Utwórz Release, jeśli tej wersji jeszcze nie ma
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/*.exe \
-            --title "FluidPlayer ${{ github.ref_name }}" \
-            --notes "Instalator na Windows 10/11 (x64). Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to. Lista zmian w CHANGELOG.md."
+          VER=$(node -p "require('./package.json').version")
+          TAG="v$VER"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Wydanie $TAG już istnieje, pomijam (podbij wersję w package.json)."
+          else
+            gh release create "$TAG" dist/*.exe --target "${{ github.sha }}" \
+              --title "FluidPlayer $VER" \
+              --notes "Instalator na Windows 10/11 (x64). Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to. Lista zmian w CHANGELOG.md."
+          fi

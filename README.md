@@ -5,9 +5,9 @@ Prywatny odtwarzacz muzyki działający w przeglądarce. **Cały program to jede
 Projekt jest prywatny, do użytku własnego. Repozytorium nie ma licencji open source.
 
 ## Wersja na Windows (program .exe)
-Gotowy instalator jest w zakładce **Releases** repozytorium (`FluidPlayer Setup ....exe`). Budują go automatycznie GitHub Actions po wypchnięciu tagu `vX.Y.Z`. Windows może ostrzec o nieznanym wydawcy: **Więcej informacji, Uruchom mimo to**. Dane programu są wtedy w `AppData` i zostają po aktualizacji (nowy instalator instalujesz na starym).
+Gotowy instalator jest w zakładce **Releases** repozytorium (`FluidPlayer Setup ....exe`). Budują go automatycznie GitHub Actions po każdej zmianie na `main`; wydanie powstaje, gdy `version` w `package.json` jest nowa. Windows może ostrzec o nieznanym wydawcy: **Więcej informacji, Uruchom mimo to**. Dane programu są wtedy w `AppData` i zostają po aktualizacji (nowy instalator instalujesz na starym).
 
-Nowe wydanie: podbij `APP_VERSION` w `FluidPlayer.html` i `version` w `package.json`, dopisz `CHANGELOG.md`, commit, potem `git tag vX.Y.Z` i `git push origin vX.Y.Z`.
+Nowe wydanie: podbij `APP_VERSION` w `FluidPlayer.html` i `version` w `package.json`, dopisz `CHANGELOG.md`, commit i push na `main`. Reszta dzieje się sama.
 
 ## Jak go uruchomić w przeglądarce
 1. Pobierz `FluidPlayer.html` (na GitHubie: otwórz plik, przycisk „Download raw file").
