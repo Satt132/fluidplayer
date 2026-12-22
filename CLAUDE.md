@@ -1,0 +1,27 @@
+# FluidPlayer: notatki dla Claude
+
+Właściciel: Albert (pisze po polsku, odpowiadaj po polsku). Projekt prywatny, do użytku własnego. Oczekuje szczerego, rzeczowego mentora: bez automatycznej pochwały, z krytyką i alternatywą.
+
+## Zasady, których nie wolno łamić
+- Kod własny (clean-room). Bez ściągania audio z YouTube/Spotify itp. i bez masowego pobierania cudzej muzyki.
+- Nie ukrywać ani nie zasłaniać osadzonego odtwarzacza YouTube (ToS).
+- Do repozytorium nie trafia muzyka, okładki, zdjęcia profilowe, tokeny ani hasła. Tokena GitHub nigdy nie wstawiać do aplikacji.
+- Bądź uczciwy co do testów: wszystko sprawdzano w symulacji (Playwright + SwiftShader, syntetyczne utwory), nie na prawdziwym GPU ani z prawdziwą muzyką.
+- Ustawienia muszą zawsze odzwierciedlać aktualne funkcje aplikacji. Nie usuwaj istniejących funkcji bez prośby.
+
+## Budowa (jeden plik `FluidPlayer.html`)
+- Projektowa przestrzeń 2840×1612 (`#app`, skalowana przez `transform: scale`). `#main` to okno główne, `#bar` pasek odtwarzacza, `.ov` nakładki (`#prf` profil, `#ovlib` biblioteka, `#ovset` ustawienia). `#app.imm` = tryb immersyjny, `#app.pan` = otwarty panel.
+- Stan: `S` (odtwarzanie), `TR` (utwory), `UI` (ustawienia wyglądu), `PF` (profil), `LST` (przesłuchany czas), `AUD` (dźwięk).
+- localStorage: `plr.ui, plr.profile, plr.state, plr.social, plr.stats, plr.audio, plr.libview, plr.pls, plr.theme`. IndexedDB `plr-lib` (zaimportowane utwory, uchwyty folderów).
+- Eksport/import (Ustawienia, Dane i wersja) obejmuje klucze z `DATA_KEYS`. Podczas importu `window.__imp` blokuje zapisy, żeby nie nadpisały zaimportowanych danych przed przeładowaniem.
+- Scena WebGL: jedna kanwa `#glc`, shader `FMAT` (matryca znaków 20 px). Kształty (`sh`): 0 koło, 4 equalizer, 6 zorza, 7 szeroka. Efekty (`fx`): 0/2/3/5. Warianty zorzy (`av`): 0 klasyczna, 1 rozproszona, 2 iskry, 3 pył, 5 mgławica (4, 6, 7 odrzucone, kod zostaje w shaderze). Sceny: `profile` (zdjęcie profilowe pod maską) i `matrix` (okładka utworu).
+- Tryb nocny (`NT`): po długim słuchaniu przyciemnia i zwalnia. Głośność wpływa na wysokość fali (`SCN.vf`/`SCN.vn`).
+
+## Testowanie
+- `tools/stepper.py`: deterministyczny harness (podmienia `requestAnimationFrame`, `__step(n, dtms)`). Strona otwarta z `#test` udostępnia `window.__t` (S, TR, AUD, UI, SCN…) oraz `window.__sim` do wymuszania energii/beatu/trybu nocnego.
+- Chrome: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
+- Uwaga: po `__step` zrzut ekranu może pokazać stary kadr GL. Odczekaj ~300 ms i zrób jeszcze jeden `__step(1,50)` przed zrzutem.
+- Po zmianach sprawdź składnię: wyciągnij ostatni `<script>` i uruchom `node --check`.
+
+## Znane braki
+Equalizer to pseudo-szum (brak prawdziwego spektrum). Statystyki Profilu (128/12/1,2K) są na sztywno. Gwiazdy tylko w kształcie Zorza. Wydajność na prawdziwym GPU niezweryfikowana.

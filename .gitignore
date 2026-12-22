@@ -1,0 +1,18 @@
+# Muzyka, okładki i zdjęcia profilowe NIE trafiają do repozytorium
+*.mp3
+*.flac
+*.wav
+*.m4a
+*.ogg
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+fluidplayer-dane-*.json
+# Sekrety
+.env
+*.key
+*.pem
+__pycache__/
+node_modules/

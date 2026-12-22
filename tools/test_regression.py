@@ -1,0 +1,56 @@
+import asyncio, json
+from playwright.async_api import async_playwright
+ARGS=['--no-sandbox','--autoplay-policy=no-user-gesture-required','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+import os; URL='file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','FluidPlayer.html'))+'#test'
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
+        ctx = await b.new_context(viewport={'width':1300,'height':760}); pg = await ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(900)
+        W = lambda: pg.evaluate("document.getElementById('vol').getBoundingClientRect().width")
+        print('1 vol width default', await W(), 'volfix class', await pg.evaluate("document.getElementById('app').classList.contains('volfix')"))
+        await pg.screenshot(path='/tmp/i1.png')
+        # import tracks
+        await pg.click('#blib'); await pg.wait_for_timeout(900)
+        await pg.set_input_files('#lfile', ['/tmp/Test Band - Alpha 124.wav','/tmp/Test Band - Bravo 128.wav'])
+        await pg.wait_for_selector('#tks .tk'); await pg.wait_for_timeout(1500)
+        await pg.click('#lt button >> nth=1'); await pg.wait_for_timeout(300)
+        n = await pg.locator('#tks .tk').count(); print('tracks', n)
+        await pg.click('#tks .tk >> nth=1'); await pg.wait_for_timeout(800)
+        await pg.evaluate("(()=>{__t.S.pos=20.5; __t.S.vol=0.35; __t.S.shuf=true; __t.S.rep=false; })()"); await pg.wait_for_timeout(300)
+        key = await pg.evaluate("__t.TR[__t.S.i].id"); title = await pg.evaluate("__t.TR[__t.S.i].t")
+        await pg.evaluate("document.querySelector('#play').click()") # pause
+        await pg.wait_for_timeout(300)
+        await pg.evaluate("__t.S.pos=20.5; __t.memSave()"); await pg.wait_for_timeout(2300)
+        print('saved', await pg.evaluate("localStorage.getItem('plr.state')")[:0] if False else (await pg.evaluate("localStorage.getItem('plr.state')"))[:160])
+        await pg.reload(); await pg.wait_for_timeout(2500)
+        st = await pg.evaluate("(()=>({i:__t.S.i,t:__t.TR[__t.S.i].t,pos:__t.S.pos,vol:__t.S.vol,shuf:__t.S.shuf,playing:__t.S.playing,started:__t.S.started}))()")
+        print('2 restored', st, 'expected', title)
+        await pg.screenshot(path='/tmp/i2.png')
+        # settings: play page
+        await pg.click('#bset'); await pg.wait_for_timeout(900)
+        await pg.screenshot(path='/tmp/i3.png')
+        await pg.click('#sw-volfix'); await pg.wait_for_timeout(500)
+        print('3 vol width after off', await W(), await pg.evaluate("document.getElementById('sw-volfix').getAttribute('aria-checked')"))
+        # theme
+        await pg.click('.ni[data-pg=look]'); await pg.wait_for_timeout(400)
+        await pg.screenshot(path='/tmp/i4.png')
+        await pg.click('#sg-th button[data-v=simple]'); await pg.wait_for_timeout(300)
+        await pg.click('#th-pc button >> nth=3'); await pg.wait_for_timeout(300)
+        print('4 simple vars', await pg.evaluate("(()=>{var s=document.getElementById('app').style;return ['--c-play','--c-playi','--c-on','--c-seek','--c-vol','--c-sw','--c-ctl'].map(k=>k+'='+s.getPropertyValue(k))})()"))
+        await pg.screenshot(path='/tmp/i5.png')
+        await pg.click('#sg-th button[data-v=custom]'); await pg.wait_for_timeout(300)
+        await pg.evaluate("(()=>{var i=document.querySelector('#th-custom .cin[data-k=seek]'); i.value='#ff6b81'; i.dispatchEvent(new Event('input',{bubbles:true})); var j=document.querySelector('#th-custom .cin[data-k=on]'); j.value='#222222'; j.dispatchEvent(new Event('input',{bubbles:true}));})()")
+        await pg.wait_for_timeout(300)
+        print('5 custom vars', await pg.evaluate("(()=>{var s=document.getElementById('app').style;return ['--c-play','--c-on','--c-seek','--c-vol'].map(k=>k+'='+s.getPropertyValue(k))})()"), 'warn:', await pg.evaluate("document.getElementById('th-w').textContent"))
+        await pg.screenshot(path='/tmp/i6.png')
+        await pg.evaluate("document.getElementById('spg').scrollTop=900"); await pg.wait_for_timeout(300); await pg.screenshot(path='/tmp/i7.png')
+        await pg.reload(); await pg.wait_for_timeout(1500)
+        print('6 after reload: mode', await pg.evaluate("__t.TH.mode"), 'seek var', await pg.evaluate("document.getElementById('app').style.getPropertyValue('--c-seek')"), 'volfix', await pg.evaluate("document.getElementById('app').classList.contains('volfix')"))
+        await pg.click('#bset'); await pg.wait_for_timeout(900); await pg.click('#sw-mem'); await pg.wait_for_timeout(300)
+        print('7 state after mem off', await pg.evaluate("localStorage.getItem('plr.state')"))
+        await pg.reload(); await pg.wait_for_timeout(1500)
+        print('8 reload vol', await pg.evaluate("__t.S.vol"), 'shuf', await pg.evaluate("__t.S.shuf"), 'i', await pg.evaluate("__t.S.i"))
+        await pg.screenshot(path='/tmp/i8.png')
+        print('errors', errs); await b.close()
+asyncio.run(main())
