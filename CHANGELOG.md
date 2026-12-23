@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.10.0 (23.12.2026)
+- Ożywienie obrazu (tylko program na Windows, maski Półtony i Kolumny): model IS-Net wycina pierwszy plan okładki. Postać lub obiekt pulsuje i odpycha kulki w rytm stopy, werbla i hi-hatu, tło ciemnieje i powoli dryfuje, krawędź postaci błyska na hi-hacie. W Kolumnach postać wyłania się zza słupków i rozjaśnia na stopie. Suwak „Ożywienie obrazu" w ustawieniach maski (0 wyłącza), pod nim komunikat o stanie.
+- Okładka nieczytelna dla modelu (rozmyty lub rozlany pierwszy plan, brak wyraźnej postaci) jest wykrywana automatycznie: efektu nie ma, zostają same maski. Na 20 okładkach testowych czytelnych było 7, a 13 odrzucono.
+- Liczenie dzieje się w osobnym procesie, raz dla każdej okładki (ok. 2 do 4 s na procesorze, bez GPU), a wynik trafia do pamięci podręcznej (IndexedDB, do 500 okładek, cały album liczy się raz). Po 30 s bezczynności proces z modelem się kończy i oddaje pamięć (w trakcie pracy ok. 500 MB).
+- Model (170 MB) nie leży w repozytorium: pobiera go Actions podczas budowy i dołącza do instalatora. W przeglądarce i w najmniejszym oknie (1/3) ożywienie jest wyłączone.
+- Skala 1/3: ukryty tytuł i wykonawca utworu (przysłaniały przyciski), w pasku zostaje większa okładka (nazwa utworu w podpowiedzi po najechaniu).
+- Optymalizacja: timer analizatora rytmu (co 10 ms) wyłącza się po 1,5 s pauzy; nieruchoma scena przy pauzie liczy co trzecią klatkę zamiast co drugiej.
+- Ustawienia, Wygląd: nowa „Maska obrazu": Piksele (dotychczasowa siatka znaków, domyślna), Półtony i Kolumny. Każda z nowych masek ma własną fizykę, własne ustawienia (rozmiar, wielkość lub czułość, siła, zasięg kursora, widoczność okładki w tle, reakcja na dźwięk, prędkość) i własną animację przejścia przy zmianie utworu. Wybór jest zapamiętywany i wchodzi do eksportu danych.
+- Półtony: okładka z kulek na sprężynach. Stopa wysyła pierścień uderzeniowy, werbel nadyma pas i ślizga go na boki, hi-hat błyska punktami, widmo pompuje wielkość kulek, kursor robi okno, kliknięcie jest uderzeniem. Przejście: fala od środka kurczy kulki, więc widać je osobno z przerwami, i odsłania nową okładkę.
+- Kolumny: equalizer z segmentów, z kolorami okładki. Wysokość to pasmo widma (bas pośrodku), nasadki spadają na grawitacji. Przejście: kolumny zapadają się od środka na boki, na dnie zmieniają okładkę i odrastają.
+- Widmo dla masek pochodzi z analizatora rytmu (prawdziwy dźwięk); bez analizatora (np. YouTube) jest syntetyczne z obwiedni rytmu.
+- Półtony: każda okładka ma własną normalizację jasności (jasne okładki nie zlewają się w białą plamę, kulki mają mniejszy zakres promienia).
+- Nowy suwak „Kadr okładki" (maski Półtony i Kolumny): 1 = okładka na całą szerokość (przycina górę i dół), mniej = widać całą okładkę na środku, a boki wygasają.
+- Maski działają z kolejką, trybem immersyjnym, trybem nocnym i we wszystkich skalach okna. Opcje kształtu i efektu matrycy są ukryte, gdy wybrana jest maska Półtony lub Kolumny.
+- Usunięta maska kafelkowa z 0.9.8 (zastąpiona nowymi maskami).
+- Testowane w symulacji (Electron pod xvfb z prawdziwym modelem i 20 prawdziwymi okładkami, SwiftShader, syntetyczny rytm), nie na prawdziwym Windowsie ani GPU.
+
 ## 0.9.7 (23.12.2026)
 - Nowy silnik rytmu: osobny analizator przed kompresorem i głośnością, trzy pasma (stopa, werbel, hi-hat), wykrywanie narastania energii z progiem dopasowującym się do utworu, działa na własnym timerze. Stary detektor nie wykrywał nic przy stałym basie (analizator był nasycony). Testowane w symulacji na syntetycznych utworach ze znanymi uderzeniami, nie na prawdziwym sprzęcie.
 - Domyślny profil: nazwa „Guest" i losowy identyfikator (np. @guest7668). Zapisany wcześniej profil zostaje bez zmian.

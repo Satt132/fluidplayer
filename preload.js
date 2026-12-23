@@ -8,5 +8,7 @@ contextBridge.exposeInMainWorld('fpApp', {
   discordCfg: (c) => ipcRenderer.send('fp:discordCfg', c),
   discord: (p) => ipcRenderer.send('fp:discord', p),
   onDiscord: (cb) => ipcRenderer.on('fp:discord', (e, v) => cb(v)),
+  cutoutStatus: () => ipcRenderer.invoke('fp:cutoutStatus'),
+  cutout: (f32) => ipcRenderer.invoke('fp:cutout', f32),
   onSize: (cb) => ipcRenderer.on('fp:size', (e, v) => cb(v)),
 });

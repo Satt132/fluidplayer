@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, session, Menu, screen } = require('electron
 const path = require('path');
 const fs = require('fs');
 const { DiscordPresence } = require('./discord');
+const cutout = require('./cutout');
 
 // Jedno okno programu. Drugie uruchomienie tylko wybudza pierwsze.
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -66,7 +67,7 @@ function createWindow() {
   });
   win.setAspectRatio(2840 / 1612); // projekt jest w stałych proporcjach
   win.once('ready-to-show', () => { win.show(); if (cfg.size === '3') win.setFullScreen(true); });
-  win.loadFile(path.join(__dirname, 'FluidPlayer.html'));
+  win.loadFile(path.join(__dirname, 'FluidPlayer.html'), process.env.FP_TEST ? { hash: 'test' } : undefined); // FP_TEST: tylko testy automatyczne
   // Żadnych nowych okien ani nawigacji poza program.
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
@@ -86,8 +87,16 @@ app.whenReady().then(() => {
   ipcMain.on('fp:setSize', (e, sz) => applySize(String(sz)));
   ipcMain.on('fp:discordCfg', (e, cfg) => presence.configure(cfg && typeof cfg === 'object' ? cfg : {}));
   ipcMain.on('fp:discord', (e, p) => presence.update(p && typeof p === 'object' ? { t: String(p.t || ''), a: String(p.a || ''), pos: +p.pos || 0, dur: +p.dur || 0, playing: !!p.playing } : null));
+  // Ożywienie obrazu: wycinanie pierwszego planu. Tylko z naszego okna; błąd nigdy nie wywraca programu.
+  const mine = (e) => win && !win.isDestroyed() && e.sender === win.webContents;
+  ipcMain.handle('fp:cutoutStatus', (e) => (mine(e) ? cutout.status() : { ok: false, reason: 'Odmowa.' }));
+  ipcMain.handle('fp:cutout', async (e, data) => {
+    if (!mine(e)) return { ok: false, reason: 'Odmowa.' };
+    try { return { ok: true, m: await cutout.run(data) }; } catch (err) { return { ok: false, reason: String((err && err.message) || err).slice(0, 200) }; }
+  });
   ipcMain.on('fp:toggleFull', () => applySize(cfg.size === '3' ? cfg.prev : '3'));
   createWindow();
 });
 
 app.on('window-all-closed', () => app.quit());
+app.on('before-quit', () => cutout.stop());

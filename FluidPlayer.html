@@ -90,7 +90,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 #gtm { top: 772px; font-size: 30px; line-height: 38px; color: #9a9da6; font-variant-numeric: tabular-nums; }
 
 /* sceny: woda, kafelki, plakat */
-#glc { position: absolute; left: 0; top: 0; width: 2792px; height: 1564px; border-radius: 30px; pointer-events: none; }
+#glc, #mkc { position: absolute; left: 0; top: 0; width: 2792px; height: 1564px; border-radius: 30px; pointer-events: none; }
+#main:not([data-sc=matrix]) #mkc, #main:not([data-mk]) #mkc { display: none; } #main[data-mk] #glc { display: none; }
 #scw, #sct, #scp { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; pointer-events: none; }
 #wcard { position: absolute; left: 50%; top: 150px; width: 640px; margin-left: -320px; color: #fff; text-align: center; pointer-events: auto; }
 #wcov { width: 580px; height: 580px; margin: 0 auto; border-radius: 46px; box-shadow: 0 56px 110px rgba(0,0,0,.5), 0 16px 34px rgba(0,0,0,.34); }
@@ -389,7 +390,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
 #app[data-sz=xs] #win { top: 0; gap: 26px; } #app[data-sz=xs] .wb { width: 100px; height: 100px; } #app[data-sz=xs] .wb svg { width: 52px; height: 52px; }
 #app[data-sz=xs] .ib { width: 128px; height: 128px; } #app[data-sz=xs] .ib svg { width: 64px; height: 64px; } #app[data-sz=xs] #play { width: 156px; height: 156px; } #app[data-sz=xs] #play svg { width: 74px; height: 74px; }
 #app[data-sz=xs] #ctl { gap: 44px; } #app[data-sz=xs] #tt { font-size: 62px; } #app[data-sz=xs] #ts { font-size: 46px; } #app:not(.imm)[data-sz=xs] #info { bottom: 58px !important; }
-#app[data-sz=xs] #bcov { width: 124px; height: 124px; left: 28px; } #app[data-sz=xs] #info { left: 176px; width: 600px; } #app.qo[data-sz=xs] #info { width: 380px; }
+#app[data-sz=xs] #bcov { width: 132px; height: 132px; left: 24px; border-radius: 30px; } #app[data-sz=xs] #info { display: none; }
 #app[data-sz=xs] #seek { height: 32px !important; margin-top: -6px; } #app[data-sz=xs] .tl { font-size: 46px; height: 46px; line-height: 46px; width: 220px; margin-top: -10px; } #app[data-sz=xs] #tl0 { margin-left: -90px; }
 #app[data-sz=xs] #scbtn { left: 36px; top: 36px; padding: 8px; gap: 6px; } #app[data-sz=xs] #scbtn i { width: 104px; height: 104px; } #app[data-sz=xs] #scbtn svg { width: 56px; height: 56px; }
 #app[data-sz=xs] #toast { font-size: 62px; padding: 28px 64px; border-radius: 70px; top: 180px; }
@@ -407,6 +408,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   <section class="isl" id="main" aria-label="Główne okno">
     <canvas id="fx" aria-hidden="true"></canvas>
     <canvas id="glc" aria-hidden="true"></canvas>
+    <canvas id="mkc" aria-hidden="true"></canvas>
     <button id="scbtn" aria-label="Zmień scenę: Profil albo Matryca" title="Scena: Profil / Matryca"><i id="scb-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-5.6 7-5.6s6.2 1.6 7 5.6"/></svg></i><i id="scb-m"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" opacity=".5"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1" opacity=".5"/></svg></i></button>
     <div id="scg"><div id="gtile"><div id="gcov"></div><div id="gti"></div><div id="ga"></div><div class="mono" id="gtm"></div></div></div>
     <div id="scw"><div id="wcard"><div id="wcov"></div><div id="wti"></div><div id="wa"></div><div id="wsk"><div id="wsf"></div></div><div id="wtm" class="mono"><span id="wt0"></span><span id="wt1"></span></div><div id="wct"><button id="wsh" aria-label="Losowo"></button><button id="wpr" aria-label="Poprzedni"></button><button id="wpl" aria-label="Odtwarzaj"></button><button id="wnx" aria-label="Następny"></button><button id="wrp" aria-label="Powtarzaj"></button></div></div></div>
@@ -545,6 +547,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <div class="srow"><div class="frt"><div class="srt">Scena okna głównego</div><div class="srd">Obraz w siatce znaków, która pulsuje na rytm i reaguje na kursor. Matryca: okładka granego utworu. Profil: Twoje zdjęcie profilowe (bez zdjęcia: domyślny awatar). Poniższe opcje dotyczą obu.</div></div><div class="sg" id="sg-sc"><button data-v="profile">Profil</button><button data-v="matrix">Matryca</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Tryb nocny</div><div class="srd">Po dłuższym nieprzerwanym słuchaniu obraz powoli ciemnieje i zwalnia. Wraca do normy po kilku minutach przerwy.</div></div><button class="sw" role="switch" id="sw-night" aria-label="Tryb nocny" aria-checked="true"></button></div>
             <div class="srow" id="r-nmin"><div class="frt"><div class="srt">Kiedy zaczyna się ściemnianie</div><div class="srd">Ściemnianie zaczyna się po tym czasie i narasta przez kolejny taki sam odcinek, aż obraz jest o połowę ciemniejszy i wolniejszy.</div></div><div class="sg" id="sg-nmin"><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></div></div>
+            <div class="srow stk" id="r-mask"><div class="frt"><div class="srt">Maska obrazu</div><div class="srd">Z czego jest zbudowany obraz. Piksele: siatka znaków z kształtami i efektami poniżej. Półtony i Kolumny mają własne ustawienia, własną reakcję na rytm i własną animację przejścia przy zmianie utworu.</div></div><div class="cards" id="sg-mask"><button data-v="pixel"><b>Piksele</b><span>Siatka znaków (domyślnie)</span></button><button data-v="halftone"><b>Półtony</b><span>Kulki jak w druku, które pompuje bas</span></button><button data-v="columns"><b>Kolumny</b><span>Equalizer złożony z okładki</span></button></div></div>
+            <div class="srow stk" id="r-mkp" hidden><div class="frt"><div class="srt" id="mk-t"></div><div class="srd" id="mk-d"></div></div><div id="mk-rows"></div><div class="srd" id="mk-liv" style="margin-top:14px"></div></div>
             <div class="srow stk" id="r-msh"><div class="frt"><div class="srt">Kształt matrycy</div><div class="srd">Kółko, Equalizer i kształty z rytmem są na środku okna. Zorza i Okładka wypełniają całe okno.</div></div><div class="cards" id="sg-msh"><button data-v="circle"><b>Kółko</b><span>Klasyczne, na środku okna</span></button><button data-v="eq"><b>Equalizer</b><span>Słupki w rytm muzyki</span></button><button data-v="aurora"><b>Zorza</b><span>Wypełnia całe okno</span></button><button data-v="wide"><b>Okładka na całą szerokość</b><span>Obraz od krawędzi do krawędzi</span></button><button data-v="petals"><b>Płatki</b><span>Kwiat obraca się z każdym uderzeniem</span></button><button data-v="hex"><b>Sześciokąt</b><span>Z centrum wychodzą pierścienie</span></button><button data-v="orbit"><b>Orbity</b><span>Trzy satelity krążą w rytmie</span></button><button data-v="galaxy"><b>Galaktyka</b><span>Spiralne ramiona</span></button><button data-v="tiles"><b>Kafle</b><span>Kafelki wyskakują na uderzenie</span></button><button data-v="drops"><b>Krople</b><span>Łączące się, pulsujące krople</span></button></div></div>
             <div class="srow" id="r-zfx"><div class="frt"><div class="srt">Efekt zorzy</div><div class="srd">Zorza: klasyczne pasma. Rozproszona, Iskry i Pył to efekty z cząsteczkami. Mgławica to miękkie chmury.</div></div><div class="sg wr" id="sg-zfx"><button data-v="0">Zorza</button><button data-v="1">Rozproszona</button><button data-v="2">Iskry</button><button data-v="3">Pył</button><button data-v="5">Mgławica</button></div></div>
             <div class="srow" id="r-zpt"><div class="frt"><div class="srt">Cząsteczki</div><div class="srd">Losowo błyskające gwiazdy w tle zorzy, o różnej jasności. Wyłączone: znikają gwiazdy, a Rozproszona, Iskry i Pył pokazują zwykłą zorzę. Wybrany efekt się nie zmienia.</div></div><button class="sw" role="switch" id="sw-zpt" aria-label="Cząsteczki" aria-checked="true"></button></div>
@@ -644,8 +648,15 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var S = { np: true, dc: false, phys: 'light', particles: true, step: 5, started: false, i: 0, pos: 48, playing: false, vol: 0.7, muted: false, shuf: false, rep: false, que: false };
   var DC_ID = '', DC_ART = false;
   try { var sv0 = JSON.parse(localStorage.getItem('plr.social') || 'null'); if (sv0) { S.np = sv0.np !== false; S.dc = !!sv0.dc; DC_ID = typeof sv0.dcid === 'string' ? sv0.dcid.replace(/\D/g, '').slice(0, 25) : ''; DC_ART = !!sv0.dcart; } } catch (e) {}
-  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true };
-  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; } } catch (e) {}
+  var CO = { st: null, dyn: '', busy: false, pend: null, last: null, mem: {}, memK: [], db: null, puts: 0, ver: 'v1' }; /* Ożywienie obrazu, moduł niżej (coText i spółka) */
+  var MKD = { hS: 30, hGain: 1, hPush: 1, hRad: 220, cS: 40, cGain: 1, cFall: 1, cRad: 200, bg: 0.16, fit: 1, liv: 1, react: 1, speed: 1 };
+  var MKR = {
+    halftone: [['hS', 'Rozmiar kulek', 'Rozstaw kulek w siatce. Mniejsze kulki to więcej szczegółów, ale większe obciążenie karty graficznej.', 22, 48, 1, 0], ['hGain', 'Wielkość', 'Ogólna wielkość kulek.', 0.6, 1.5, 0.05, 2], ['hPush', 'Siła rozrzutu', 'Jak mocno stopa i kursor odpychają kulki.', 0.3, 2, 0.05, 2], ['hRad', 'Promień kursora', 'Wielkość okna, które kursor robi w kulkach.', 80, 360, 5, 0]],
+    columns: [['cS', 'Szerokość kolumny', 'Rozstaw słupków.', 20, 70, 1, 0], ['cGain', 'Czułość', 'Wysokość słupków względem widma.', 0.5, 2, 0.05, 2], ['cFall', 'Opadanie', 'Jak szybko słupki i nasadki opadają.', 0.3, 2, 0.05, 2], ['cRad', 'Zasięg kursora', 'Ile kolumn łapie kursor.', 60, 300, 5, 0]],
+    common: [['liv', 'Ożywienie obrazu', 'Model wycina pierwszy plan okładki: postać lub obiekt pulsuje i odpycha kulki (kolumny) w rytm stopy, werbla i hi-hatu, a tło ciemnieje i powoli dryfuje. 0 wyłącza. Przy nieczytelnej okładce efektu nie ma, zostają same maski.', 0, 1.5, 0.05, 2], ['bg', 'Widoczność okładki w tle', 'Przyciemniona okładka pod maską.', 0, 0.5, 0.01, 2], ['fit', 'Kadr okładki', 'Na całą szerokość przycina górę i dół okładki (przy szerokim oknie widać około połowy jej wysokości). Mniej: widać całą okładkę na środku, a boki wygasają.', 0, 1, 0.05, 2], ['react', 'Reakcja na dźwięk', 'Siła uderzeń, fal i błysków.', 0, 2, 0.05, 2], ['speed', 'Prędkość', 'Tempo animacji.', 0.5, 2, 0.05, 2]]
+  };
+  var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true, mask: 'pixel', mk: Object.assign({}, MKD) };
+  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; if (['pixel', 'halftone', 'columns'].indexOf(ui0.mask) >= 0) UI.mask = ui0.mask; if (ui0.mk && typeof ui0.mk === 'object') MKR.halftone.concat(MKR.columns, MKR.common).forEach(function (r) { var v = parseFloat(ui0.mk[r[0]]); if (isFinite(v)) UI.mk[r[0]] = clamp(v, r[3], r[4]); }); } } catch (e) {}
   function saveSoc() { try { localStorage.setItem('plr.social', JSON.stringify({ np: S.np, dc: S.dc, dcid: DC_ID, dcart: DC_ART })); } catch (e) {} }
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function coverBg(T) { var g = 'conic-gradient(from 200deg, ' + T.c[0] + ', ' + T.c[1] + ', ' + T.c[2] + ', ' + T.c[0] + ')'; return T.cover ? "url('" + T.cover + "') center/cover no-repeat, " + g : g; }
@@ -664,7 +675,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   if (window.ResizeObserver) { var mro = new ResizeObserver(function () { var e = $('npt'); if (e.firstChild) mqMeasure(e); }); mro.observe($('npt')); mro.observe($('npt').firstChild); }
   function render() {
     var T = TR[S.i];
-    $('tt').textContent = T.t; $('ts').textContent = T.a; $('tl0').textContent = fmt(S.pos); $('tl1').textContent = fmt(T.d); setBg($('bcov'), coverBg(T));
+    $('tt').textContent = T.t; $('ts').textContent = T.a; $('bcov').title = T.t + (T.a ? ' - ' + T.a : ''); $('tl0').textContent = fmt(S.pos); $('tl1').textContent = fmt(T.d); setBg($('bcov'), coverBg(T));
     if (typeof TH !== 'undefined' && TH && TH.mode === 'track') { var ta = trackAcc(T); if (ta !== TH.tk) { TH.tk = ta; applyTheme(); } }
     var p = S.pos / T.d * 100; $('sf').style.width = p + '%'; $('sk').style.left = p + '%'; $('seek').setAttribute('aria-valuenow', Math.round(p));
     setBg($('cg'), coverBg(T));
@@ -680,7 +691,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.7', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.9.9', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -944,8 +955,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     RH.e = Math.min(1, tot * 0.9);
   }
   var rhT = 0, rhLast = 0;
-  function rhPump() { var n = performance.now(), dt = Math.min(0.1, (n - rhLast) / 1000); rhLast = n; if (ra && an && S.playing && !AU.paused && dt > 0.002) { rhUpdate(dt); rhLive = true; } }
-  var rhLive = false, rhSeen = 0;
+  function rhPump() { var n = performance.now(), dt = Math.min(0.1, (n - rhLast) / 1000); rhLast = n; if (ra && an && S.playing && !AU.paused && dt > 0.002) { rhUpdate(dt); rhLive = true; rhIdle = 0; } else if (++rhIdle > 150 && rhT) { clearInterval(rhT); rhT = 0; } } /* po 1,5 s pauzy timer 10 ms się wyłącza (wraca przy odtwarzaniu) */
+  var rhLive = false, rhSeen = 0, rhIdle = 0;
   function rhDecay(dt) { var f = Math.exp(-dt / 0.16); RH.k *= f; RH.s *= Math.exp(-dt / 0.12); RH.h *= Math.exp(-dt / 0.07); RH.a += dt; }
   var rhSyn = 0;
   function rhSynth(dt, t) { rhSyn += dt; if (rhSyn >= 0.48) { rhSyn -= 0.48; RH.k = 1; RH.n++; RH.a = 0; RH.kv = 0.9; if ((RH.n & 1) === 0) { RH.s = 0.8; RH.ns++; } } if (Math.sin(t * 25) > 0.9) { RH.h = Math.max(RH.h, 0.5); } }
@@ -1626,7 +1637,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (window.__sim) { energy = window.__sim.e; beat = window.__sim.b; if (window.__sim.rh) Object.assign(RH, window.__sim.rh); }
     imTick(dt); var Tn = TR[S.i], covered = openId && ts - openTs > 800, idleScene = !S.playing && ts - ptrT > 2500 && IM.e === IM.t;
     mtAcc += dt;
-    if (!covered && !(idleScene && (fi & 1))) { scFx(mtAcc, t, energy, beat, Tn); mtAcc = 0; }
+    if (!covered && !(idleScene && fi % 3)) { scFx(mtAcc, t, energy, beat, Tn); mtAcc = 0; }
     if (massActive) drawMass(dt, energy);
     dAcc += dt; if (!dock.calm() || (fi & 1)) { dock.frame(dAcc, t, energy); dAcc = 0; }
     requestAnimationFrame(frame);
@@ -1646,7 +1657,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     st('main', 'left', mL + 'px'); st('main', 'width', (mR - mL) + 'px'); st('main', 'height', mH + 'px'); st('main', 'top', mTop + 'px');
     st('bar', 'left', bl + 'px'); st('bar', 'top', bt + 'px'); st('bar', 'width', bw + 'px'); st('bar', 'height', bh + 'px');
     ['info', 'ctl', 'rt'].forEach(function (id) { st(id, 'top', imL(0, 62, k) + 'px'); st(id, 'bottom', imL(44, 0, k) + 'px'); });
-    st('bcov', 'top', imL(22, 83, k) + 'px');
+    var xz = app.dataset.sz === 'xs'; st('bcov', 'top', imL(xz ? 4 : 22, xz ? 66 : 83, k) + 'px');
     var oL = imL(371, 350, k), oR = imL(370, 350, k);
     st('seek', 'left', (bl + oL) + 'px'); st('seek', 'top', imL(1552, 1416, k) + 'px'); st('seek', 'width', (bw - oL - oR) + 'px'); st('seek', 'height', imL(20, 8, k) + 'px');
     st('tl0', 'left', (bl + imL(221, 200, k)) + 'px'); st('tl1', 'left', (br - imL(350, 330, k)) + 'px'); st('tl0', 'top', imL(1548, 1406, k) + 'px'); st('tl1', 'top', imL(1548, 1406, k) + 'px');
@@ -1998,7 +2009,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ' vec3 gc = col * (.55 + .95 * Li) * mix(.6, 1., smoothstep(0., .2, Li)); gc = mix(gc, vec3(1.), .22 * smoothstep(.75, 1., Li));\n' +
     ' vec3 bg = vec3(.062, .066, .076) + col * Li * .06 * m; o = vec4((bg + gc * cov) * uDim, 1.);\n' +
     '}\n';
-  function glcResize() { var cv = $('glc'); if (!cv) return; var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(MW * scale * d); cv.height = Math.round(1564 * scale * d); }
+  function glcResize() { var d = Math.min(window.devicePixelRatio || 1, 2); ['glc', 'mkc'].forEach(function (id) { var cv = $(id); if (!cv) return; cv.width = Math.round(MW * scale * d); cv.height = Math.round(1564 * scale * d); }); }
   function glMake(name, fs) {
     var gl = SCN.gl; if (SCN.pr[name]) return SCN.pr[name];
     function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
@@ -2015,8 +2026,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     } catch (e) { SCN.ok = false; }
     return SCN.ok;
   }
-  function paintCover(T, im) {
-    var c = SCN.cv, x = c.getContext('2d'), n = 512;
+  function paintCover(T, im, tc) {
+    var c = tc || SCN.cv, x = c.getContext('2d'), n = 512;
     if (im) { var m = Math.min(im.width, im.height); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, n, n); return; }
     if (T.pf) {
       x.fillStyle = '#1b1c22'; x.fillRect(0, 0, n, n); x.fillStyle = '#fbf6ea'; x.beginPath(); x.arc(n / 2, n / 2, n * 0.46, 0, 6.2832); x.fill();
@@ -2026,8 +2037,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     var g = x.createConicGradient ? x.createConicGradient((200 - 90) * Math.PI / 180, n / 2, n / 2) : null;
     if (g) { g.addColorStop(0, T.c[0]); g.addColorStop(1 / 3, T.c[1]); g.addColorStop(2 / 3, T.c[2]); g.addColorStop(1, T.c[0]); x.fillStyle = g; } else x.fillStyle = T.c[1]; x.fillRect(0, 0, n, n);
   }
-  function levels(T) {
-    var c = document.createElement('canvas'); c.width = c.height = 40; var x = c.getContext('2d'); x.drawImage(SCN.cv, 0, 0, 40, 40); var d = x.getImageData(0, 0, 40, 40).data, a = [], i;
+  function levels(T, tc) {
+    var c = document.createElement('canvas'); c.width = c.height = 40; var x = c.getContext('2d'); x.drawImage(tc || SCN.cv, 0, 0, 40, 40); var d = x.getImageData(0, 0, 40, 40).data, a = [], i;
     for (i = 0; i < d.length; i += 4) a.push((0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255); a.sort(function (p, q) { return p - q; });
     var lo = a[Math.floor(a.length * 0.03)], hi = a[Math.floor(a.length * 0.97)]; if (hi - lo < 0.25) { var m = (hi + lo) / 2; lo = m - 0.125; hi = m + 0.125; } var md = clamp((a[a.length >> 1] - lo) / (hi - lo), 0.06, 0.94); return [lo, hi, clamp(Math.log(0.5) / Math.log(md), 0.35, 2.2)];
   }
@@ -2075,6 +2086,273 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     SCN.ph += dt * (0.1 + SCN.pl * (0.28 + energy * 0.3));
     try { glMake(name, name === 'matrix' ? FMAT : name === 'water' ? FWATER : name === 'glass' ? FGLASS : FPOST); glDraw(name, T, dt, energy, beat * SCN.pl); } catch (e) { SCN.ok = false; SCN.err = String(e.message || e); }
   }
+  /* maski obrazu: Półtony i Kolumny (własna kanwa WebGL2 #mkc, domyślna maska pikseli zostaje bez zmian) */
+  var MK = { lv: [[0, 1, 1], [0, 1, 1]], gl: null, ok: null, pr: {}, u: {}, tex: [null, null], a: 0, b: 0, tk: null, cv: null, st: null, vao: null, m: -1, gk: '', G: null, tr: { on: false, wave: 0, W: 600, E: 2000, sp: 1500 }, ri: [], ra: new Float32Array(40), rn: 0, rvx: 0, rvy: 0, rvf: 0, pt: { x: 0, y: 0, on: false }, SP: new Float32Array(64), SPR: new Float32Array(64), seen: null, mt: [null, null], co: [0, 0], cf: [0, 0], ce: [[.5, .5], [.5, .5]], KS: 1, SS: 1, HS: 1, en: 0, inten: 1, pl: 0, T: 0, vw: 2792, vh: 1280, attr: '', act: false };
+  /* Ożywienie obrazu: wycinanie pierwszego planu okładki. Model liczy proces główny Electrona (cutout.js, tylko program na Windows).
+     Maska 256x256 jest w pamięci i w IndexedDB (klucz = skrót treści okładki, więc cały album liczy się raz). Efekt siedzi w shaderze masek. */
+  function coAvail() { return !!(window.fpApp && window.fpApp.cutout); }
+  function coWanted() { return coAvail() && CO.st && CO.st.ok && UI.mask !== 'pixel' && UI.mk.liv > 0.001 && app.dataset.sz !== 'xs' && !document.hidden; }
+  /* czytelność: pierwszy plan 0,8%..62% obrazu i mało półprzezroczystych pikseli (rozmyty lub rozlany pierwszy plan = nieczytelna okładka) */
+  function coStrength(r) { if (r.fg < 0.008 || r.fg > 0.62) return 0; return clamp((0.6 - r.rt) / 0.3, 0, 1); }
+  function coText() {
+    var el = $('mk-liv'); if (!el) return; var t, d = CO.dyn;
+    if (!coAvail()) t = 'Ożywienie obrazu działa tylko w programie na Windows (w przeglądarce nie ma modelu wycinania).';
+    else if (!CO.st) t = 'Sprawdzam model wycinania...';
+    else if (!CO.st.ok) t = 'Ożywienie obrazu niedostępne: ' + CO.st.reason;
+    else if (UI.mk.liv <= 0.001) t = 'Ożywienie obrazu wyłączone (suwak na 0).';
+    else if (app.dataset.sz === 'xs') t = 'W najmniejszym oknie (1/3) ożywienie obrazu jest wyłączone, żeby oszczędzać zasoby.';
+    else if (d === 'busy') t = 'Liczę pierwszy plan tej okładki (kilka sekund, tylko raz dla każdej okładki)...';
+    else if (d === 'bad') t = 'Ta okładka jest nieczytelna dla modelu (rozmyty lub rozlany pierwszy plan), więc efektu nie ma: zostają same maski.';
+    else if (d.indexOf('ok:') === 0) t = 'Pierwszy plan wykryty, czytelność ' + d.slice(3) + '%.';
+    else t = 'Model gotowy. Pierwszy plan wykrywany jest przy każdej nowej okładce.';
+    if (el.textContent !== t) el.textContent = t;
+  }
+  function coHash(c) {
+    var t = coHash.c || (coHash.c = document.createElement('canvas')); t.width = t.height = 16; var x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, 16, 16);
+    var d = x.getImageData(0, 0, 16, 16).data, h = 2166136261, i; for (i = 0; i < d.length; i++) { if ((i & 3) === 3) continue; h ^= d[i] >> 3; h = Math.imul(h, 16777619); }
+    return CO.ver + (h >>> 0).toString(36);
+  }
+  function coDb(cb) {
+    if (CO.db) return cb(CO.db); if (CO.db === false) return cb(null);
+    try { var r = indexedDB.open('plr-cut', 1); r.onupgradeneeded = function () { r.result.createObjectStore('m'); }; r.onsuccess = function () { CO.db = r.result; cb(CO.db); }; r.onerror = r.onblocked = function () { CO.db = false; cb(null); }; } catch (e) { CO.db = false; cb(null); }
+  }
+  function coGet(key, cb) {
+    coDb(function (db) { if (!db) return cb(null); try { var q = db.transaction('m').objectStore('m').get(key); q.onsuccess = function () { cb(q.result || null); }; q.onerror = function () { cb(null); }; } catch (e) { cb(null); } });
+  }
+  function coPut(key, rec) {
+    coDb(function (db) {
+      if (!db) return; try { var tx = db.transaction('m', 'readwrite'), os = tx.objectStore('m'); os.put(rec, key);
+        if (++CO.puts % 25 === 0) { var all = [], cur = os.openCursor(); cur.onsuccess = function () { var c = cur.result; if (c) { all.push([c.key, c.value.t || 0]); c.continue(); } else if (all.length > 500) { all.sort(function (a, b) { return a[1] - b[1]; }); all.slice(0, all.length - 500).forEach(function (a) { os.delete(a[0]); }); } }; }
+      } catch (e) {}
+    });
+  }
+  function coRemember(key, rec) { if (!CO.mem[key]) { CO.memK.push(key); if (CO.memK.length > 24) delete CO.mem[CO.memK.shift()]; } CO.mem[key] = rec; }
+  function coApply(slot, rec) {
+    var gl = MK.gl; if (!gl || !MK.mt[slot]) return;
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, MK.mt[slot]); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(rec.m));
+    MK.co[slot] = coStrength(rec); MK.cf[slot] = 0; MK.ce[slot] = [rec.cx, rec.cy];
+  }
+  function coDone(L, rec) { if (MK.tk !== L.k) return; coApply(L.slot, rec); var k = coStrength(rec); CO.dyn = k > 0 ? 'ok:' + Math.round(k * 100) : 'bad'; coText(); }
+  /* wynik modelu 1024x1024 -> maska 256x256 + statystyki (udział pierwszego planu, udział półprzezroczystości, środek ciężkości) */
+  function coStats(u8) {
+    var o = new Uint8Array(65536), x, y, j, i, v, fg = 0, sm = 0, sw = 0, sx = 0, sy = 0;
+    for (y = 0; y < 256; y++) for (x = 0; x < 256; x++) {
+      v = 0; for (j = 0; j < 4; j++) { i = (y * 4 + j) * 1024 + x * 4; v += u8[i] + u8[i + 1] + u8[i + 2] + u8[i + 3]; } v >>= 4; o[y * 256 + x] = v;
+      if (v > 127) { fg++; sw += v; sx += x * v; sy += y * v; } if (v > 30 && v < 225) sm++;
+    }
+    return { m: o.buffer, fg: fg / 65536, rt: sm / Math.max(fg, 1), cx: sw ? sx / sw / 256 : 0.5, cy: sw ? sy / sw / 256 : 0.5, t: Date.now() };
+  }
+  function coInfer(im) {
+    var c = coInfer.c || (coInfer.c = document.createElement('canvas')), x, d, n = 1048576, f, i, mx = 1, r, g, b, m = Math.min(im.width, im.height);
+    c.width = c.height = 1024; x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, 1024, 1024);
+    d = x.getImageData(0, 0, 1024, 1024).data; f = new Float32Array(3 * n);
+    for (i = 0; i < d.length; i += 4) { if (d[i] > mx) mx = d[i]; if (d[i + 1] > mx) mx = d[i + 1]; if (d[i + 2] > mx) mx = d[i + 2]; }
+    var sc = 1 / mx; for (i = 0; i < n; i++) { f[i] = d[i * 4] * sc - 0.5; f[n + i] = d[i * 4 + 1] * sc - 0.5; f[2 * n + i] = d[i * 4 + 2] * sc - 0.5; }
+    return window.fpApp.cutout(f);
+  }
+  function coPump() {
+    if (CO.busy || !CO.pend) return; var L = CO.pend; CO.pend = null; if (!coWanted() || MK.tk !== L.k) return;
+    CO.busy = true; CO.dyn = 'busy'; coText();
+    var fin = function (res) {
+      CO.busy = false;
+      if (!res || !res.ok) { CO.st = { ok: false, reason: (res && res.reason) || 'brak odpowiedzi' }; CO.dyn = ''; coText(); return; }
+      var rec = coStats(res.m instanceof Uint8Array ? res.m : new Uint8Array(res.m)); coRemember(L.key, rec); coPut(L.key, rec); coDone(L, rec); coPump();
+    };
+    try { coInfer(L.im).then(fin, function (e) { fin({ ok: false, reason: String(e && e.message || e).slice(0, 160) }); }); } catch (e) { fin({ ok: false, reason: String(e && e.message || e).slice(0, 160) }); }
+  }
+  function coRequest(L) {
+    var m = CO.mem[L.key]; if (m) { coDone(L, m); return; }
+    coGet(L.key, function (rec) { if (MK.tk !== L.k) return; if (rec) { coRemember(L.key, rec); coDone(L, rec); } else { CO.pend = L; coPump(); } });
+  }
+  function coTick(dt) {
+    var s, L = CO.last; for (s = 0; s < 2; s++) if (MK.co[s] > 0 && MK.cf[s] < 1) MK.cf[s] = Math.min(1, MK.cf[s] + dt * 0.8);
+    if (L && !L.done && L.k === MK.tk && coWanted()) { L.done = true; coRequest(L); }
+  }
+  if (coAvail()) window.fpApp.cutoutStatus().then(function (st) { CO.st = st; coText(); }, function () { CO.st = { ok: false, reason: 'brak odpowiedzi programu.' }; coText(); });
+  var MKVQ = '#version 300 es\nvoid main(){ vec2 q = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(q * 2. - 1., 0., 1.); }';
+  /* wspólne: przejście między okładkami ma osobny kształt fali w każdej masce (uMode 0 = fala od środka, 1 = od osi pionowej) */
+  var MKCV = 'uniform vec2 uCan, uVis, uRes; uniform sampler2D uCov, uCov2; uniform float uMode, uWave, uTW, uS, uAA, uFit; uniform vec3 uLa, uLb; uniform sampler2D uMa, uMb; uniform vec2 uCo, uCeA, uCeB; uniform vec4 uBt;\n' +
+    'float trT(vec2 p){ vec2 c = .5 * uVis; float d = uMode < .5 ? length(p - c) : abs(p.x - c.x); return clamp((uWave - d) / uTW, 0., 1.); }\n' +
+    'float cm(float t){ return smoothstep(.42, .58, t); }\n' +
+    'float cden(){ return mix(uVis.y, max(uVis.x, uVis.y), uFit); }\n' +
+    '/* ożywienie obrazu: x = pierwszy plan, y = tło, z = krawędź postaci (wszystko razy siła) */\n' +
+    'vec3 liv(vec2 p, float t){ vec2 uv = (p - .5 * uVis) / cden() + .5; float w = cm(t); float ma = textureLod(uMa, uv, 0.).r, mb = textureLod(uMb, uv, 0.).r; float m = mix(ma, mb, w), cs = mix(uCo.x, uCo.y, w); return vec3(m * cs, (1. - m) * cs, 4. * m * (1. - m) * cs); }\n' +
+    'vec3 cvx(vec2 p, float lod, float m){ vec2 uv = (p - .5 * uVis) / mix(uVis.y, max(uVis.x, uVis.y), uFit) + .5; vec3 c = textureLod(uCov, uv, lod).rgb; if (m > .001) c = mix(c, textureLod(uCov2, uv, lod).rgb, m); float f = uFit > .999 ? 1. : smoothstep(0., .04, .5 - abs(uv.x - .5)); return mix(vec3(.15, .16, .19), c, f); }\n';
+  var MKBG = '#version 300 es\nprecision highp float; precision highp int;\n' + MKCV + 'uniform float uBg, uDim; out vec4 o;\n' +
+    'void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uCan.x / uRes.x); float t = trT(p); vec3 lf = uCo.x + uCo.y > .001 ? liv(p, t) : vec3(0.); float gb = (1. + lf.x * (uMode > .5 ? 1.8 + 1.4 * uBt.x : .5 * uBt.x)) * (1. - .5 * lf.y); o = vec4((vec3(.062, .066, .076) + cvx(p, 0., smoothstep(0., 1., t)) * uBg * gb) * uDim, 1.); }';
+  var MKVI = '#version 300 es\nprecision highp float; precision highp int;\n' + MKCV + 'uniform float uCols, uAsp; uniform sampler2D uSt;\n' +
+    'out vec2 vL; flat out vec4 vSt; flat out vec3 vCol; flat out vec2 vTr; flat out float vRow, vLum;\n' +
+    'void main(){ int cols = int(uCols); int id = gl_InstanceID; int cx = id % cols, cy = id / cols;\n' +
+    ' vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2. - 1.;\n' +
+    ' vec4 st = texelFetch(uSt, ivec2(cx, uMode > .5 ? 0 : cy), 0);\n' +
+    ' vec2 c, hf, cr; float row = 0.;\n' +
+    ' if (uMode < .5){ cr = vec2((float(cx) + .5 + .5 * float(cy & 1)) * uS, (float(cy) + .5) * uS * .5); c = cr + st.xy; hf = vec2(uS * .95); }\n' +
+    ' else { row = float(cy); cr = vec2((float(cx) + .5) * uS, uVis.y - (row + .5) * uS * uAsp); c = cr; hf = vec2(uS * .5, uS * uAsp * .5); }\n' +
+    ' float lod = clamp(log2(uS * 512. / max(uVis.x, uVis.y)), 0., 6.) + .3; float t = trT(cr); vec3 col; vec2 tr;\n' +
+    ' if (uMode < .5){ vec2 dv = cr - .5 * uVis; float s = sin(3.14159 * t); c += dv / (length(dv) + .001) * uS * .3 * s * s; col = cvx(cr, lod, cm(t)); vec3 lv = mix(uLa, uLb, cm(t)); vLum = pow(clamp((dot(col, vec3(.3, .59, .11)) - lv.x) / max(lv.y - lv.x, .05), 0., 1.), lv.z); tr = vec2(t, exp(-pow((t - .35) / .2, 2.)) * smoothstep(0., .04, t));\n' +
+    '  if (uCo.x + uCo.y > .001){ vec3 lf = liv(cr, t); vec2 ce = (mix(uCeA, uCeB, cm(t)) - .5) * cden() + .5 * uVis; vec2 aw = cr - ce; c += aw / (length(aw) + 40.) * lf.x * uS * (.9 * uBt.x + .4 * uBt.y) + lf.y * uS * .3 * vec2(sin(uBt.w * .45 + cr.y * .006), cos(uBt.w * .37 + cr.x * .005)); st.z += lf.x * (.12 + .55 * uBt.x + .2 * uBt.y) - lf.y * .24; st.w += lf.z * (.7 * uBt.z + .4 * uBt.y) + lf.x * .12 * uBt.x; vLum *= (1. - .42 * lf.y) * (1. + .16 * lf.x); } }\n' +
+    ' else { col = cvx(cr, lod, cm(t)); vLum = 0.; tr = vec2(t, 0.); if (uCo.x + uCo.y > .001){ vec3 lf = liv(cr, t); col = col * (1. + lf.x * (.5 + .7 * uBt.x)) * (1. - .45 * lf.y) + lf.z * .22 * (uBt.z + .5 * uBt.y); } }\n' +
+    ' vec2 pos = c + q * hf; gl_Position = vec4(pos.x / uCan.x * 2. - 1., 1. - pos.y / uCan.y * 2., 0., 1.);\n' +
+    ' vL = q * hf; vSt = st; vRow = row; vCol = col; vTr = tr; }';
+  var MKFI = '#version 300 es\nprecision highp float; precision highp int;\nuniform float uMode, uS, uAsp, uRows, uGain, uAA, uDim;\n' +
+    'in vec2 vL; flat in vec4 vSt; flat in vec3 vCol; flat in vec2 vTr; flat in float vRow, vLum; out vec4 o;\n' +
+    'float sdb(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }\n' +
+    'void main(){ vec3 col = vec3(0.); float al = 0.; float lum = vLum;\n' +
+    ' if (uMode < .5){ float t = vTr.x; float rf = 1. - .42 * pow(max(sin(3.14159 * t), 0.), 1.4) + .14 * sin(3.14159 * clamp((t - .55) / .45, 0., 1.));\n' +
+    '  float r = min(uS * (.08 + .34 * pow(lum, .9)) * clamp(1. + vSt.z, .15, 2.4) * uGain * rf, uS * .93); float d = length(vL); float a = 1. - smoothstep(r - uAA, r, d); float g = exp(-d * d / (r * r * 2.6 + 1.)) * .3;\n' +
+    '  vec3 c = vCol * (1.15 + vSt.w * 1.6 + vTr.y * .8) + vSt.w * .25; col = c * (a + g * .7); al = clamp(a + g * .45, 0., 1.); }\n' +
+    ' else { float hy = uS * uAsp * .5; float dd = sdb(vL, vec2(uS * .5 * .84, hy * .76), hy * .25); float a = smoothstep(uAA, -uAA, dd);\n' +
+    '  float lv = vSt.x * uRows; float lit = clamp(lv - vRow, 0., 1.); float pkc = step(abs(vRow - floor(vSt.y * uRows)), .5) * step(.5, vSt.y * uRows);\n' +
+    '  vec3 c = vCol * (.18 + lit * (1.05 + .55 * vRow / uRows)) * (1. + vSt.z * 1.5) * uGain; c = max(c, (vCol * .4 + .6) * pkc * .95); float ac = a * (.22 + .78 * max(lit, pkc)); col = c * ac; al = ac; }\n' +
+    ' o = vec4(col * uDim, al); }';
+  function mkMakeProg(vs, fs) {
+    var gl = MK.gl; function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+    var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); p._u = {}; return p;
+  }
+  function mkU(p, n) { return p._u[n] !== undefined ? p._u[n] : (p._u[n] = MK.gl.getUniformLocation(p, n)); }
+  function mkTex(fl, wrap) { var gl = MK.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, fl); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, fl === gl.NEAREST ? gl.NEAREST : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); return t; }
+  function mkEnsure() {
+    if (MK.ok !== null) return MK.ok;
+    try {
+      var cv = $('mkc'); glcResize(); var gl = cv.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) throw new Error('no gl'); MK.gl = gl;
+      MK.pr.bg = mkMakeProg(MKVQ, MKBG); MK.pr.cell = mkMakeProg(MKVI, MKFI);
+      MK.tex[0] = mkTex(gl.LINEAR_MIPMAP_LINEAR, gl.MIRRORED_REPEAT); MK.tex[1] = mkTex(gl.LINEAR_MIPMAP_LINEAR, gl.MIRRORED_REPEAT); MK.st = mkTex(gl.NEAREST, gl.CLAMP_TO_EDGE); MK.vao = gl.createVertexArray();
+      MK.cv = document.createElement('canvas'); MK.cv.width = MK.cv.height = 512;
+      for (var q = 0; q < 2; q++) { MK.mt[q] = mkTex(gl.LINEAR, gl.CLAMP_TO_EDGE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0])); }
+      MK.ok = true;
+    } catch (e) { MK.ok = false; MK.err = String(e.message || e); }
+    return MK.ok;
+  }
+  function mkOn() {
+    var on = UI.mask !== 'pixel' && MK.ok !== false && mkEnsure(), v = on ? UI.mask : '';
+    if (MK.attr !== v) { MK.attr = v; if (on) $('main').dataset.mk = v; else delete $('main').dataset.mk; } MK.act = on; return on;
+  }
+  function mkUpCover(slot) { var gl = MK.gl; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, MK.tex[slot]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, MK.cv); gl.generateMipmap(gl.TEXTURE_2D); }
+  /* okładka: nowa trafia do drugiego gniazda i odsłania się falą; pierwsza okładka wchodzi bez przejścia */
+  function mkCoverSync(T) {
+    var k = tkey(T) + '|' + (T.cover ? T.cover.length + T.cover.slice(-24) : 0) + '|' + T.c.join(); if (k === MK.tk) return;
+    var first = MK.tk === null; MK.tk = k; MK.tr.on = false; MK.a = MK.b; MK.b = first ? MK.a : 1 - MK.a; CO.last = null; CO.dyn = ''; MK.co[MK.b] = 0; MK.cf[MK.b] = 0; if (first) { MK.co[1 - MK.b] = 0; MK.cf[1 - MK.b] = 0; }
+    paintCover(T, null, MK.cv); mkUpCover(MK.b); MK.lv[MK.b] = levels(T, MK.cv); if (first) { mkUpCover(1 - MK.b); MK.lv[1 - MK.b] = MK.lv[MK.b]; }
+    if (T.cover) loadUrl(T.cover, function (im) { if (MK.tk !== k) return; paintCover(T, im, MK.cv); mkUpCover(MK.b); MK.lv[MK.b] = levels(T, MK.cv); if (first) { mkUpCover(1 - MK.b); MK.lv[1 - MK.b] = MK.lv[MK.b]; } CO.last = { k: k, im: im, slot: MK.b, first: first, key: coHash(MK.cv), done: false }; });
+    if (!first) { var vw = MK.vw, vh = MK.vh, tr = MK.tr; tr.on = true; tr.wave = 0; tr.sp = 1500; if (MK.m === 0) { tr.W = 640; tr.E = Math.hypot(vw / 2, vh / 2) + 680; } else { tr.W = 520; tr.E = vw / 2 + 560; } }
+  }
+  function mkBuild() {
+    var gl = MK.gl, P = UI.mk, G = MK.G = MK.G || {}, W = MW, H = 1564, na;
+    if (MK.m === 0) { G.S = P.hS; G.asp = 0.5; G.cols = Math.ceil(W / G.S) + 1; G.rows = Math.ceil(H / (G.S * 0.5)) + 1; }
+    else { G.S = P.cS; G.asp = 0.55; G.cols = Math.ceil(W / G.S); G.rows = Math.ceil(H / (G.S * 0.55)) + 1; }
+    G.n = G.cols * G.rows; na = MK.m === 0 ? G.n : G.cols;
+    ['x1', 'v1', 'x2', 'v2', 'x3', 'v3', 'hh'].forEach(function (k) { G[k] = new Float32Array(na); }); G.D = new Float32Array(na * 4); MK.ri = []; MK.gk = MK.m + '|' + G.S;
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, MK.st); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, G.cols, MK.m === 0 ? G.rows : 1, 0, gl.RGBA, gl.FLOAT, null);
+  }
+  /* widmo: prawdziwe z analizatora, a bez niego (YouTube, brak dźwięku) syntetyczne z obwiedni rytmu */
+  function mkSpec(dt) {
+    var SP = MK.SP, R = MK.SPR, i, j, live = ra && rdat && rhLive && S.playing && !window.__sim;
+    if (live) {
+      var sr = actx ? actx.sampleRate : 44100, hz = sr / ra.fftSize, nb = ra.frequencyBinCount;
+      for (i = 0; i < 64; i++) { var f0 = 40 * Math.pow(350, i / 64), f1 = 40 * Math.pow(350, (i + 1) / 64), i0 = Math.max(1, Math.round(f0 / hz)), i1 = Math.min(nb - 1, Math.max(i0, Math.round(f1 / hz))), s = -200; for (j = i0; j <= i1; j++) if (rdat[j] > s) s = rdat[j]; R[i] = Math.pow(clamp((s + 88) / 50, 0, 1), 1.7); }
+    } else {
+      var a = MK.en, t = MK.T;
+      for (i = 0; i < 64; i++) { var x = i / 64, sm = clamp((x - 0.5) / 0.5, 0, 1); R[i] = clamp((RH.k * Math.exp(-x * 12) * 0.7 + RH.s * Math.exp(-Math.pow((x - 0.32) / 0.18, 2)) * 0.9 + RH.h * sm * sm * (3 - 2 * sm) * 0.63 + a * 0.45 * (0.5 + 0.5 * Math.sin(t * 0.7 + x * 9)) * Math.exp(-x * 1.3) + a * 0.22 * (0.5 + 0.5 * Math.sin(t * 1.7 - x * 14))) * (0.5 + 0.7 * a), 0, 1); }
+    }
+    for (i = 0; i < 64; i++) SP[i] += (R[i] - SP[i]) * (1 - Math.exp(-dt / (R[i] > SP[i] ? 0.025 : 0.12)));
+  }
+  function mkBand(x) { return Math.min(63, Math.floor(Math.abs(x - MK.vw / 2) / (MK.vw / 2) * 64)); }
+  function mkRing(x, y, amp) { MK.ri.push({ t: MK.T, x: x, y: y, a: amp, s: 1500, g: 150 }); if (MK.ri.length > 8) MK.ri.shift(); }
+  function mkRingsPrep() {
+    var ri = MK.ri, i, r, R, n = 0, a = MK.ra;
+    for (i = ri.length - 1; i >= 0; i--) if (ri[i].s * (MK.T - ri[i].t) > 2500) ri.splice(i, 1);
+    for (i = 0; i < ri.length; i++) { r = ri[i]; R = r.s * (MK.T - r.t); a[n * 5] = r.x; a[n * 5 + 1] = r.y; a[n * 5 + 2] = R; a[n * 5 + 3] = r.a * Math.max(0, 1 - R / 2400); a[n * 5 + 4] = r.g; n++; }
+    MK.rn = n;
+  }
+  function mkRingAt(x, y) {
+    var a = MK.ra, n = MK.rn, i, vx = 0, vy = 0, f = 0, dx, dy, d, u, k;
+    for (i = 0; i < n; i++) { dx = x - a[i * 5]; dy = y - a[i * 5 + 1]; d = Math.sqrt(dx * dx + dy * dy) + 0.001; u = (d - a[i * 5 + 2]) / a[i * 5 + 4]; if (u > 3 || u < -3) continue; k = a[i * 5 + 3] * Math.exp(-u * u); f += k; vx += k * dx / d; vy += k * dy / d; }
+    MK.rvx = vx; MK.rvy = vy; MK.rvf = f;
+  }
+  function mkVis() { var G = MK.G; return { cx: Math.min(G.cols, Math.ceil(MK.vw / G.S) + 1), cy: Math.min(G.rows, Math.ceil(MK.vh / (G.S * G.asp)) + 1) }; }
+  function mkKick() { var P = UI.mk, R = P.react * MK.KS * (0.6 + 0.6 * MK.en); mkRing(MK.vw / 2, MK.vh / 2, R); if (MK.pt.on) mkRing(MK.pt.x, MK.pt.y, R * 0.5); }
+  function mkSnare() {
+    var P = UI.mk, G = MK.G, R = P.react * MK.SS, v = mkVis(), i, k, cx, cy;
+    if (MK.m === 0) { var y0 = Math.random() * MK.vh, S2 = G.S * 0.5, c0 = Math.max(0, Math.ceil((y0 - 70) / S2 - 0.5)), c1 = Math.min(v.cy - 1, Math.floor((y0 + 70) / S2 - 0.5)); for (cy = c0; cy <= c1; cy++) { if (Math.abs((cy + 0.5) * S2 - y0) >= 70) continue; for (cx = 0; cx < v.cx; cx++) { i = cy * G.cols + cx; G.v3[i] += 6 * R; G.hh[i] = Math.max(G.hh[i], 0.8); G.v1[i] += (cy & 1 ? 1 : -1) * 300 * R; } } }
+    else { for (k = 0; k < 7; k++) { cx = (Math.random() * v.cx) | 0; if (cx >= G.cols) continue; G.x1[cx] = 1; G.hh[cx] = 1; } }
+  }
+  function mkHat() {
+    var P = UI.mk, G = MK.G, R = P.react * MK.HS, v = mkVis(), i, k;
+    if (MK.m === 0) { for (k = 0; k < 22; k++) { i = ((Math.random() * v.cy) | 0) * G.cols + ((Math.random() * v.cx) | 0); G.hh[i] = 1; G.v3[i] += 4 * R; } }
+    else { for (k = 0; k < 6; k++) { i = (Math.random() * v.cx) | 0; if (i < G.cols) G.hh[i] = 1; } }
+  }
+  function mkClick() {
+    var G = MK.G, pt = MK.pt, c, d; mkRing(pt.x, pt.y, 1.6);
+    if (MK.m === 1) for (c = 0; c < G.cols; c++) { d = Math.abs((c + 0.5) * G.S - pt.x); G.x1[c] = Math.min(1, G.x1[c] + 0.7 * Math.exp(-d * d / 250000)); }
+  }
+  function mkSim(dt) {
+    var P = UI.mk, G = MK.G, steps = Math.max(1, Math.ceil(dt / (1 / 80))), hs = dt / steps, cols = G.cols, S2 = G.S, pw = MK.pl, B = P.react * MK.inten, pt = MK.pt, v = mkVis(), tr = MK.tr, s, cx, cy, i, x, y, d, f, dx, dy, ax, ay, rx, ry, rbT;
+    for (s = 0; s < steps; s++) {
+      mkRingsPrep();
+      if (MK.m === 0) {
+        var rad = P.hRad, pu = 2600 * P.hPush, ps = 7500 * P.hPush, dmp = Math.exp(-hs * 4);
+        for (cy = 0; cy < v.cy; cy++) { ry = (cy + 0.5) * S2 * 0.5; for (cx = 0; cx < v.cx; cx++) {
+          i = cy * cols + cx; rx = (cx + 0.5 + 0.5 * (cy & 1)) * S2; x = rx + G.x1[i]; y = ry + G.x2[i];
+          if (MK.rn) { mkRingAt(rx, ry); ax = pu * MK.rvx; ay = pu * MK.rvy; } else { ax = 0; ay = 0; }
+          rbT = pw * (0.7 * MK.SP[mkBand(rx)] * B + 0.1 * MK.en);
+          if (pt.on) { dx = x - pt.x; dy = y - pt.y; d = Math.sqrt(dx * dx + dy * dy) + 0.01; if (d < rad) { f = 1 - d / rad; ax += dx / d * f * f * ps; ay += dy / d * f * f * ps; rbT -= f * 0.85; } }
+          G.v1[i] += (ax - 60 * G.x1[i] - 5.5 * G.v1[i]) * hs; G.v2[i] += (ay - 60 * G.x2[i] - 5.5 * G.v2[i]) * hs; G.x1[i] += G.v1[i] * hs; G.x2[i] += G.v2[i] * hs;
+          G.v3[i] += (-40 * (G.x3[i] - rbT) - 7 * G.v3[i]) * hs; G.x3[i] += G.v3[i] * hs; G.hh[i] *= dmp;
+        } }
+      } else {
+        var crad = P.cRad, kA = 1 - Math.exp(-hs / 0.03), dh = Math.exp(-hs * 4);
+        for (cx = 0; cx < v.cx && cx < cols; cx++) {
+          x = (cx + 0.5) * S2; if (MK.rn) mkRingAt(x, MK.vh / 2); else MK.rvf = 0;
+          var T0 = pw * MK.SP[mkBand(x)] * P.cGain * (0.7 + 0.6 * MK.inten) * P.react + 0.05 + 0.03 * Math.sin(MK.T * 1.3 + cx * 0.7) + MK.rvf * 0.5 * pw;
+          if (pt.on && Math.abs(x - pt.x) < crad) { var f2 = 1 - Math.abs(x - pt.x) / crad; T0 = Math.max(T0, (1 - pt.y / MK.vh) * Math.sqrt(f2)); }
+          var gate = 0; if (tr.on) { var tc = clamp((tr.wave - Math.abs(x - MK.vw / 2)) / tr.W, 0, 1); gate = Math.pow(Math.max(Math.sin(Math.PI * tc), 0), 0.7); }
+          T0 = clamp(T0, 0, 1) * (1 - 0.98 * gate); var L = G.x1[cx];
+          if (T0 > L) L += (T0 - L) * kA; else L += (T0 - L) * (1 - Math.exp(-hs * (P.cFall * 3.2 + 14 * gate)));
+          G.x1[cx] = L; var pk = G.x2[cx]; if (L > pk) { pk = L; G.v2[cx] = 0; } else { G.v2[cx] -= (1.6 * P.cFall + 16 * gate) * hs; pk += G.v2[cx] * hs; if (pk < L) pk = L; } G.x2[cx] = pk; G.hh[cx] *= dh;
+        }
+      }
+    }
+  }
+  function mkCommon(p) {
+    var gl = MK.gl, cv = $('mkc'), tr = MK.tr;
+    gl.uniform2f(mkU(p, 'uCan'), MW, 1564); gl.uniform2f(mkU(p, 'uVis'), MK.vw, MK.vh); gl.uniform2f(mkU(p, 'uRes'), cv.width, cv.height); gl.uniform1f(mkU(p, 'uWave'), tr.on ? tr.wave : -1000); gl.uniform1f(mkU(p, 'uTW'), tr.W);
+    gl.uniform1f(mkU(p, 'uMode'), MK.m); gl.uniform1f(mkU(p, 'uS'), MK.G.S); gl.uniform1f(mkU(p, 'uAA'), MW / cv.width * 0.9); gl.uniform1f(mkU(p, 'uDim'), SCN.dim); gl.uniform1f(mkU(p, 'uFit'), UI.mk.fit); gl.uniform3fv(mkU(p, 'uLa'), MK.lv[MK.a]); gl.uniform3fv(mkU(p, 'uLb'), MK.lv[MK.b]);
+    var lv = app.dataset.sz === 'xs' ? 0 : UI.mk.liv, ca = MK.co[MK.a] * MK.cf[MK.a] * lv, cb = MK.co[MK.b] * MK.cf[MK.b] * lv, ea = MK.ce[MK.a], eb = MK.ce[MK.b];
+    gl.uniform2f(mkU(p, 'uCo'), ca, cb); gl.uniform2f(mkU(p, 'uCeA'), ea[0], ea[1]); gl.uniform2f(mkU(p, 'uCeB'), eb[0], eb[1]); gl.uniform4f(mkU(p, 'uBt'), RH.k, RH.s, RH.h, MK.T % 6000);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, MK.mt[MK.a]); gl.uniform1i(mkU(p, 'uMa'), 3); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, MK.mt[MK.b]); gl.uniform1i(mkU(p, 'uMb'), 4);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, MK.tex[MK.a]); gl.uniform1i(mkU(p, 'uCov'), 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, MK.tex[MK.b]); gl.uniform1i(mkU(p, 'uCov2'), 1);
+  }
+  function mkDraw() {
+    var gl = MK.gl, cv = $('mkc'), G = MK.G, P = UI.mk, D = G.D, i, n = G.n, m = MK.m, p;
+    gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND);
+    p = MK.pr.bg; gl.useProgram(p); mkCommon(p); gl.uniform1f(mkU(p, 'uBg'), P.bg); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (m === 0) { for (i = 0; i < n; i++) { D[i * 4] = G.x1[i]; D[i * 4 + 1] = G.x2[i]; D[i * 4 + 2] = G.x3[i]; D[i * 4 + 3] = G.hh[i]; } }
+    else { for (i = 0; i < G.cols; i++) { D[i * 4] = G.x1[i]; D[i * 4 + 1] = G.x2[i]; D[i * 4 + 2] = G.hh[i]; D[i * 4 + 3] = 0; } }
+    p = MK.pr.cell; gl.useProgram(p); mkCommon(p);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, MK.st); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, G.cols, m === 0 ? G.rows : 1, gl.RGBA, gl.FLOAT, m === 0 ? D : D.subarray(0, G.cols * 4)); gl.uniform1i(mkU(p, 'uSt'), 2);
+    gl.uniform1f(mkU(p, 'uCols'), G.cols); gl.uniform1f(mkU(p, 'uAsp'), G.asp); gl.uniform1f(mkU(p, 'uRows'), m === 1 ? MK.vh / (G.S * G.asp) : G.rows); gl.uniform1f(mkU(p, 'uGain'), (m === 0 ? P.hGain : 1) * (0.85 + 0.3 * MK.inten));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(MK.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m === 0 ? n : G.cols * G.rows); gl.disable(gl.BLEND);
+  }
+  function mkFx(dt, t, energy, T) {
+    var P = UI.mk, m = UI.mask === 'columns' ? 1 : 0, sp = P.speed;
+    dt = Math.min(dt, 0.05) * sp; lightCols(dt, T);
+    MK.vw = MW * qw; MK.vh = IM.mh; if (MK.m !== m || !MK.G || MK.gk !== m + '|' + (m ? P.cS : P.hS)) { MK.m = m; mkBuild(); }
+    MK.T += dt; MK.pl += ((S.playing ? 1 : 0) - MK.pl) * Math.min(1, dt * 2); MK.en = clamp((energy - 0.3) / 0.9, 0, 1) * MK.pl; MK.inten += ((0.6 + 0.7 * MK.en) - MK.inten) * (1 - Math.exp(-dt / 2));
+    mkCoverSync(T); coTick(dt); mkSpec(dt);
+    var sn = MK.seen; if (!sn) sn = MK.seen = [RH.n, RH.ns, RH.nh];
+    if (sn[0] !== RH.n) { sn[0] = RH.n; if (S.playing) { MK.KS = clamp(RH.k, 0.4, 1); mkKick(); } }
+    if (sn[1] !== RH.ns) { sn[1] = RH.ns; if (S.playing) { MK.SS = clamp(RH.s, 0.4, 1); mkSnare(); } }
+    if (sn[2] !== RH.nh) { sn[2] = RH.nh; if (S.playing) { MK.HS = clamp(RH.h, 0.4, 1); mkHat(); } }
+    var tr = MK.tr; if (tr.on) { tr.wave += dt * tr.sp; if (tr.wave >= tr.E) { tr.on = false; MK.a = MK.b; } }
+    mkSim(dt); try { mkDraw(); } catch (e) { MK.ok = false; MK.err = String(e.message || e); mkOn(); }
+  }
+  function mkPtr(e) { var r = $('main').getBoundingClientRect(); MK.pt.x = (e.clientX - r.left) / scale; MK.pt.y = (e.clientY - r.top) / scale; }
+  $('main').addEventListener('pointermove', function (e) { if (MK.act) { mkPtr(e); MK.pt.on = true; } });
+  $('main').addEventListener('pointerleave', function () { MK.pt.on = false; });
+  $('main').addEventListener('pointerdown', function (e) { if (!MK.act || !MK.G || e.target.closest('button, a, input, select, textarea, [role=button], [role=switch]')) return; mkPtr(e); MK.pt.on = true; mkClick(); });
+  if (window.__t) window.__t.MK = MK;
   /* kafelki */
   var TCOLS = 11, TROWS = 5, TC = 232, TG = 12;
   function css(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
@@ -2186,6 +2464,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       if (S.playing) { NT.t += dt; NT.r = 0; } else { NT.r += dt; if (NT.r > 300) NT.t = 0; }
       var nm = UI.nmin * 60, ntg = UI.night ? clamp((NT.t - nm) / nm, 0, 1) : 0; if (window.__sim && window.__sim.n != null) ntg = window.__sim.n;
       NT.k += (ntg - NT.k) * Math.min(1, dt * 0.6); SCN.dim = 1 - 0.5 * NT.k; var slow = 1 - 0.5 * NT.k;
+      if (mkOn()) { mkFx(dt * slow, t, energy, T); return; }
       SCN.fx = UI.mfx; SCN.sh = SHMAP[UI.mshape] || 0; SCN.st = UI.zpart && SCN.sh === 6; SCN.av = SCN.sh === 6 ? (UI.zpart || UI.zfx === 0 || UI.zfx === 5 ? UI.zfx : 0) : 0; matFx(dt * slow, t, energy, beat * SCN.pl * SCN.vn); glScene('matrix', dt * slow, energy, beat, T); return;
     }
     if (sc === 'glass') {
@@ -2208,7 +2487,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   function syncMat() {
     $('sw-night').setAttribute('aria-checked', UI.night ? 'true' : 'false'); $('r-nmin').style.opacity = UI.night ? 1 : 0.45; $('r-nmin').style.pointerEvents = UI.night ? '' : 'none';
     Array.prototype.forEach.call($('sg-nmin').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.nmin); });
-    var m = UI.scene === 'matrix' || UI.scene === 'profile', za = m && UI.mshape === 'aurora'; ['r-msh', 'r-mwv'].forEach(function (id) { $(id).hidden = !m; }); $('r-mfx').hidden = !m || za; ['r-zfx', 'r-zpt'].forEach(function (id) { $(id).hidden = !za; });
+    var m = UI.scene === 'matrix' || UI.scene === 'profile', px = m && UI.mask === 'pixel', za = px && UI.mshape === 'aurora'; ['r-msh', 'r-mwv'].forEach(function (id) { $(id).hidden = !px; }); $('r-mfx').hidden = !px || za; ['r-zfx', 'r-zpt'].forEach(function (id) { $(id).hidden = !za; });
+    $('r-mask').hidden = !m; $('r-mkp').hidden = !m || px; Array.prototype.forEach.call($('sg-mask').children, function (b) { b.classList.toggle('on', b.dataset.v === UI.mask); }); mkRows(); coText();
     Array.prototype.forEach.call($('sg-zfx').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.zfx); }); $('sw-zpt').setAttribute('aria-checked', UI.zpart ? 'true' : 'false');
     Array.prototype.forEach.call($('sg-msh').children, function (b) { b.classList.toggle('on', b.dataset.v === UI.mshape); });
     Array.prototype.forEach.call($('sg-mfx').children, function (b) { b.classList.toggle('on', +b.dataset.v === UI.mfx); });
@@ -2218,7 +2498,17 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('sg-mfx').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { UI.mfx = +b.dataset.v; saveUI(); syncMat(); } });
   $('sw-mwv').addEventListener('click', function () { if (this.disabled) return; UI.mwave = !UI.mwave; saveUI(); syncMat(); });
   $('sg-sc').addEventListener('click', function () { syncMat(); });
-  if (window.__t) { window.__t.TH = TH; window.__t.memSave = memSave; window.__t.thCol = thCol; window.__t.thWarn = thWarn; }
+  $('sg-mask').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { UI.mask = b.dataset.v; saveUI(); syncMat(); } });
+  var MKI = { halftone: ['Półtony', 'Okładka złożona z kulek: im jaśniejszy fragment, tym większa kulka, a każda kulka wisi na sprężynie. Stopa wysyła od środka pierścień, który je odpycha, werbel nadyma pas kulek i ślizga je na boki, hi-hat rozbłyska pojedyncze punkty, a pasma widma pompują ich wielkość. Kursor odpycha kulki i robi w nich okno, kliknięcie jest uderzeniem. Przy zmianie utworu fala od środka kurczy kulki, więc każda jest widoczna osobno z małymi przerwami, i odsłania nową okładkę.'], columns: ['Kolumny', 'Okładka pocięta na słupki z segmentów jak miernik LED. Wysokość słupka to pasmo widma (bas pośrodku, soprany na brzegach), opada powoli, a nad nim spada jasna nasadka. Stopa unosi falę przez kolumny, werbel wystrzeliwuje losowe słupki, hi-hat miga nasadkami. Kursor ustawia poziom kolumn pod sobą, kliknięcie je podbija. Przy zmianie utworu kolumny zapadają się od środka na boki, na dnie zmieniają okładkę i od razu odrastają.'] };
+  function mkRows() {
+    if (UI.mask === 'pixel' || MK.rowsFor === UI.mask) return; MK.rowsFor = UI.mask; var host = $('mk-rows'); host.innerHTML = ''; $('mk-t').textContent = 'Ustawienia: ' + MKI[UI.mask][0]; $('mk-d').textContent = MKI[UI.mask][1];
+    (UI.mask === 'halftone' ? MKR.halftone : MKR.columns).concat(MKR.common).forEach(function (r) {
+      var d = document.createElement('div'); d.className = 'rgrp'; d.innerHTML = '<div class="rgl"><span>' + r[1] + '</span><b></b></div><div class="srd" style="margin-bottom:6px">' + r[2] + '</div><input class="rg" type="range" min="' + r[3] + '" max="' + r[4] + '" step="' + r[5] + '" aria-label="' + r[1] + '">';
+      var inp = d.querySelector('input'), b = d.querySelector('b'); inp.value = UI.mk[r[0]]; b.textContent = (+UI.mk[r[0]]).toFixed(r[6]);
+      inp.addEventListener('input', function () { UI.mk[r[0]] = +inp.value; b.textContent = (+inp.value).toFixed(r[6]); saveUI(); if (r[0] === 'liv') coText(); }); host.appendChild(d);
+    });
+  }
+  if (window.__t) { window.__t.TH = TH; window.__t.CO = CO; window.__t.memSave = memSave; window.__t.thCol = thCol; window.__t.thWarn = thWarn; }
   render(); requestAnimationFrame(frame);
   window.__app = { S: S, render: render, step: function (n) { for (var k = 0; k < n; k++) frame(last + 16); } };
 })();

@@ -1,7 +1,7 @@
 {
   "name": "fluidplayer",
   "productName": "FluidPlayer",
-  "version": "0.9.7",
+  "version": "0.10.0",
   "description": "Prywatny odtwarzacz muzyki",
   "main": "main.js",
   "private": true,
@@ -17,9 +17,34 @@
   "build": {
     "appId": "pl.fluidplayer.app",
     "productName": "FluidPlayer",
-    "files": ["main.js", "preload.js", "discord.js", "FluidPlayer.html", "package.json"],
-    "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "discord.js",
+      "cutout.js",
+      "cutout-worker.js",
+      "FluidPlayer.html",
+      "package.json",
+      "node_modules/onnxruntime-node/**/*",
+      "node_modules/onnxruntime-common/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
@@ -28,6 +53,22 @@
       "createStartMenuShortcut": true,
       "shortcutName": "FluidPlayer"
     },
-    "compression": "normal"
+    "compression": "normal",
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/**"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models",
+        "filter": [
+          "isnet-general-use.onnx"
+        ]
+      }
+    ],
+    "npmRebuild": false
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1"
   }
 }
