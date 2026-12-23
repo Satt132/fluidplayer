@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1 (23.12.2026)
+- Biblioteka: prawy przycisk myszy na utworze (gdziekolwiek w wierszu, na liście utworów i w playliście) otwiera krótkie menu z dwiema opcjami: „Edytuj utwór" i „Usuń z biblioteki". Trzy kropki przy utworze działają jak dotąd (pełne menu).
+
 ## 0.11.0 (23.12.2026)
 - Nowa maska obrazu „Burza" (Ustawienia, Wygląd, Maska obrazu): trójwymiarowa spirala ok. 160 do 260 tys. cząsteczek wokół postaci z okładki i widza. Kolory, punkt światła i tło bierze z okładki. Stopa i werbel przyspieszają obrót i pompują spiralę, silne uderzenia ją rozszerzają. Przy starcie cząsteczki odrywają się od zewnątrz do środka, po pauzie wygasają, a zmiana utworu płynnie przechodzi do nowej okładki.
 - Postać wycięta przez model (Ożywienie obrazu, tylko program na Windows) stoi w środku z jasną obwódką i postrzępionym konturem; przed jej twarzą cząsteczki są wygaszane. Okładki, których model nie wytnie, a także przeglądarka i skala 1/3, dostają burzę bez postaci.

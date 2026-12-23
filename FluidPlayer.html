@@ -1325,15 +1325,16 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('dlg').addEventListener('click', function (ev) { if (ev.target === $('dlg')) closeDlg(); });
   function hideCm() { $('cm').hidden = true; $('cm').innerHTML = ''; }
   function newPl(r, firstId) { var p = { id: uid(), name: r.name, desc: r.desc || '', cover: r.cover || '', ids: firstId ? [firstId] : [] }; LIB.pls.push(p); savePls(); renderLib(); toast('Utworzono playlistę: ' + r.name); return p; }
-  function openCm(btn, id) {
-    var x = trById(id); if (!x) return; var cm = $('cm'), h = '<button role="menuitem" data-a="play">Odtwórz</button><button role="menuitem" data-a="edit">Edytuj utwór</button><div class="ch">Dodaj do playlisty</div>';
-    LIB.pls.forEach(function (p) { var has = p.ids.indexOf(id) >= 0; h += '<button role="menuitem" data-a="add" data-p="' + p.id + '"' + (has ? ' disabled' : '') + '>' + esc(p.name) + (has ? ' ✓' : '') + '</button>'; });
-    h += '<button role="menuitem" data-a="newadd">+ Nowa playlista…</button>';
+  function openCm(btn, id, pt) {
+    var x = trById(id); if (!x) return; var cm = $('cm'), h = pt ? '<button role="menuitem" data-a="edit">Edytuj utwór</button><button role="menuitem" class="dn" data-a="del">Usuń z biblioteki</button>' : '<button role="menuitem" data-a="play">Odtwórz</button><button role="menuitem" data-a="edit">Edytuj utwór</button><div class="ch">Dodaj do playlisty</div>';
+    if (!pt) LIB.pls.forEach(function (p) { var has = p.ids.indexOf(id) >= 0; h += '<button role="menuitem" data-a="add" data-p="' + p.id + '"' + (has ? ' disabled' : '') + '>' + esc(p.name) + (has ? ' ✓' : '') + '</button>'; });
+    if (!pt) { h += '<button role="menuitem" data-a="newadd">+ Nowa playlista…</button>';
     if (LIB.open) h += '<div class="ch">Ta playlista</div><button role="menuitem" data-a="unpl">Usuń z playlisty</button>';
-    h += '<div class="ch">Biblioteka</div><button role="menuitem" class="dn" data-a="del">Usuń z biblioteki</button>';
+    h += '<div class="ch">Biblioteka</div><button role="menuitem" class="dn" data-a="del">Usuń z biblioteki</button>'; }
     cm.innerHTML = h; cm.dataset.id = id; cm.hidden = false;
-    var o = $('ovlib').getBoundingClientRect(), r = btn.getBoundingClientRect(), L = (r.right - o.left) / scale - 580, T = (r.bottom - o.top) / scale + 8, H = cm.offsetHeight;
-    if (T + H > 1280 - 24) T = Math.max(24, (r.top - o.top) / scale - H - 8); cm.style.left = Math.max(24, L) + 'px'; cm.style.top = T + 'px'; var f = cm.querySelector('button'); if (f) f.focus();
+    var o = $('ovlib').getBoundingClientRect(), H = cm.offsetHeight, L, T;
+    if (pt) { L = Math.min((pt.x - o.left) / scale, $('ovlib').offsetWidth - 580 - 24); T = (pt.y - o.top) / scale; if (T + H > 1280 - 24) T = Math.max(24, T - H); }
+    else { var r = btn.getBoundingClientRect(); L = (r.right - o.left) / scale - 580; T = (r.bottom - o.top) / scale + 8; if (T + H > 1280 - 24) T = Math.max(24, (r.top - o.top) / scale - H - 8); } cm.style.left = Math.max(24, L) + 'px'; cm.style.top = T + 'px'; var f = cm.querySelector('button'); if (f) f.focus();
   }
   $('cm').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b || b.disabled) return; var id = $('cm').dataset.id, x = trById(id), a = b.dataset.a; hideCm(); if (!x) return;
@@ -1347,7 +1348,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       x.del = true; idbDel(id); try { URL.revokeObjectURL(x.url); } catch (e) {} LIB.pls.forEach(function (p3) { p3.ids = p3.ids.filter(function (z) { return z !== id; }); }); savePls(); QU = QU.filter(function (i) { return !TR[i].del; });
       if (TR[S.i] === x) { S.playing = false; AU.pause(); curLoaded = null; S.i = QU.length ? QU[0] : 0; S.pos = 0; } if (!QU.length) QU = [0, 1, 2]; renderLib(); render(); });
   });
-  document.addEventListener('pointerdown', function (ev) { if (!$('cm').hidden && !ev.target.closest('#cm') && !ev.target.closest('.tkm')) hideCm(); });
+  document.addEventListener('pointerdown', function (ev) { if (!$('cm').hidden && !ev.target.closest('#cm') && !ev.target.closest('.tkm') && !(ev.button === 2 && ev.target.closest('.tk'))) hideCm(); });
   /* zdarzenia biblioteki */
   $('limp').addEventListener('click', function () { ensureAudio(); $('lfile').click(); });
   $('lfile').addEventListener('change', function (ev) { var f = ev.target.files; if (f && f.length) importFiles(f); ev.target.value = ''; });
@@ -1357,6 +1358,9 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   function listClick(ev, ids) { var m = ev.target.closest('.tkm'); if (m) { ev.stopPropagation(); if (!$('cm').hidden && $('cm').dataset.id === m.dataset.m) hideCm(); else openCm(m, m.dataset.m); return; } var t = ev.target.closest('.tk'); if (t) playList(ids(), t.dataset.id); }
   $('tks').addEventListener('click', function (ev) { listClick(ev, function () { return liveTracks().map(function (x) { return x.id; }); }); });
   $('pdtk').addEventListener('click', function (ev) { listClick(ev, function () { var p = LIB.pls.filter(function (q) { return q.id === LIB.open; })[0]; return p ? p.ids : []; }); });
+  /* prawy przycisk na utworze (gdziekolwiek w wierszu): skrócone menu z edycją i usunięciem */
+  function listCtx(ev) { var t = ev.target.closest('.tk'); if (!t || !trById(t.dataset.id)) return; ev.preventDefault(); openCm(t, t.dataset.id, { x: ev.clientX, y: ev.clientY }); }
+  $('tks').addEventListener('contextmenu', listCtx); $('pdtk').addEventListener('contextmenu', listCtx);
   $('pls').addEventListener('click', function (ev) { var c = ev.target.closest('.pl'); if (c) { LIB.open = c.dataset.pid; renderLib(); } });
   ['tks', 'pdtk', 'pls'].forEach(function (id) { $(id).addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.tk, .pl')) { ev.preventDefault(); ev.target.click(); } }); });
   $('pdplay').addEventListener('click', function () { var p = LIB.pls.filter(function (q) { return q.id === LIB.open; })[0]; if (p) playList(p.ids, p.ids[0]); });
