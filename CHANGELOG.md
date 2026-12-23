@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 (23.12.2026)
+- Nowa maska obrazu „Burza" (Ustawienia, Wygląd, Maska obrazu): trójwymiarowa spirala ok. 160 do 260 tys. cząsteczek wokół postaci z okładki i widza. Kolory, punkt światła i tło bierze z okładki. Stopa i werbel przyspieszają obrót i pompują spiralę, silne uderzenia ją rozszerzają. Przy starcie cząsteczki odrywają się od zewnątrz do środka, po pauzie wygasają, a zmiana utworu płynnie przechodzi do nowej okładki.
+- Postać wycięta przez model (Ożywienie obrazu, tylko program na Windows) stoi w środku z jasną obwódką i postrzępionym konturem; przed jej twarzą cząsteczki są wygaszane. Okładki, których model nie wytnie, a także przeglądarka i skala 1/3, dostają burzę bez postaci.
+- Na wierzchu leży maska pikseli (siatka komórek 19 px). Suwak „Maska pikseli": 0 bez maski, 1 Lekka, 2 Średnia (domyślna), 3 Pełna. Suwak „Gęstość burzy". Liczba cząsteczek sama się zmniejsza, gdy klatki trwają dłużej niż 24 ms (w skali 1/3 maksymalnie 25 tys.).
+- Wzory ruchu spirali oparte na dokumencie „burza z okładki". Nie ma jeszcze: trybu OverDrive, plakietki w bibliotece, analizy biblioteki w tle, orbit i smug.
+- Testowane tylko w symulacji (SwiftShader na procesorze, prawdziwe okładki i maski z modelu); wydajność na prawdziwej karcie graficznej nie jest zmierzona.
+
 ## 0.10.0 (23.12.2026)
 - Ożywienie obrazu (tylko program na Windows, maski Półtony i Kolumny): model IS-Net wycina pierwszy plan okładki. Postać lub obiekt pulsuje i odpycha kulki w rytm stopy, werbla i hi-hatu, tło ciemnieje i powoli dryfuje, krawędź postaci błyska na hi-hacie. W Kolumnach postać wyłania się zza słupków i rozjaśnia na stopie. Suwak „Ożywienie obrazu" w ustawieniach maski (0 wyłącza), pod nim komunikat o stanie.
 - Okładka nieczytelna dla modelu (rozmyty lub rozlany pierwszy plan, brak wyraźnej postaci) jest wykrywana automatycznie: efektu nie ma, zostają same maski. Na 20 okładkach testowych czytelnych było 7, a 13 odrzucono.
