@@ -1,9 +1,5 @@
 # Changelog
 
-## 0.9.8 (23.12.2026)
-- Maski: w Ustawieniach, Wygląd jest wybór maski: Pikselowa (domyślna), Kafelkowa, Wyłączona (sama okładka). Każda maska ma własne ustawienia, a ustawienia pikselowej nie znikają przy zmianie.
-- Nowa maska kafelkowa: matowe szklane kafelki, których kolor pochodzi z okładki (albo ze stałej palety). Każdy kafelek to sprężyna sprzężona z sąsiadami, więc uderzenie rozchodzi się falą. Światło ma masę i podąża za kursorem. Stopa, werbel i hi-hat pobudzają kafelki. Opcje: siatka 4×4 do 7×7, kolory, sprężystość, siła fal. Działa przy otwartej kolejce i w trybie immersyjnym.
-
 ## 0.9.7 (23.12.2026)
 - Nowy silnik rytmu: osobny analizator przed kompresorem i głośnością, trzy pasma (stopa, werbel, hi-hat), wykrywanie narastania energii z progiem dopasowującym się do utworu, działa na własnym timerze. Stary detektor nie wykrywał nic przy stałym basie (analizator był nasycony). Testowane w symulacji na syntetycznych utworach ze znanymi uderzeniami, nie na prawdziwym sprzęcie.
 - Domyślny profil: nazwa „Guest" i losowy identyfikator (np. @guest7668). Zapisany wcześniej profil zostaje bez zmian.
