@@ -382,6 +382,19 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
 .crt { font-size: 54px; font-weight: 600; margin-bottom: 26px; }
 .crh { font-size: 30px; color: var(--mut); margin-bottom: 22px; }
 .cre { display: flex; justify-content: flex-end; gap: 18px; margin-top: 8px; }
+/* wyszukiwarka biblioteki */
+#fsr { position: absolute; inset: 0; z-index: 12; visibility: hidden; opacity: 0; transition: opacity .16s, visibility 0s linear .16s; -webkit-app-region: no-drag; } #fsr.on { visibility: visible; opacity: 1; transition: opacity .16s; }
+#fsc { position: absolute; inset: 0; background: rgba(6,7,9,.55); }
+#fsp { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: 1640px; max-height: 1180px; display: flex; flex-direction: column; gap: 22px; }
+#fsb { display: flex; align-items: center; gap: 22px; height: 132px; padding: 0 28px 0 40px; border-radius: 36px; background: #2a2b2f; box-shadow: 0 24px 70px rgba(0,0,0,.55); color: var(--mut); } #fsb:focus-within { box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 3px #7983f5; }
+#fsi svg { width: 54px; height: 54px; display: block; } #fsin { flex: 1; min-width: 0; height: 100%; font-size: 48px; color: #fff; background: none; border: 0; outline: 0; }
+.fsq { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; color: var(--mut); flex: none; } .fsq:hover { background: rgba(255,255,255,.1); color: #fff; } .fsq svg { width: 38px; height: 38px; }
+#fsl { background: #2a2b2f; border-radius: 36px; padding: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.55); overflow-y: auto; min-height: 0; } #fsl:empty { display: none; }
+#fsl .fh { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 12px; font-size: 32px; font-weight: 600; } #fsl .fh button { font-size: 28px; font-weight: 500; color: var(--mut); padding: 10px 18px; border-radius: 18px; } #fsl .fh button:hover { color: #fff; background: rgba(255,255,255,.08); }
+#fsl .fe { padding: 36px 22px; font-size: 34px; color: var(--mut); line-height: 1.4; }
+.fr { display: flex; align-items: center; gap: 28px; padding: 14px 20px 14px 14px; border-radius: 28px; cursor: pointer; } .fr:hover, .fr.sel { background: #3a3c42; } .fr .tkc { width: 96px; height: 96px; border-radius: 22px; } .fr .tkt { font-size: 38px; } .fr .tka { font-size: 30px; } .fr .tkd { font-size: 32px; }
+.fr.rc .fqi { width: 96px; display: grid; place-items: center; color: var(--mut); flex: none; } .fr.rc .fqi svg { width: 42px; height: 42px; } .fr.rc .tkt { font-weight: 500; } .fr .fsq { margin-left: 6px; }
+#app[data-sz=xs] #sbtn { display: none; } #app[data-sz=xs] #fsp { width: 2400px; top: 200px; } #app[data-sz=xs] #fsb { height: 190px; } #app[data-sz=xs] #fsin { font-size: 70px; } #app[data-sz=xs] .fr .tkt { font-size: 58px; } #app[data-sz=xs] .fr .tka { font-size: 44px; } #app[data-sz=xs] .fr .tkc { width: 140px; height: 140px; } #app[data-sz=xs] #fsl .fh, #app[data-sz=xs] #fsl .fe { font-size: 46px; } #app[data-sz=xs] .fr .tkd { font-size: 46px; }
 #toast { position: absolute; left: 50%; top: 150px; transform: translate(-50%, -20px); background: #0c0d0f; border: 3px solid rgba(255,255,255,.12); border-radius: 40px; padding: 18px 40px; font-size: 34px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 /* ---- skale okna: xs (1/3, poniżej 900 px): większe czcionki i elementy, mniej rzeczy ---- */
@@ -616,6 +629,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
       <button class="ib" id="rep" aria-label="Powtarzaj" aria-pressed="false"></button>
     </div>
     <div id="rt">
+      <button class="ib" id="sbtn" aria-label="Szukaj w bibliotece" aria-haspopup="dialog"></button>
       <div id="volw"><div id="vol" role="slider" aria-label="Głośność" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="trk"><div class="fil" id="vf"></div></div></div><button class="ib" id="vbtn" aria-label="Wycisz"></button></div>
       <button class="ib" id="que" aria-label="Kolejka" aria-pressed="false"></button>
     </div>
@@ -624,6 +638,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   <div class="mono tl" id="tl0"></div><div class="mono tl" id="tl1"></div>
   <audio id="au" preload="auto"></audio>
 <div id="toast" role="status"></div>
+<div id="fsr" aria-hidden="true"><div id="fsc"></div><div id="fsp" role="dialog" aria-label="Szukaj w bibliotece"><div id="fsb"><span id="fsi"></span><input id="fsin" type="text" placeholder="Szukaj w bibliotece" autocomplete="off" spellcheck="false" aria-label="Szukaj w bibliotece" aria-controls="fsl"><button id="fsx" class="fsq" aria-label="Wyczyść pole" hidden></button></div><div id="fsl" role="listbox"></div></div></div>
 </div>
 </div>
 <script>
@@ -636,7 +651,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var SOLID = { ff: 1, rw: 1, play: 1, pause: 1, prev: 1, next: 1 };
   function svg(n) { var s = SOLID[n]; return '<svg viewBox="0 0 24 24" fill="' + (s ? 'currentColor' : 'none') + '" stroke="' + (s ? 'none' : 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + IC[n] + '"/></svg>'; }
   function setIcon(id, n) { $(id).innerHTML = svg(n); }
-  ['shuf', 'prev', 'next', 'rep', 'que', 'user', 'gear', 'lib', 'pav', 'pbook', 'parrow', 'bmin', 'bmax', 'bx'].forEach(function (id) { setIcon(id, { bmin: 'min', bmax: 'max', bx: 'x', pav: 'user', pbook: 'share', parrow: 'arrow' }[id] || id); });
+  ['shuf', 'prev', 'next', 'rep', 'que', 'sbtn', 'user', 'gear', 'lib', 'pav', 'pbook', 'parrow', 'bmin', 'bmax', 'bx'].forEach(function (id) { setIcon(id, { bmin: 'min', bmax: 'max', bx: 'x', pav: 'user', pbook: 'share', parrow: 'arrow', sbtn: 'srch' }[id] || id); });
   $('bmax').firstChild.style.padding = '2px';
   Array.prototype.forEach.call(document.querySelectorAll('[data-ic]'), function (e) { e.innerHTML = svg(e.dataset.ic); });
 
@@ -692,7 +707,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.9.9', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview'];
+  var APP_VERSION = '0.11.2', APP_DATE = '23.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview', 'plr.search'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -800,7 +815,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     applyFx();
   }
   function setEd(on) { edOpen = on; $('prf').classList.toggle('ed', on); $('edp').setAttribute('aria-hidden', on ? 'false' : 'true'); $('pedit').classList.toggle('act', on); $('pedit').setAttribute('aria-expanded', on ? 'true' : 'false'); }
-  function onEsc() { if (cropOn) closeCrop(); else if (!$('fdlg').hidden) closeForm(); else if (!$('dlg').hidden) closeDlg(); else if (!$('cm').hidden) hideCm(); else if (LIB.open && openId === 'lib') { LIB.open = null; renderLib(); } else if (edOpen) setEd(false); else if (openId) closePanel(); else if (S.que) { S.que = false; render(); } }
+  function onEsc() { if ($('fsr').classList.contains('on')) closeSearch(); else if (cropOn) closeCrop(); else if (!$('fdlg').hidden) closeForm(); else if (!$('dlg').hidden) closeDlg(); else if (!$('cm').hidden) hideCm(); else if (LIB.open && openId === 'lib') { LIB.open = null; renderLib(); } else if (edOpen) setEd(false); else if (openId) closePanel(); else if (S.que) { S.que = false; render(); } }
   function setOn(id, on) { var el = $(PAN[id][0]), b = $(PAN[id][1]); el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); b.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); $('app').classList.toggle('pan', !!document.querySelector('.bub.open')); }
   function updMass() { clearTimeout(massTO); if (openId === 'prf') massActive = true; else massTO = setTimeout(function () { massActive = false; }, 900); }
   function closePanel() { if (!openId) return; hideCm(); closeDlg(); closeForm(); setEd(false); var id = openId; openId = null; setOn(id, false); updMass(); }
@@ -1358,6 +1373,90 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   function listClick(ev, ids) { var m = ev.target.closest('.tkm'); if (m) { ev.stopPropagation(); if (!$('cm').hidden && $('cm').dataset.id === m.dataset.m) hideCm(); else openCm(m, m.dataset.m); return; } var t = ev.target.closest('.tk'); if (t) playList(ids(), t.dataset.id); }
   $('tks').addEventListener('click', function (ev) { listClick(ev, function () { return liveTracks().map(function (x) { return x.id; }); }); });
   $('pdtk').addEventListener('click', function (ev) { listClick(ev, function () { var p = LIB.pls.filter(function (q) { return q.id === LIB.open; })[0]; return p ? p.ids : []; }); });
+  /* ===== wyszukiwarka biblioteki: po tytule i wykonawcy, z tolerancją literówek ===== */
+  var CYR = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'ґ': 'g', 'д': 'd', 'е': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i', 'і': 'i', 'ї': 'i', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'ch', 'ш': 'sh', 'щ': 'sch', 'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'є': 'ie' };
+  function sNorm(v) {
+    v = String(v || '').toLowerCase(); try { v = v.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    v = v.replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/[а-яіїєґ]/g, function (c) { return CYR[c] !== undefined ? CYR[c] : c; });
+    return v.replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function sDist(a, b) { /* odległość Damerau-Levenshteina (transpozycja = 1 błąd) */
+    var n = a.length, m = b.length, i, j, d = [], c; if (!n) return m; if (!m) return n;
+    for (i = 0; i <= n; i++) { d[i] = [i]; } for (j = 1; j <= m; j++) d[0][j] = j;
+    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) { c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && c && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+    return d[n][m];
+  }
+  function sHay(x) { var k = x.t + '|' + x.a; if (x._shk !== k) { x._shk = k; x._sh = sNorm(x.t + ' ' + x.a); x._sw = x._sh ? x._sh.split(' ') : []; x._sj = x._sh.replace(/ /g, ''); x._st = sNorm(x.t); } return x; }
+  /* wynik 0 = brak dopasowania; exact = true, gdy każde słowo trafiło dokładnie lub jako fragment */
+  function sScore(x, qs) {
+    sHay(x); var toks = qs.split(' '), tot = 0, exact = true, ti, wi, best, w, q, n, d, sc, allow;
+    for (ti = 0; ti < toks.length; ti++) {
+      q = toks[ti]; n = q.length; best = 0;
+      for (wi = 0; wi < x._sw.length; wi++) {
+        w = x._sw[wi];
+        if (w === q) sc = 100; else if (w.indexOf(q) === 0) sc = 80; else if (n >= 2 && w.indexOf(q) > 0) sc = 55; else sc = 0;
+        if (!sc && n >= 4) { allow = n <= 5 ? 1 : n <= 8 ? 2 : 3; d = Math.min(sDist(q, w), w.length > n ? sDist(q, w.slice(0, n)) : 9); if (d <= allow) sc = 40 - 8 * d; }
+        if (sc > best) best = sc;
+      }
+      if (!best && n >= 3 && x._sj.indexOf(q) >= 0) best = 45;
+      if (!best) return { s: 0 };
+      if (best < 55) exact = false; tot += best;
+    }
+    var sc2 = tot / toks.length; if (x._st.indexOf(qs) === 0) sc2 += 12;
+    return { s: sc2, exact: exact };
+  }
+  function sSearch(q) {
+    var qs = sNorm(q), out = [], i, r, L = liveTracks(); if (!qs) return { ex: [], fz: [], n: L.length };
+    for (i = 0; i < L.length; i++) { r = sScore(L[i], qs); if (r.s > 0) out.push({ x: L[i], s: r.s, ex: r.exact }); }
+    out.sort(function (a, b) { return b.s - a.s || (a.x.t < b.x.t ? -1 : 1); });
+    return { ex: out.filter(function (o) { return o.ex; }).slice(0, 8), fz: out.filter(function (o) { return !o.ex; }).slice(0, 8), n: L.length };
+  }
+  var SRC = { sel: -1, items: [], q: '', tm: 0, recents: [] };
+  try { var sr0 = JSON.parse(localStorage.getItem('plr.search') || '[]'); if (Array.isArray(sr0)) SRC.recents = sr0.filter(function (z) { return typeof z === 'string'; }).slice(0, 8); } catch (e) {}
+  function saveRecents() { if (window.__imp) return; try { localStorage.setItem('plr.search', JSON.stringify(SRC.recents)); } catch (e) {} }
+  function addRecent(q) { q = q.trim(); if (q.length < 2) return; SRC.recents = [q].concat(SRC.recents.filter(function (z) { return z.toLowerCase() !== q.toLowerCase(); })).slice(0, 8); saveRecents(); }
+  function frRow(x, i) { return '<div class="fr" role="option" data-i="' + i + '" data-id="' + x.id + '"><div class="tkc" style="background:' + coverBg(x) + '"></div><div class="tkx"><div class="tkt">' + esc(x.t) + '</div><div class="tka">' + esc(x.a) + '</div></div><div class="tkd">' + fmt(x.d) + '</div></div>'; }
+  function srRender() {
+    var q = $('fsin').value, h = '', i = 0, r; SRC.q = q; SRC.items = []; $('fsx').hidden = !q;
+    if (!q.trim()) {
+      if (SRC.recents.length) { h += '<div class="fh">Ostatnie wyszukiwania<button id="fsclr">Wyczyść</button></div>'; SRC.recents.forEach(function (z, k) { SRC.items.push({ rc: z }); h += '<div class="fr rc" role="option" data-i="' + (i++) + '" data-rc="' + k + '"><div class="fqi">' + svg('srch') + '</div><div class="tkx"><div class="tkt">' + esc(z) + '</div></div><button class="fsq" data-del="' + k + '" aria-label="Usuń z historii">' + svg('x') + '</button></div>'; }); }
+      else if (!liveTracks().length) h = '<div class="fe">Biblioteka jest pusta. Dodaj utwory z komputera, a tu je wyszukasz.</div>';
+    } else {
+      r = sSearch(q);
+      if (!r.n) h = '<div class="fe">Biblioteka jest pusta. Dodaj utwory z komputera, a tu je wyszukasz.</div>';
+      else if (!r.ex.length && !r.fz.length) h = '<div class="fe">Nic nie znaleziono dla „' + esc(q.trim()) + '". Sprawdź pisownię albo wpisz fragment tytułu lub wykonawcy.</div>';
+      else {
+        if (r.ex.length) { h += '<div class="fh">Utwory</div>'; r.ex.forEach(function (o) { SRC.items.push({ id: o.x.id }); h += frRow(o.x, i++); }); }
+        if (r.fz.length) { h += '<div class="fh">' + (r.ex.length ? 'Podobne wyniki' : 'Brak dokładnych wyników. Czy chodziło o:') + '</div>'; r.fz.forEach(function (o) { SRC.items.push({ id: o.x.id }); h += frRow(o.x, i++); }); }
+      }
+    }
+    $('fsl').innerHTML = h; SRC.sel = SRC.items.length && q.trim() ? 0 : -1; srMark();
+  }
+  function srMark() { Array.prototype.forEach.call($('fsl').querySelectorAll('.fr'), function (e) { var on = +e.dataset.i === SRC.sel; e.classList.toggle('sel', on); e.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); }); }
+  function openSearch() { var f = $('fsr'); if (f.classList.contains('on')) { $('fsin').focus(); return; } $('fsin').value = ''; srRender(); f.classList.add('on'); f.setAttribute('aria-hidden', 'false'); setTimeout(function () { $('fsin').focus(); }, 30); }
+  function closeSearch() { var f = $('fsr'); f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); $('fsin').blur(); }
+  function srPick(it) {
+    if (!it) return; if (it.rc !== undefined) { $('fsin').value = it.rc; srRender(); $('fsin').focus(); return; }
+    var x = trById(it.id); if (!x) return; addRecent($('fsin').value); closeSearch();
+    var o = LIB.open; LIB.open = null; playList(liveTracks().map(function (t) { return t.id; }), x.id); LIB.open = o;
+  }
+  setIcon('fsi', 'srch'); setIcon('fsx', 'x');
+  $('sbtn').addEventListener('click', openSearch);
+  $('fsc').addEventListener('click', closeSearch);
+  $('fsx').addEventListener('click', function () { $('fsin').value = ''; srRender(); $('fsin').focus(); });
+  $('fsin').addEventListener('input', function () { clearTimeout(SRC.tm); SRC.tm = setTimeout(srRender, 60); });
+  $('fsin').addEventListener('keydown', function (ev) {
+    var n = SRC.items.length;
+    if (ev.key === 'ArrowDown' && n) { ev.preventDefault(); SRC.sel = (SRC.sel + 1) % n; srMark(); }
+    else if (ev.key === 'ArrowUp' && n) { ev.preventDefault(); SRC.sel = SRC.sel <= 0 ? n - 1 : SRC.sel - 1; srMark(); }
+    else if (ev.key === 'Enter') { ev.preventDefault(); clearTimeout(SRC.tm); if (SRC.q !== $('fsin').value) srRender(); srPick(SRC.items[Math.max(SRC.sel, 0)]); }
+  });
+  $('fsl').addEventListener('click', function (ev) {
+    if (ev.target.closest('#fsclr')) { SRC.recents = []; saveRecents(); srRender(); return; }
+    var d = ev.target.closest('[data-del]'); if (d) { ev.stopPropagation(); SRC.recents.splice(+d.dataset.del, 1); saveRecents(); srRender(); $('fsin').focus(); return; }
+    var r = ev.target.closest('.fr'); if (r) srPick(SRC.items[+r.dataset.i]);
+  });
+  $('fsl').addEventListener('mousemove', function (ev) { var r = ev.target.closest('.fr'); if (r && +r.dataset.i !== SRC.sel) { SRC.sel = +r.dataset.i; srMark(); } });
   /* prawy przycisk na utworze (gdziekolwiek w wierszu): skrócone menu z edycją i usunięciem */
   function listCtx(ev) { var t = ev.target.closest('.tk'); if (!t || !trById(t.dataset.id)) return; ev.preventDefault(); openCm(t, t.dataset.id, { x: ev.clientX, y: ev.clientY }); }
   $('tks').addEventListener('contextmenu', listCtx); $('pdtk').addEventListener('contextmenu', listCtx);
@@ -1490,7 +1589,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     ['Głośniej', 'vol', ['↑'], function () { S.vol = clamp(S.vol + 0.05, 0, 1); S.muted = false; render(); }],
     ['Ciszej', 'vol', ['↓'], function () { S.vol = clamp(S.vol - 0.05, 0, 1); render(); }],
     ['Wycisz / Włącz dźwięk', 'mute', ['M'], function () { S.muted = !S.muted; render(); }],
-    ['Szukaj muzyki', 'srch', ['/'], function () { toast('Wyszukiwarka: w kolejnej partii'); }],
+    ['Szukaj w bibliotece', 'srch', ['/'], function () { openSearch(); }],
     ['Kolejka', 'que', ['Q'], function () { $('que').click(); }],
     ['Pełny ekran', 'full', ['F'], function () { try { if (window.fpApp) window.fpApp.toggleFull(); else if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('Pełny ekran niedostępny w podglądzie'); } }]
   ];

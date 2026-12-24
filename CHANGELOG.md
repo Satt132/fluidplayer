@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2 (24.12.2026)
+- Wyszukiwarka biblioteki: przycisk z lupą na lewo od suwaka głośności (w skali 1/3 ukryty) i skrót „/". Okienko z polem szukania przeszukuje tytuły i wykonawców utworów z biblioteki, ignoruje wielkość liter i polskie znaki, a cyrylicę dopasowuje po łacinie (np. „matriarhat" znajdzie „МАТРИАРХАТ"). Toleruje literówki i przestawione litery (podpowiada „Czy chodziło o:"). Strzałki i Enter wybierają wynik, Esc zamyka. Lista ostatnich wyszukiwań (do 8, z Wyczyść i usuwaniem pojedynczych) jest w danych eksportu.
+- Poprawka: numer wersji w Ustawieniach (Dane i wersja) pokazywał 0.9.9.
+
 ## 0.11.1 (23.12.2026)
 - Biblioteka: prawy przycisk myszy na utworze (gdziekolwiek w wierszu, na liście utworów i w playliście) otwiera krótkie menu z dwiema opcjami: „Edytuj utwór" i „Usuń z biblioteki". Trzy kropki przy utworze działają jak dotąd (pełne menu).
 
