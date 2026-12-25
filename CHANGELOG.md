@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.2 (25.12.2026)
+- Scena Piksele: opcja „Głębia z pierwszego planu” (Ustawienia, Wygląd; domyślnie wyłączona). Model wycinania (ten sam co w Półtonach i Kolumnach) znajduje pierwszy plan okładki, a siatka rysuje go dwa razy drobniej (komórki 10 zamiast 20), z lekko przyciemnionym tłem. Znaki maski zostają widoczne, ale pierwszy plan jest ostrzejszy. Wycięcie podąża za obrazem, więc działa w dowolnym miejscu okna, także przy kształcie „Okładka na całą szerokość”; nie działa przy Zorzy i tam, gdzie model nie znajdzie czytelnego pierwszego planu (wtedy zwykła siatka). Tylko w programie na Windows; wyniki wycinania są w tej samej pamięci podręcznej co dla Półtonów i Kolumn.
+
 ## 0.12.1 (25.12.2026)
 - Jasność okładki w oknie głównym: automatyczne przyciemnianie jasnych okładek (Ustawienia, Wygląd; domyślnie włączone, ciemnych okładek nie rusza), wspólny suwak korekty 50–150% oraz osobna korekta dla jednego utworu w oknie „Kadr i jasność okładki" (Edytuj utwór) z podglądem na żywo. Zmiana jest natychmiastowa, bez animacji przejścia. Dotyczy masek Półtony i Kolumny oraz sceny Piksele (tu słabiej, bo scena sama przyciemnia). Zdjęcie profilowe nie jest korygowane. Model wycinania liczy się na okładce bez korekty, więc cache wycięć działa tak samo.
 
