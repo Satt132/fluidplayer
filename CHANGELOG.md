@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.5 (25.12.2026)
+- ASCII: okładka widoczna pod znakami. Nowy suwak „Okładka pod znakami” (Ustawienia, Wygląd, tylko przy stylu ASCII; 0–100%, domyślnie 60%). Okładka jest próbkowana na poziomie piksela (gładko, nie komórkami), przyciemniona i dodatkowo przyciemniana pod samym znakiem, żeby znaki zostały czytelne.
+- Nowy styl siatki „Mozaika” (obok Kwadratów, Wzorów i ASCII): drobne kafelki 8×8 pikseli ekranu wyrównane do siatki ekranu (mikropiksel = 1 piksel, w większych oknach 2 lub 3), te same rodziny wzorów co Wzory, ale rzadziej okres 2 (szachownice), bo przy 1 px wyglądają jak szary raster. Działa w każdym rozmiarze okna, bez powrotu do kwadratów. Domyślnie nadal Kwadraty.
+- Spójność regionów wzorów liczona z pozycji w przestrzeni projektowej (a nie z numeru komórki), żeby rozmiar regionów nie zależał od rozmiaru kafelka.
+
 ## 0.12.4 (25.12.2026)
 - Styl siatki ASCII (Ustawienia, Wygląd, obok Kwadratów i Wzorów): obraz z prawdziwych znaków ` . : - = + * # % @ ` w wysokich komórkach 24×44 (ok. 1:2), znak wybierany z jasności. Atlas znaków rysowany systemowym fontem monospace (Cascadia/Consolas/DejaVu) z mipmapami. Kolor znaku to pastelowa wersja koloru okładki z lekkim, powoli płynącym przesunięciem barwy; tło czarne. Znaki zmieniają się z rytmem. Działa z Głębią z pierwszego planu (drobniejsze znaki na postaci). Poniżej ok. 6 px na znak wraca do kwadratów.
 - Wzory przerobione: zamiast szumu uporządkowane kafelki 8×8 z krat, rombów, krzyży, ukośnych X, kółek i macierzy dithera Bayera, w twardych czarno-białych pikselach (lekki odcień okładki). Rodziny wzorów tworzą spójne obszary, które powoli się przesuwają; część komórek przelosowuje się na uderzeniach rytmu.
