@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.3 (25.12.2026)
+- Styl siatki w scenie Piksele (Ustawienia, Wygląd): obok klasycznych Kwadratów nowe Wzory. Komórka ma 32 px i jest wypełniona symetrycznym wzorem z mikropikseli 8×8 (4×4 w komórkach pierwszego planu przy włączonej głębi); gęstość wzoru niesie jasność. Wzory przelosowują się powoli, a ok. 35% komórek na każdym uderzeniu rytmu. Gdy mikropiksele wypadają poniżej ok. 1,8 px na ekranie (najmniejsze okno), styl automatycznie wraca do kwadratów. Domyślnie nadal Kwadraty.
+- Optymalizacje: po wycięciu pierwszego planu okładka (zdekodowany obraz lub migawka) jest zwalniana z pamięci; w każdej klatce nie powstają już nowe tablice typowane dla pierścieni i fal.
+
 ## 0.12.2 (25.12.2026)
 - Scena Piksele: opcja „Głębia z pierwszego planu” (Ustawienia, Wygląd; domyślnie wyłączona). Model wycinania (ten sam co w Półtonach i Kolumnach) znajduje pierwszy plan okładki, a siatka rysuje go dwa razy drobniej (komórki 10 zamiast 20), z lekko przyciemnionym tłem. Znaki maski zostają widoczne, ale pierwszy plan jest ostrzejszy. Wycięcie podąża za obrazem, więc działa w dowolnym miejscu okna, także przy kształcie „Okładka na całą szerokość”; nie działa przy Zorzy i tam, gdzie model nie znajdzie czytelnego pierwszego planu (wtedy zwykła siatka). Tylko w programie na Windows; wyniki wycinania są w tej samej pamięci podręcznej co dla Półtonów i Kolumn.
 
