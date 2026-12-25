@@ -22,7 +22,7 @@ async def main():
         await pg.click('#blib'); await pg.wait_for_timeout(900)
         await pg.set_input_files('#lfile', ['/tmp/Krótki.wav']); await pg.wait_for_selector('#tks .tk'); await pg.wait_for_timeout(600)
         await pg.click('#tks .tk >> nth=0 >> .tkm'); await pg.click('#cm [data-a=edit]'); await pg.wait_for_timeout(300)
-        await pg.set_input_files('#ffile','/tmp/cover1.png'); await pg.wait_for_timeout(400); await pg.click('#fok'); await pg.wait_for_timeout(800)
+        await pg.set_input_files('#ffile','/tmp/cover1.png'); await pg.wait_for_selector('#wdlg:not([hidden])'); await pg.click('#wok'); await pg.wait_for_timeout(300); await pg.click('#fok'); await pg.wait_for_timeout(800)
         print('after import+cover', await listdir(pg))
         # reload: handles persist?
         await pg.reload(); await pg.wait_for_timeout(1200)

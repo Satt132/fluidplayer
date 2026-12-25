@@ -1,5 +1,5 @@
 """Test Ożywienia obrazu w prawdziwym Electronie (xvfb) z prawdziwym modelem i okładkami z /tmp/cut/paths.txt.
-Uruchom: python3 tools/test_cutout.py   (potrzebuje models/isnet-general-use.onnx i okładek; nie działa bez nich)"""
+Uruchom: python3 tools/test_cutout.py   (WIDE=1: z wycinkiem okładki dla okna głównego; potrzebuje models/isnet-general-use.onnx i okładek; nie działa bez nich)"""
 import asyncio, base64, os, subprocess, sys, time
 from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(__file__))
@@ -40,7 +40,7 @@ async def main():
             for i, n in enumerate(PICK):
                 c = cover(n)
                 t0 = time.time(); await pg.evaluate("__t.CO.dyn='wait'")
-                await pg.evaluate("([c,i])=>{ const T=__t.TR[i%2]; T.cover=c; T.c=['#888','#aaa','#444']; __t.S.i=i%2; if(window.__app) window.__app.render(); }", [c, i])
+                await pg.evaluate("([c,i,w])=>{ const T=__t.TR[i%2]; T.cover=c; T.crop=w?[0.1,0.1,0.8,0.8*0.4584*1.0]:null; T.c=['#888','#aaa','#444']; __t.S.i=i%2; if(window.__app) window.__app.render(); }", [c, i, bool(os.environ.get('WIDE'))])
                 res = None
                 for k in range(120):
                     await pg.wait_for_timeout(250)

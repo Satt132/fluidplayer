@@ -50,4 +50,7 @@ function run(data) {
   return job;
 }
 
-module.exports = { status, run, stop: stopChild, SIZE };
+// Zwalnia pamięć od razu (tryb kompaktowy), ale nigdy w trakcie liczenia: przerwane wnioskowanie wyglądałoby jak awaria modelu.
+function release() { if (!pending.size) stopChild(); }
+
+module.exports = { status, run, stop: stopChild, release, SIZE };

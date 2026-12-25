@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 (25.12.2026)
+- Usunięta maska „Burza" (kod, ustawienia i opis). Zapisana w ustawieniach wraca do domyślnej maski Piksele.
+- Edycja utworu: po wybraniu obrazka otwiera się okno „Kadr okładki w oknie głównym". Ramka ma proporcje okna głównego i mieści się w obrazie: można ją przesuwać (przeciąganie, strzałki) i przybliżać (suwak, kółko, plus i minus), a zbyt mały obraz nie pozwala na duże przybliżenie. Wybrany wycinek trafia na okno główne (maski Półtony i Kolumny oraz kształt „Szeroka" w masce Piksele); miniatury i pasek odtwarzacza dalej pokazują środek okładki. Przycisk „Kadr w oknie głównym" w formularzu pozwala poprawić kadr później, „Bez wycinka" przywraca domyślny wygląd. Oryginał obrazka (do 1600 px) zapisuje się razem z kadrem tylko wtedy, gdy kadr został wybrany.
+- Tryb kompaktowy: osobny przycisk w prawym górnym rogu, z dala od minimalizacji i zamknięcia (skrót K, także w Ustawieniach, Odtwarzanie). Program zwija się do wąskiego odtwarzacza (okno 2288:292, w Electronie około 1100 px szerokości, rozmiar da się zmieniać z zachowaniem proporcji) z okładką, tytułem, przyciskami, głośnością i paskiem postępu. Wyłącza scenę WebGL, dock, kolejkę, wyszukiwarkę i Ożywienie obrazu, zmniejsza bufory GL do 1×1 i od razu kończy proces wycinania. Poprzedni rozmiar i położenie okna wracają po wyjściu z trybu; tryb jest zapamiętywany.
+
 ## 0.11.2 (24.12.2026)
 - Wyszukiwarka biblioteki: przycisk z lupą na lewo od suwaka głośności (w skali 1/3 ukryty) i skrót „/". Okienko z polem szukania przeszukuje tytuły i wykonawców utworów z biblioteki, ignoruje wielkość liter i polskie znaki, a cyrylicę dopasowuje po łacinie (np. „matriarhat" znajdzie „МАТРИАРХАТ"). Toleruje literówki i przestawione litery (podpowiada „Czy chodziło o:"). Strzałki i Enter wybierają wynik, Esc zamyka. Lista ostatnich wyszukiwań (do 8, z Wyczyść i usuwaniem pojedynczych) jest w danych eksportu.
 - Poprawka: numer wersji w Ustawieniach (Dane i wersja) pokazywał 0.9.9.

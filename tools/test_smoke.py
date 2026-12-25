@@ -16,6 +16,7 @@ async def main():
         # edit first track
         await pg.click('#tks .tk >> nth=0 >> .tkm'); await pg.click('#cm [data-a=edit]'); await pg.wait_for_timeout(300)
         await pg.set_input_files('#ffile', '/tmp/cover1.png'); await pg.wait_for_timeout(500)
+        await pg.wait_for_selector('#wdlg:not([hidden])'); await pg.click('#wok'); await pg.wait_for_timeout(300)  # kadr okładki w oknie głównym (0.12.0)
         await pg.fill('#fn','Moja piosenka'); await pg.fill('#fa1','Albert')
         await pg.screenshot(path='/tmp/s_editform.png')
         await pg.click('#fok'); await pg.wait_for_timeout(500)
