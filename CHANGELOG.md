@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.6 (25.12.2026)
+- Wzory i Mozaika: okładka znów widoczna. Gęstość wzoru liczona jest z jasności samego obrazu (efekty rytmu dodają tylko ok. 35%), więc jasne okładki nie zamieniają się w białą plamę. Piksele wzoru mają prawdziwy kolor okładki z danego punktu (wcześniej jeden kolor na kafelek, a w 0.12.5 prawie biel), a wyłączone piksele pokazują okładkę przyciemnioną.
+- Suwak „Okładka pod znakami i wzorami” działa teraz dla ASCII, Wzorów i Mozaiki (domyślnie 60%); przy Kwadratach go nie ma.
+- Krzywa jasności wzorów łagodniejsza (pełne wypełnienie dopiero w najjaśniejszych miejscach).
+
 ## 0.12.5 (25.12.2026)
 - ASCII: okładka widoczna pod znakami. Nowy suwak „Okładka pod znakami” (Ustawienia, Wygląd, tylko przy stylu ASCII; 0–100%, domyślnie 60%). Okładka jest próbkowana na poziomie piksela (gładko, nie komórkami), przyciemniona i dodatkowo przyciemniana pod samym znakiem, żeby znaki zostały czytelne.
 - Nowy styl siatki „Mozaika” (obok Kwadratów, Wzorów i ASCII): drobne kafelki 8×8 pikseli ekranu wyrównane do siatki ekranu (mikropiksel = 1 piksel, w większych oknach 2 lub 3), te same rodziny wzorów co Wzory, ale rzadziej okres 2 (szachownice), bo przy 1 px wyglądają jak szary raster. Działa w każdym rozmiarze okna, bez powrotu do kwadratów. Domyślnie nadal Kwadraty.
