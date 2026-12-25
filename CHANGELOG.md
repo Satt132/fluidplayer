@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.4 (25.12.2026)
+- Styl siatki ASCII (Ustawienia, Wygląd, obok Kwadratów i Wzorów): obraz z prawdziwych znaków ` . : - = + * # % @ ` w wysokich komórkach 24×44 (ok. 1:2), znak wybierany z jasności. Atlas znaków rysowany systemowym fontem monospace (Cascadia/Consolas/DejaVu) z mipmapami. Kolor znaku to pastelowa wersja koloru okładki z lekkim, powoli płynącym przesunięciem barwy; tło czarne. Znaki zmieniają się z rytmem. Działa z Głębią z pierwszego planu (drobniejsze znaki na postaci). Poniżej ok. 6 px na znak wraca do kwadratów.
+- Wzory przerobione: zamiast szumu uporządkowane kafelki 8×8 z krat, rombów, krzyży, ukośnych X, kółek i macierzy dithera Bayera, w twardych czarno-białych pikselach (lekki odcień okładki). Rodziny wzorów tworzą spójne obszary, które powoli się przesuwają; część komórek przelosowuje się na uderzeniach rytmu.
+- Komórki sceny Piksele mają teraz rozmiar jako wektor (potrzebne dla ASCII); styl Kwadraty bez zmian.
+
 ## 0.12.3 (25.12.2026)
 - Styl siatki w scenie Piksele (Ustawienia, Wygląd): obok klasycznych Kwadratów nowe Wzory. Komórka ma 32 px i jest wypełniona symetrycznym wzorem z mikropikseli 8×8 (4×4 w komórkach pierwszego planu przy włączonej głębi); gęstość wzoru niesie jasność. Wzory przelosowują się powoli, a ok. 35% komórek na każdym uderzeniu rytmu. Gdy mikropiksele wypadają poniżej ok. 1,8 px na ekranie (najmniejsze okno), styl automatycznie wraca do kwadratów. Domyślnie nadal Kwadraty.
 - Optymalizacje: po wycięciu pierwszego planu okładka (zdekodowany obraz lub migawka) jest zwalniana z pamięci; w każdej klatce nie powstają już nowe tablice typowane dla pierścieni i fal.
