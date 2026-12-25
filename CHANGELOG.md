@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.1 (25.12.2026)
+- Jasność okładki w oknie głównym: automatyczne przyciemnianie jasnych okładek (Ustawienia, Wygląd; domyślnie włączone, ciemnych okładek nie rusza), wspólny suwak korekty 50–150% oraz osobna korekta dla jednego utworu w oknie „Kadr i jasność okładki" (Edytuj utwór) z podglądem na żywo. Zmiana jest natychmiastowa, bez animacji przejścia. Dotyczy masek Półtony i Kolumny oraz sceny Piksele (tu słabiej, bo scena sama przyciemnia). Zdjęcie profilowe nie jest korygowane. Model wycinania liczy się na okładce bez korekty, więc cache wycięć działa tak samo.
+
 ## 0.12.0 (25.12.2026)
 - Usunięta maska „Burza" (kod, ustawienia i opis). Zapisana w ustawieniach wraca do domyślnej maski Piksele.
 - Edycja utworu: po wybraniu obrazka otwiera się okno „Kadr okładki w oknie głównym". Ramka ma proporcje okna głównego i mieści się w obrazie: można ją przesuwać (przeciąganie, strzałki) i przybliżać (suwak, kółko, plus i minus), a zbyt mały obraz nie pozwala na duże przybliżenie. Wybrany wycinek trafia na okno główne (maski Półtony i Kolumny oraz kształt „Szeroka" w masce Piksele); miniatury i pasek odtwarzacza dalej pokazują środek okładki. Przycisk „Kadr w oknie głównym" w formularzu pozwala poprawić kadr później, „Bez wycinka" przywraca domyślny wygląd. Oryginał obrazka (do 1600 px) zapisuje się razem z kadrem tylko wtedy, gdy kadr został wybrany.
