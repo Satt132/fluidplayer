@@ -560,7 +560,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <div class="srow"><div class="frt"><div class="srt">Scena okna głównego</div><div class="srd">Obraz w siatce znaków, która pulsuje na rytm i reaguje na kursor. Matryca: okładka granego utworu. Profil: Twoje zdjęcie profilowe (bez zdjęcia: domyślny awatar). Poniższe opcje dotyczą obu.</div></div><div class="sg" id="sg-sc"><button data-v="profile">Profil</button><button data-v="matrix">Matryca</button></div></div>
             <div class="srow"><div class="frt"><div class="srt">Tryb nocny</div><div class="srd">Po dłuższym nieprzerwanym słuchaniu obraz powoli ciemnieje i zwalnia. Wraca do normy po kilku minutach przerwy.</div></div><button class="sw" role="switch" id="sw-night" aria-label="Tryb nocny" aria-checked="true"></button></div>
             <div class="srow" id="r-nmin"><div class="frt"><div class="srt">Kiedy zaczyna się ściemnianie</div><div class="srd">Ściemnianie zaczyna się po tym czasie i narasta przez kolejny taki sam odcinek, aż obraz jest o połowę ciemniejszy i wolniejszy.</div></div><div class="sg" id="sg-nmin"><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></div></div>
-            <div class="srow stk" id="r-mask"><div class="frt"><div class="srt">Maska obrazu</div><div class="srd">Z czego jest zbudowany obraz. Piksele: siatka znaków z kształtami i efektami poniżej. Półtony, Kolumny i Burza (spirala cząsteczek wokół postaci z okładki) mają własne ustawienia, własną reakcję na rytm i własną animację przejścia przy zmianie utworu.</div></div><div class="cards" id="sg-mask"><button data-v="pixel"><b>Piksele</b><span>Siatka znaków (domyślnie)</span></button><button data-v="halftone"><b>Półtony</b><span>Kulki jak w druku, które pompuje bas</span></button><button data-v="columns"><b>Kolumny</b><span>Equalizer złożony z okładki</span></button><button data-v="storm"><b>Burza</b><span>Spirala cząsteczek wokół postaci z okładki</span></button></div></div>
+            <div class="srow stk" id="r-mask"><div class="frt"><div class="srt">Maska obrazu</div><div class="srd">Z czego jest zbudowany obraz. Piksele: siatka znaków z kształtami i efektami poniżej. Półtony i Kolumny mają własne ustawienia, własną reakcję na rytm i własną animację przejścia przy zmianie utworu.</div></div><div class="cards" id="sg-mask"><button data-v="pixel"><b>Piksele</b><span>Siatka znaków (domyślnie)</span></button><button data-v="halftone"><b>Półtony</b><span>Kulki jak w druku, które pompuje bas</span></button><button data-v="columns"><b>Kolumny</b><span>Equalizer złożony z okładki</span></button></div></div>
             <div class="srow stk" id="r-mkp" hidden><div class="frt"><div class="srt" id="mk-t"></div><div class="srd" id="mk-d"></div></div><div id="mk-rows"></div><div class="srd" id="mk-liv" style="margin-top:14px"></div></div>
             <div class="srow stk" id="r-msh"><div class="frt"><div class="srt">Kształt matrycy</div><div class="srd">Kółko, Equalizer i kształty z rytmem są na środku okna. Zorza i Okładka wypełniają całe okno.</div></div><div class="cards" id="sg-msh"><button data-v="circle"><b>Kółko</b><span>Klasyczne, na środku okna</span></button><button data-v="eq"><b>Equalizer</b><span>Słupki w rytm muzyki</span></button><button data-v="aurora"><b>Zorza</b><span>Wypełnia całe okno</span></button><button data-v="wide"><b>Okładka na całą szerokość</b><span>Obraz od krawędzi do krawędzi</span></button><button data-v="petals"><b>Płatki</b><span>Kwiat obraca się z każdym uderzeniem</span></button><button data-v="hex"><b>Sześciokąt</b><span>Z centrum wychodzą pierścienie</span></button><button data-v="orbit"><b>Orbity</b><span>Trzy satelity krążą w rytmie</span></button><button data-v="galaxy"><b>Galaktyka</b><span>Spiralne ramiona</span></button><button data-v="tiles"><b>Kafle</b><span>Kafelki wyskakują na uderzenie</span></button><button data-v="drops"><b>Krople</b><span>Łączące się, pulsujące krople</span></button></div></div>
             <div class="srow" id="r-zfx"><div class="frt"><div class="srt">Efekt zorzy</div><div class="srd">Zorza: klasyczne pasma. Rozproszona, Iskry i Pył to efekty z cząsteczkami. Mgławica to miękkie chmury.</div></div><div class="sg wr" id="sg-zfx"><button data-v="0">Zorza</button><button data-v="1">Rozproszona</button><button data-v="2">Iskry</button><button data-v="3">Pył</button><button data-v="5">Mgławica</button></div></div>
@@ -664,15 +664,14 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   var DC_ID = '', DC_ART = false;
   try { var sv0 = JSON.parse(localStorage.getItem('plr.social') || 'null'); if (sv0) { S.np = sv0.np !== false; S.dc = !!sv0.dc; DC_ID = typeof sv0.dcid === 'string' ? sv0.dcid.replace(/\D/g, '').slice(0, 25) : ''; DC_ART = !!sv0.dcart; } } catch (e) {}
   var CO = { st: null, dyn: '', busy: false, pend: null, last: null, mem: {}, memK: [], db: null, puts: 0, ver: 'v1' }; /* Ożywienie obrazu, moduł niżej (coText i spółka) */
-  var MKD = { hS: 30, hGain: 1, hPush: 1, hRad: 220, cS: 40, cGain: 1, cFall: 1, cRad: 200, bg: 0.16, fit: 1, liv: 1, react: 1, speed: 1, sN: 1, sPx: 2 };
+  var MKD = { hS: 30, hGain: 1, hPush: 1, hRad: 220, cS: 40, cGain: 1, cFall: 1, cRad: 200, bg: 0.16, fit: 1, liv: 1, react: 1, speed: 1 };
   var MKR = {
     halftone: [['hS', 'Rozmiar kulek', 'Rozstaw kulek w siatce. Mniejsze kulki to więcej szczegółów, ale większe obciążenie karty graficznej.', 22, 48, 1, 0], ['hGain', 'Wielkość', 'Ogólna wielkość kulek.', 0.6, 1.5, 0.05, 2], ['hPush', 'Siła rozrzutu', 'Jak mocno stopa i kursor odpychają kulki.', 0.3, 2, 0.05, 2], ['hRad', 'Promień kursora', 'Wielkość okna, które kursor robi w kulkach.', 80, 360, 5, 0]],
     columns: [['cS', 'Szerokość kolumny', 'Rozstaw słupków.', 20, 70, 1, 0], ['cGain', 'Czułość', 'Wysokość słupków względem widma.', 0.5, 2, 0.05, 2], ['cFall', 'Opadanie', 'Jak szybko słupki i nasadki opadają.', 0.3, 2, 0.05, 2], ['cRad', 'Zasięg kursora', 'Ile kolumn łapie kursor.', 60, 300, 5, 0]],
-    storm: [['sN', 'Gęstość burzy', 'Ile cząsteczek jest widocznych naraz. Program sam zmniejsza ich liczbę, gdy karta graficzna nie nadąża.', 0.2, 1.5, 0.05, 2], ['sPx', 'Maska pikseli', '0: bez maski, obraz płynny. 1 Lekka: tło widać pod maską, znaki tylko na jasnych miejscach. 2 Średnia (domyślna). 3 Pełna: obraz tylko z siatki znaków.', 0, 3, 1, 0]],
     common: [['liv', 'Ożywienie obrazu', 'Model wycina pierwszy plan okładki: postać lub obiekt pulsuje i odpycha kulki (kolumny) w rytm stopy, werbla i hi-hatu, a tło ciemnieje i powoli dryfuje. 0 wyłącza. Przy nieczytelnej okładce efektu nie ma, zostają same maski.', 0, 1.5, 0.05, 2], ['bg', 'Widoczność okładki w tle', 'Przyciemniona okładka pod maską.', 0, 0.5, 0.01, 2], ['fit', 'Kadr okładki', 'Na całą szerokość przycina górę i dół okładki (przy szerokim oknie widać około połowy jej wysokości). Mniej: widać całą okładkę na środku, a boki wygasają.', 0, 1, 0.05, 2], ['react', 'Reakcja na dźwięk', 'Siła uderzeń, fal i błysków.', 0, 2, 0.05, 2], ['speed', 'Prędkość', 'Tempo animacji.', 0.5, 2, 0.05, 2]]
   };
   var UI = { volfix: true, mem: true, lights: true, lab: 'big', scene: 'profile', mshape: 'circle', mfx: 99, mwave: true, night: true, nmin: 30, zfx: 1, zpart: true, mask: 'pixel', mk: Object.assign({}, MKD) };
-  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; if (['pixel', 'halftone', 'columns', 'storm'].indexOf(ui0.mask) >= 0) UI.mask = ui0.mask; if (ui0.mk && typeof ui0.mk === 'object') MKR.halftone.concat(MKR.columns, MKR.storm, MKR.common).forEach(function (r) { var v = parseFloat(ui0.mk[r[0]]); if (isFinite(v)) UI.mk[r[0]] = clamp(v, r[3], r[4]); }); } } catch (e) {}
+  try { var ui0 = JSON.parse(localStorage.getItem('plr.ui') || 'null'); if (ui0) { UI.volfix = ui0.volfix !== false; UI.mem = ui0.mem !== false; UI.lights = ui0.lights !== false; if (['label', 'big', 'full'].indexOf(ui0.lab) >= 0) UI.lab = ui0.lab; if (['profile', 'matrix'].indexOf(ui0.scene) >= 0) UI.scene = ui0.scene; if (['circle', 'eq', 'aurora', 'wide', 'petals', 'hex', 'orbit', 'galaxy', 'tiles', 'drops'].indexOf(ui0.mshape) >= 0) UI.mshape = ui0.mshape; if (ui0.mfx === 99 || (ui0.mfx >= 10 && ui0.mfx <= 18)) UI.mfx = ui0.mfx; UI.mwave = ui0.mwave !== false; UI.night = ui0.night !== false; if ([15, 30, 60].indexOf(ui0.nmin) >= 0) UI.nmin = ui0.nmin; if ([0, 1, 2, 3, 5].indexOf(ui0.zfx) >= 0) UI.zfx = ui0.zfx; UI.zpart = ui0.zpart !== false; if (['pixel', 'halftone', 'columns'].indexOf(ui0.mask) >= 0) UI.mask = ui0.mask; if (ui0.mk && typeof ui0.mk === 'object') MKR.halftone.concat(MKR.columns, MKR.common).forEach(function (r) { var v = parseFloat(ui0.mk[r[0]]); if (isFinite(v)) UI.mk[r[0]] = clamp(v, r[3], r[4]); }); } } catch (e) {}
   function saveSoc() { try { localStorage.setItem('plr.social', JSON.stringify({ np: S.np, dc: S.dc, dcid: DC_ID, dcart: DC_ART })); } catch (e) {} }
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function coverBg(T) { var g = 'conic-gradient(from 200deg, ' + T.c[0] + ', ' + T.c[1] + ', ' + T.c[2] + ', ' + T.c[0] + ')'; return T.cover ? "url('" + T.cover + "') center/cover no-repeat, " + g : g; }
@@ -2242,7 +2241,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     var gl = MK.gl; if (!gl || !MK.mt[slot]) return;
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, MK.mt[slot]); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(rec.m));
-    MK.co[slot] = coStrength(rec); MK.cf[slot] = 0; MK.ce[slot] = [rec.cx, rec.cy]; stMask(slot, rec);
+    MK.co[slot] = coStrength(rec); MK.cf[slot] = 0; MK.ce[slot] = [rec.cx, rec.cy];
   }
   function coDone(L, rec) { if (MK.tk !== L.k) return; coApply(L.slot, rec); var k = coStrength(rec); CO.dyn = k > 0 ? 'ok:' + Math.round(k * 100) : 'bad'; coText(); }
   /* wynik modelu 1024x1024 -> maska 256x256 + statystyki (udział pierwszego planu, udział półprzezroczystości, środek ciężkości) */
@@ -2339,7 +2338,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     var on = UI.mask !== 'pixel' && MK.ok !== false && mkEnsure(), v = on ? UI.mask : '';
     if (MK.attr !== v) { MK.attr = v; if (on) $('main').dataset.mk = v; else delete $('main').dataset.mk; } MK.act = on; return on;
   }
-  function mkUpCover(slot) { var gl = MK.gl; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, MK.tex[slot]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, MK.cv); gl.generateMipmap(gl.TEXTURE_2D); stCols(slot); }
+  function mkUpCover(slot) { var gl = MK.gl; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, MK.tex[slot]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, MK.cv); gl.generateMipmap(gl.TEXTURE_2D); }
   /* okładka: nowa trafia do drugiego gniazda i odsłania się falą; pierwsza okładka wchodzi bez przejścia */
   function mkCoverSync(T) {
     var k = tkey(T) + '|' + (T.cover ? T.cover.length + T.cover.slice(-24) : 0) + '|' + T.c.join(); if (k === MK.tk) return;
@@ -2446,195 +2445,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     gl.uniform1f(mkU(p, 'uCols'), G.cols); gl.uniform1f(mkU(p, 'uAsp'), G.asp); gl.uniform1f(mkU(p, 'uRows'), m === 1 ? MK.vh / (G.S * G.asp) : G.rows); gl.uniform1f(mkU(p, 'uGain'), (m === 0 ? P.hGain : 1) * (0.85 + 0.3 * MK.inten));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(MK.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m === 0 ? n : G.cols * G.rows); gl.disable(gl.BLEND);
   }
-  /* Burza z okładki (maska "Burza"): trójwymiarowa spirala z cząsteczek wokół wyciętej postaci, w rytm muzyki.
-     Własna kanwa WebGL2 #stc. Kolejność: tło, cząsteczki za postacią, postać, cząsteczki przed postacią, maska pikselowa.
-     Wzory ruchu spirali pochodzą z dokumentu "burza z okładki" (wzory.py), przepisane na shader. */
-  var STH = 690, STZ = 3.2;
-  var STV = '#version 300 es\nprecision highp float; precision highp int;\n' +
-    'layout(location=0) in vec4 A0; layout(location=1) in vec4 A1; layout(location=2) in vec4 A2; layout(location=3) in vec4 A3; layout(location=4) in vec4 A4;\n' +
-    'uniform vec2 uCan, uVis, uOff, uFcA, uFcB; uniform float uSc, uPh, uRp, uT, uTk, uUd, uM, uStr, uX, uPass, uFgA, uFgB, uSpd, uGain;\n' +
-    'uniform sampler2D uCa, uCb; uniform vec3 uC1a, uC2a, uC1b, uC2b; uniform vec2 uLa, uLb;\n' +
-    'out vec4 vCol; out vec2 vq;\n' +
-    'float hs(float n){ return fract(sin(n * 91.3458) * 47453.5453); }\n' +
-    'vec3 spiral(float faza){ float R0 = A0.x, h0 = A0.y, kat = A0.z, dl = A0.w, obr = A1.x, osz = A1.y, skr = A1.z, fz = A1.w, wz = A2.x, grub = A2.y, mg = A2.z, o1 = A3.x, o2 = A3.y;\n' +
-    ' float w = .39 * uT; float k = kat + 6.2831853 * obr * faza + wz * dl * (mg > .5 ? 1.8 : 1.); k += .30 * sin(2. * k);\n' +
-    ' float fala = .05 * sin(3. * k - 6. * w + fz) + .02 * sin(6. * k + 9. * w + 2.1 * fz);\n' +
-    ' float R = max(R0 * (1. + .09 * uTk * sin(2. * k + fz)) - .05 * uUd + 1.25 * grub * o1 + .8 * fala, .8);\n' +
-    ' float h = h0 + skr * wz * dl + grub * o2 + fala * (.6 + .25 * R0) + .08 * R0 * sin(2. * k - 4. * w);\n' +
-    ' float x = R * sin(k), z = osz + R * cos(k), c = cos(.13), s = sin(.13); return vec3(x * c + (h - .75) * s, .75 - .9 * x * s + (h - .75) * c, z); }\n' +
-    'vec2 proj(vec3 p){ float z = max(p.z, .32); return vec2(872. + 900. * p.x / z, ' + STH + '. - 900. * p.y / z); }\n' +
-    'vec2 toD(vec2 r){ return vec2((r.x - 870.) * uSc + .5 * uVis.x, (r.y - 480.) * uSc + .5 * uVis.y) + uOff; }\n' +
-    'void main(){\n' +
-    ' vec2 qc = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2. - 1.; float R0 = A0.x, los = A2.w;\n' +
-    ' float dm = .76, dly = dm * (1. - clamp((R0 - 1.) / 4.2, 0., 1.)); float mi = clamp(uM * (1. + dm) - dly, 0., 1.); float m = mi * mi * (3. - 2. * mi);\n' +
-    ' vec3 ws = spiral(uPh); vec3 wp = spiral(uPh - .0167 * uSpd);\n' +
-    ' float r = .30 + .0365 * floor(82. * sqrt(.96 * A3.z + .04)); float kk = 6.2831853 * (A3.w + uRp); float xr = r * sin(kk), yr = 1.02 + .93 * r * cos(kk), zr = ' + STZ + ' + .75 + .42 * r * cos(kk);\n' +
-    ' vec2 sr = vec2(872. + 1600. * xr / zr, 790. - 1600. * yr / zr);\n' +
-    ' vec2 st = proj(ws), sp = proj(wp); vec2 rf = mix(sr, st, m); float z = mix(zr, ws.z, m);\n' +
-    ' vec2 p = toD(rf); vec2 vel = (toD(st) - toD(sp)) * m;\n' +
-    ' float pass = z < ' + STZ + ' ? 1. : 0.; float vis = step(los, .28 + .72 * uStr);\n' +
-    ' vec2 uvp = (p - .5 * uVis) / uVis.y + .5; vec3 bg = mix(textureLod(uCa, uvp, 6.).rgb, textureLod(uCb, uvp, 6.).rgb, uX);\n' +
-    ' float lum = dot(bg, vec3(.3, .59, .11));\n' +
-    ' float grp = step(A4.x, .24); vec3 c1 = mix(uC1a, uC1b, uX), c2 = mix(uC2a, uC2b, uX);\n' +
-    ' vec3 own = bg * 1.35 + .06; vec3 sc = grp > .5 ? mix(own, c2, .60) : mix(own, c1, .52);\n' +
-    ' vec2 lpU = mix(uLa, uLb, uX); vec2 lpD = (lpU - .5) * uVis.y + .5 * uVis; vec2 lpR = vec2((lpD.x - uOff.x - .5 * uVis.x) / uSc + 870., (lpD.y - uOff.y - .5 * uVis.y) / uSc + 480.);\n' +
-    ' vec3 lt = vec3((lpR.x - 872.) / 900. * 4.6, (' + STH + '. - lpR.y) / 900. * 4.6, 4.6); float d = length(ws - lt);\n' +
-    ' float j = .15 + 1.7 * exp(-d) + .55 * exp(-d / 2.7); if (ws.z < ' + STZ + ' - .12) j = max(j, .40);\n' +
-    ' j *= 1.18 * (1. + .34 * uTk + .16 * uUd) * clamp(1.25 - .13 * (ws.z - ' + STZ + '), .45, 1.2);\n' +
-    ' float sk = 3.5 / max(ws.z, .5); float rad = clamp(1.3 * pow(sk, 1.5) * (.5 + .95 * los * los), .8, 9.);\n' +
-    ' float radS = rad * uSc, radR = (.5 + 1.5 * clamp(lum * 1.6, 0., 1.)) * uSc * 1.15; float rr = mix(radR, radS, m);\n' +
-    ' float aS = smoothstep(.5, 1.1, ws.z) * vis * j * 1.7, aR = (.35 + .8 * lum) * .55; float al = mix(aR, aS, m);\n' +
-    ' vec3 col = mix(bg * 1.5 + .05, sc, m);\n' +
-    ' float vl = length(vel); vec2 dir = vl > .01 ? vel / vl : vec2(1., 0.); float len = clamp(vl * 3., 0., 40. * rr); vec2 nrm = vec2(-dir.y, dir.x);\n' +
-    ' vec2 fc = mix(uFcA, uFcB, uX); float fg = mix(uFgA, uFgB, uX); vec2 fe = (p - fc) / (vec2(215., 270.) * uSc); float clr = mix(1., smoothstep(.75, 1.25, length(fe)), fg * pass);\n' +
-    ' al *= clr; float onP = (uPass < .5 ? 1. - pass : pass);\n' +
-    ' vec2 pos = p + dir * (qc.x * (rr + len * .5) - len * .5) + nrm * qc.y * max(rr * .55, .55 * uSc);\n' +
-    ' gl_Position = onP > .5 && al > .002 && ws.z > .4 ? vec4(pos.x / uCan.x * 2. - 1., 1. - pos.y / uCan.y * 2., 0., 1.) : vec4(2., 2., 2., 1.);\n' +
-    ' vq = qc * vec2(1., 1.); vCol = vec4(col, al * uGain * (rr / max(rr + len * .35, .01))); }';
-  var STF = '#version 300 es\nprecision highp float; in vec4 vCol; in vec2 vq; out vec4 o;\nvoid main(){ float a = smoothstep(1., .25, length(vq)); o = vec4(vCol.rgb * vCol.a * a, 1.); }';
-  var STBG = '#version 300 es\nprecision highp float; uniform vec2 uCan, uVis, uRes; uniform sampler2D uCa, uCb; uniform float uX, uTk, uBgK; uniform vec2 uLa, uLb; uniform vec3 uC1a, uC1b; out vec4 o;\n' +
-    'void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uCan.x / uRes.x); vec2 uv = (p - .5 * uVis) / uVis.y + .5;\n' +
-    ' vec3 c = mix(textureLod(uCa, uv, 6.5).rgb, textureLod(uCb, uv, 6.5).rgb, uX); vec2 lp = mix(uLa, uLb, uX); vec2 dd = (uv - lp) * vec2(uVis.y / uVis.x * 1.9, 1.); float g = exp(-dot(dd, dd) / .06);\n' +
-    ' vec3 c1 = mix(uC1a, uC1b, uX); vec3 gl = mix(c1, vec3(1.), .35) * g * (.13 + .06 * uTk);\n' +
-    ' o = vec4(vec3(.059, .063, .07) + c * uBgK + gl, 1.); }';
-  var STFG = '#version 300 es\nprecision highp float; uniform vec2 uCan, uVis, uRes; uniform sampler2D uCa, uCb, uMa, uMb; uniform float uX, uFa, uFb, uTk, uT; uniform vec3 uC1a, uC1b; out vec4 o;\n' +
-    'float hs2(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }\n' +
-    'vec4 fig(sampler2D cv, sampler2D mk, vec2 uv, float f, vec3 c1){\n' +
-    ' if (f < .002 || uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec4(0.);\n' +
-    ' float m = texture(mk, uv).r; float zone = smoothstep(.35, .75, hs2(floor(uv * 9.) + 3.)); float jit = (hs2(uv * 90. + floor(uT * 9.)) - .5) * (.10 + .26 * uTk) * zone;\n' +
-    ' float a = smoothstep(.40 + jit, .60 + jit, m) * f; float rr = 15. / uVis.y; float mb = m;\n' +
-    ' for (int i = 0; i < 8; i++){ float an = float(i) * .7854; mb += texture(mk, uv + rr * vec2(cos(an), sin(an))).r; } mb /= 9.;\n' +
-    ' float edge = a * (1. - smoothstep(.55, .98, mb)); vec3 col = textureLod(cv, uv, 0.).rgb; vec3 bg = textureLod(cv, uv, 5.).rgb;\n' +
-    ' col = mix(col, bg * 1.7 + c1 * .25, edge * .55); col = col * .95 + c1 * .05; return vec4(col * a, a); }\n' +
-    'void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uCan.x / uRes.x); vec2 uv = (p - .5 * uVis) / uVis.y + .5;\n' +
-    ' vec4 A = fig(uCa, uMa, uv, uFa, uC1a), B = fig(uCb, uMb, uv, uFb, uC1b); o = mix(A, B, uX); }';
-  var STPX = '#version 300 es\nprecision highp float; uniform vec2 uCan, uVis, uRes; uniform sampler2D uSc, uMa, uMb; uniform float uCell, uUnder, uGl, uFigU, uFigG, uX, uFa, uFb, uSRes; out vec4 o;\n' +
-    'float hs2(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }\n' +
-    'void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uCan.x / uRes.x); vec2 cell = floor(p / uCell), cc = (cell + .5) * uCell;\n' +
-    ' vec2 uvF = vec2(p.x / uCan.x, 1. - p.y / uCan.y); vec3 scn = texture(uSc, uvF).rgb;\n' +
-    ' float lod = max(0., log2(uCell * uSRes / uCan.x)); vec2 u0 = vec2(cc.x / uCan.x, 1. - cc.y / uCan.y); vec2 dd = vec2(.36 * uCell) / uCan * vec2(1., 1.);\n' +
-    ' vec3 avg = textureLod(uSc, u0, lod).rgb; vec3 mx = max(max(textureLod(uSc, u0 + vec2(dd.x, dd.y), lod - 1.).rgb, textureLod(uSc, u0 + vec2(-dd.x, dd.y), lod - 1.).rgb), max(textureLod(uSc, u0 + vec2(dd.x, -dd.y), lod - 1.).rgb, textureLod(uSc, u0 + vec2(-dd.x, -dd.y), lod - 1.).rgb));\n' +
-    ' vec3 c = .65 * avg + .35 * mx; float lum = dot(c, vec3(.3, .59, .11));\n' +
-    ' vec2 uvf = (cc - .5 * uVis) / uVis.y + .5; float f = mix(texture(uMa, uvf).r * uFa, texture(uMb, uvf).r * uFb, uX); f = smoothstep(.5, .95, f);\n' +
-    ' float under = mix(uUnder, uFigU, f), gs = mix(uGl, uFigG, f);\n' +
-    ' vec2 q = (p - cc) / uCell; float r = .05 + .43 * pow(clamp(lum * 1.7, 0., 1.), 1.1); float hv = hs2(cell); vec2 sz = hv < .22 ? vec2(r * .42, r) : hv < .44 ? vec2(r, r * .42) : vec2(r);\n' +
-    ' float d = max(abs(q.x) - sz.x, abs(q.y) - sz.y); float gl = 1. - smoothstep(-.03, .05, d);\n' +
-    ' o = vec4(scn * under + c * 2.3 * gl * gs * smoothstep(.03, .12, lum), 1.); }';
-  function stRng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function stGen(N) {
-    var rnd = stRng(3), nrm = function () { var u = Math.max(rnd(), 1e-9), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831853 * v); }, i, j;
-    var r = [1, 1.15, 1.3], osz = [3.2, 3.2, 3.2], obr = [3, 3, 3], wys = [0, 0.55, 1.1], waga = [0.35, 0.35, 0.35];
-    function perm(n) { var a = [], t, k; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { k = Math.floor(rnd() * (i + 1)); t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
-    var p15 = perm(15), p7 = perm(7);
-    for (i = 0; i < 15; i++) { r.push(1.75 + 0.9 * i / 14); osz.push(1.62); obr.push(2); wys.push(-0.85 + 3.7 * p15[i] / 14); waga.push(1); }
-    for (i = 0; i < 7; i++) { r.push(3.3 + 1.9 * i / 6); osz.push(1.4); obr.push(1); wys.push(-1 + 6.3 * p7[i] / 6); waga.push(0.95); }
-    var dl = [], skr = [], fb = [], b; for (b = 0; b < 25; b++) { dl.push(1.9 + 1.2 * rnd()); skr.push((0.02 + 0.1 * rnd()) * (r[b] < 3 ? 1 : 1.8)); fb.push(rnd() * 6.2831853); }
-    var wsum = 0; waga.forEach(function (x) { wsum += x; });
-    var F = 760, fw = [], fr = [], fh = [], fk = [], fd = [], fg = [];
-    for (j = 0; j < F; j++) { var u = rnd() * wsum, w = 0; while (w < 24 && u > waga[w]) { u -= waga[w]; w++; } fw.push(w); fr.push(r[w] * (1 + 0.045 * nrm())); fh.push(wys[w] + 0.095 * nrm() * Math.pow(r[w], 0.8)); fk.push(w * 2.399 + 0.28 * nrm()); fd.push(dl[w] * (0.6 + 0.5 * rnd())); fg.push(0.006 + 0.046 * Math.pow(rnd(), 2.2)); }
-    var cum = [], tot = 0; for (j = 0; j < F; j++) { tot += Math.sqrt(fr[j]) * fd[j]; cum.push(tot); }
-    var D = [new Float32Array(N * 4), new Float32Array(N * 4), new Float32Array(N * 4), new Float32Array(N * 4), new Float32Array(N * 4)];
-    for (i = 0; i < N; i++) {
-      var t = rnd() * tot, lo = 0, hi = F - 1, m; while (lo < hi) { m = (lo + hi) >> 1; if (cum[m] < t) lo = m + 1; else hi = m; } var f = lo, w2 = fw[f];
-      var mg = rnd() < 0.13 ? 1 : 0, Rr = fr[f], gr = (mg ? 0.11 : fg[f]) * Math.pow(Rr, 0.6), wz = Math.max(-1.25, Math.min(1.25, 0.5 * nrm()));
-      D[0].set([Rr, fh[f], fk[f], fd[f]], i * 4); D[1].set([obr[w2], osz[w2], skr[w2], fb[w2]], i * 4); D[2].set([wz, gr, mg, rnd()], i * 4);
-      D[3].set([nrm(), nrm(), rnd(), rnd()], i * 4); D[4].set([((f * 0.6180339) % 1), rnd(), 0, 0], i * 4);
-    }
-    return D;
-  }
-  var ST = { ok: null, err: '', pr: {}, vao: null, fb: null, ft: null, fw: 0, fh: 0, T: 0, pl: 0, S: 0.4, udE: 0, tkE: 0, um: 0, hold: 0, ph: 0, rp: 0, spd: 0, ms: 16, cnt: 0, n: 160000, nMax: 260000, N: 260000, tk: null, sl: [{ c1: [.9, .8, .6], c2: [.6, .7, .9], lt: [.75, .2], px: null, m64: null }, { c1: [.9, .8, .6], c2: [.6, .7, .9], lt: [.75, .2], px: null, m64: null }], cx: null };
-
-  function stEnsure() {
-    if (ST.ok !== null) return ST.ok;
-    try {
-      var gl = MK.gl, i; ST.pr.bg = mkMakeProg(MKVQ, STBG); ST.pr.fg = mkMakeProg(MKVQ, STFG); ST.pr.px = mkMakeProg(MKVQ, STPX); ST.pr.pt = mkMakeProg(STV, STF);
-      ST.vao = gl.createVertexArray(); gl.bindVertexArray(ST.vao); var D = stGen(ST.N);
-      for (i = 0; i < 5; i++) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, D[i], gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(i, 1); }
-      gl.bindVertexArray(null); ST.ft = gl.createTexture(); ST.fb = gl.createFramebuffer(); ST.cx = document.createElement('canvas'); ST.cx.width = ST.cx.height = 64; ST.ok = true;
-    } catch (e) { ST.ok = false; ST.err = String(e.message || e); }
-    return ST.ok;
-  }
-  function stReady() { return UI.mask === 'storm' && MK.ok && ST.ok !== false && stEnsure(); }
-  /* kolory z okładki: główny (jasny, nasycony) i drugi (inny odcień z ciemniejszych miejsc); bez postaci, gdy jest maska */
-  function stColors(px, m64) {
-    var i, n = 64 * 64, cx = 0, sx = 0, sw = 0, ss = 0, sv = 0, W = [], H = [], S = [], V = [], M = [];
-    function hsv(r, g, b) { var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0; if (d > 1e-5) { if (mx === r) h = ((g - b) / d + 6) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h /= 6; } return [h, mx ? d / mx : 0, mx]; }
-    function rgb(h, s, v) { var f = function (n) { var k = (n + h * 6) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); }; return [f(5), f(3), f(1)]; }
-    var cs = 0, ssum = 0, cnt = 0;
-    for (i = 0; i < n; i++) { var hv = hsv(px[i * 4] / 255, px[i * 4 + 1] / 255, px[i * 4 + 2] / 255); H.push(hv[0]); S.push(hv[1]); V.push(hv[2]); var ex = m64 && m64[i] > 100; M.push(ex ? 0 : 1); if (!ex) { ssum += hv[1]; cnt++; } }
-    var ms = cnt ? ssum / cnt : 0; if (cnt < 40) { M.fill(1); cnt = n; }
-    for (i = 0; i < n; i++) { if (!M[i]) continue; var w = Math.pow(V[i], 2.5) * (S[i] + .05) * S[i]; cx += w * Math.cos(6.2831853 * H[i]); sx += w * Math.sin(6.2831853 * H[i]); sw += w; ss += w * S[i]; }
-    if (ms < .08 || sw < 1e-4) return { c1: [.92, .93, .95], c2: [.62, .66, .74] };
-    var h1 = (Math.atan2(sx, cx) / 6.2831853 + 1) % 1, s1 = Math.max(.59, Math.min(.80, ss / sw)), c1 = rgb(h1, s1, 1);
-    var x2 = 0, y2 = 0, w2 = 0; for (i = 0; i < n; i++) { if (!M[i] || V[i] >= .75) continue; var dh = Math.abs(H[i] - h1); dh = Math.min(dh, 1 - dh) * 2; var wq = S[i] * dh * dh; x2 += wq * Math.cos(6.2831853 * H[i]); y2 += wq * Math.sin(6.2831853 * H[i]); w2 += wq; }
-    var h2 = w2 > 0.4 ? (Math.atan2(y2, x2) / 6.2831853 + 1) % 1 : (h1 + .5) % 1;
-    return { c1: c1, c2: rgb(h2, .45, .88) };
-  }
-  function stLight(px, m64) {
-    var g = 16, best = -1, bx = .75, by = .2, x, y, a, b, v, c, n;
-    for (y = 3; y < 13; y++) for (x = 3; x < 13; x++) { v = 0; c = 0; for (b = 0; b < 4; b++) for (a = 0; a < 4; a++) { var q = (y * 4 + b) * 64 + x * 4 + a; if (m64 && m64[q] > 100) continue; v += (px[q * 4] * .3 + px[q * 4 + 1] * .59 + px[q * 4 + 2] * .11); c++; } if (c > 8) { v /= c; if (v > best) { best = v; bx = (x + .5) / g; by = (y + .5) / g; } } }
-    return [bx, by];
-  }
-
-  /* kolory i punkt światła z okładki w gnieździe (wołane przy każdym wgraniu okładki do tekstury) */
-  function stCols(slot) {
-    if (UI.mask !== 'storm' || !MK.cv) return; var x = ST.cx.getContext('2d', { willReadFrequently: true }); x.drawImage(MK.cv, 0, 0, 64, 64); var S1 = ST.sl[slot]; S1.px = x.getImageData(0, 0, 64, 64).data; stRecolor(S1);
-  }
-  function stRecolor(sl) { var c = stColors(sl.px, sl.m64); sl.c1 = c.c1; sl.c2 = c.c2; sl.lt = stLight(sl.px, sl.m64); }
-  /* maska z modelu: kolory liczone bez postaci */
-  function stMask(slot, rec) {
-    var S1 = ST.sl[slot], u8 = new Uint8Array(rec.m), x, y, m64 = new Uint8Array(4096); if (!S1.px) return;
-    for (y = 0; y < 64; y++) for (x = 0; x < 64; x++) m64[y * 64 + x] = u8[(y * 4 + 1) * 256 + x * 4 + 1]; S1.m64 = coStrength(rec) > 0.35 ? m64 : null; stRecolor(S1);
-  }
-  function stFx(dt, t, energy, T) {
-    var P = UI.mk, i, ms;
-    dt = Math.min(dt, 0.05) * P.speed; lightCols(dt, T); MK.vw = MW * qw; MK.vh = IM.mh; ST.T += dt; MK.T += dt;
-    if (ST.tk !== MK.tk) { if (ST.tk !== null) ST.hold = 0.9; ST.tk = MK.tk; }
-    mkCoverSync(T); coTick(dt);
-    var tr = MK.tr; if (tr.on) { tr.wave += dt * tr.sp; if (tr.wave >= tr.E) { tr.on = false; MK.a = MK.b; } }
-    ST.pl += ((S.playing ? 1 : 0) - ST.pl) * Math.min(1, dt * 2); var en = clamp((energy - 0.3) / 0.9, 0, 1) * ST.pl; ST.S += ((0.4 + 0.6 * en) - ST.S) * (1 - Math.exp(-dt / 2.5));
-    var ud = Math.max(RH.k, RH.s * 0.7) * ST.pl, kk = ud > ST.udE ? 1 - Math.exp(-dt / 0.08) : 1 - Math.exp(-dt / 0.17); ST.udE += (ud - ST.udE) * kk;
-    var tk = RH.k > 0.8 && ST.pl > 0.5 ? RH.k : 0; ST.tkE = tk > ST.tkE ? ST.tkE + (tk - ST.tkE) * (1 - Math.exp(-dt / 0.2)) : ST.tkE * Math.exp(-dt / 0.55);
-    if (ST.hold > 0) ST.hold -= dt; var tg = (S.playing && ST.hold <= 0) ? 1 : 0; ST.um += clamp(tg - ST.um, -dt / (1.9 * 1.76), dt / (1.25 * 1.76));
-    var base = 0.0045 + (0.067 - 0.0045) * ST.pl; if (ST.um < 0.05) base = 0.0045; var spd = base * (0.6 + 0.4 * ST.S) + (0.165 - 0.067) * Math.max(ST.udE, ST.tkE) * ST.S * ST.pl;
-    ST.ph += dt * spd; ST.rp += dt * 0.0045; ST.spd = spd;
-    /* liczba cząsteczek dopasowuje się do płynności */
-    ms = dt > 0 ? dt * 1000 / Math.max(P.speed, 0.01) : 16; ST.ms += (Math.min(ms, 80) - ST.ms) * 0.03; var cap = app.dataset.sz === 'xs' ? 25000 : ST.nMax; if (ST.n > cap) ST.n = cap; if (!ST.sl[MK.b].px) stCols(MK.b); if (!ST.sl[MK.a].px) stCols(MK.a); if (++ST.cnt % 90 === 0 && !window.__sim) { if (ST.ms > 24 && ST.n > 20000) ST.n = Math.round(ST.n * 0.8); else if (ST.ms < 17.5 && ST.n < cap) ST.n = Math.min(cap, Math.round(ST.n * 1.1)); }
-    try { stDraw(); } catch (e) { ST.ok = false; ST.err = String(e.message || e); mkOn(); }
-  }
-  function stDraw() {
-    var gl = MK.gl, cv = $('mkc'), P = UI.mk, ia = MK.a, ib = MK.b, A = ST.sl[ia], B = ST.sl[ib], vw = MK.vw, vh = MK.vh, p, lv = Math.round(P.sPx), fq = lv > 0 ? 0.5 : 1, fw = Math.max(2, Math.round(cv.width * fq)), fh = Math.max(2, Math.round(cv.height * fq)), sc = vw / 1740, tr = MK.tr;
-    var x = tr.on && ia !== ib ? clamp(tr.wave / tr.E, 0, 1) : 0, lvv = app.dataset.sz === 'xs' ? 0 : P.liv;
-    if (ST.fw !== fw || ST.fh !== fh) { ST.fw = fw; ST.fh = fh; gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, ST.ft); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, ST.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ST.ft, 0); }
-    var fa = MK.co[ia] * MK.cf[ia] * lvv, fb = MK.co[ib] * MK.cf[ib] * lvv, ca = MK.ce[ia], cb = MK.ce[ib];
-    var ox = (1 - x) * (fa > 0 ? ca[0] - 0.5 : 0) + x * (fb > 0 ? cb[0] - 0.5 : 0), oy = (1 - x) * (fa > 0 ? ca[1] - 0.5 : 0) + x * (fb > 0 ? cb[1] - 0.5 : 0);
-    var off = [clamp(ox * vh, -0.25 * vw, 0.25 * vw), clamp(oy * vh * 0.6, -0.2 * vh, 0.2 * vh)];
-    function common(q) {
-      gl.uniform2f(mkU(q, 'uCan'), MW, 1564); gl.uniform2f(mkU(q, 'uVis'), vw, vh); gl.uniform2f(mkU(q, 'uRes'), fw, fh); gl.uniform1f(mkU(q, 'uX'), x);
-      gl.uniform3fv(mkU(q, 'uC1a'), A.c1); gl.uniform3fv(mkU(q, 'uC1b'), B.c1); gl.uniform2fv(mkU(q, 'uLa'), A.lt); gl.uniform2fv(mkU(q, 'uLb'), B.lt); gl.uniform1f(mkU(q, 'uTk'), ST.tkE); gl.uniform1f(mkU(q, 'uT'), ST.T);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, MK.tex[ia]); gl.uniform1i(mkU(q, 'uCa'), 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, MK.tex[ib]); gl.uniform1i(mkU(q, 'uCb'), 1);
-    }
-    function masks(q) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, MK.mt[ia]); gl.uniform1i(mkU(q, 'uMa'), 3); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, MK.mt[ib]); gl.uniform1i(mkU(q, 'uMb'), 4); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, ST.fb); gl.viewport(0, 0, fw, fh); gl.disable(gl.BLEND);
-    p = ST.pr.bg; gl.useProgram(p); common(p); gl.uniform1f(mkU(p, 'uBgK'), (0.1 + P.bg) * SCN.dim); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    function parts(pass) {
-      var q = ST.pr.pt; gl.useProgram(q); common(q); gl.uniform2f(mkU(q, 'uOff'), off[0], off[1]); gl.uniform1f(mkU(q, 'uSc'), sc); gl.uniform1f(mkU(q, 'uPh'), ST.ph); gl.uniform1f(mkU(q, 'uRp'), ST.rp); gl.uniform1f(mkU(q, 'uUd'), ST.udE * P.react); gl.uniform1f(mkU(q, 'uM'), ST.um); gl.uniform1f(mkU(q, 'uStr'), ST.S * P.sN); gl.uniform1f(mkU(q, 'uPass'), pass); gl.uniform1f(mkU(q, 'uSpd'), ST.spd); gl.uniform1f(mkU(q, 'uGain'), SCN.dim * (0.8 + 0.5 * ST.pl));
-      gl.uniform3fv(mkU(q, 'uC2a'), A.c2); gl.uniform3fv(mkU(q, 'uC2b'), B.c2); gl.uniform1f(mkU(q, 'uFgA'), Math.min(1, fa)); gl.uniform1f(mkU(q, 'uFgB'), Math.min(1, fb));
-      gl.uniform2f(mkU(q, 'uFcA'), (ca[0] - 0.5) * vh + 0.5 * vw , (ca[1] - 0.12 - 0.5) * vh + 0.5 * vh); gl.uniform2f(mkU(q, 'uFcB'), (cb[0] - 0.5) * vh + 0.5 * vw, (cb[1] - 0.12 - 0.5) * vh + 0.5 * vh);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(ST.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ST.n); gl.bindVertexArray(null); gl.disable(gl.BLEND);
-    }
-    parts(0);
-    if (fa > 0.002 || fb > 0.002) { p = ST.pr.fg; gl.useProgram(p); common(p); gl.uniform1f(mkU(p, 'uFa'), Math.min(1, fa)); gl.uniform1f(mkU(p, 'uFb'), Math.min(1, fb)); masks(p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); }
-    parts(1);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, ST.ft); gl.generateMipmap(gl.TEXTURE_2D);
-    var L = [[1, 0, 1, 0], [0.78, 0.55, 0.95, 0.18], [0.34, 0.86, 0.92, 0.30], [0, 1, 0.86, 0.42]][lv] || [1, 0, 1, 0];
-    p = ST.pr.px; gl.useProgram(p); gl.uniform2f(mkU(p, 'uCan'), MW, 1564); gl.uniform2f(mkU(p, 'uVis'), vw, vh); gl.uniform2f(mkU(p, 'uRes'), cv.width, cv.height); gl.uniform1f(mkU(p, 'uX'), x); gl.uniform1f(mkU(p, 'uCell'), 19); gl.uniform1f(mkU(p, 'uSRes'), fw);
-    gl.uniform1f(mkU(p, 'uUnder'), L[0]); gl.uniform1f(mkU(p, 'uGl'), L[1]); gl.uniform1f(mkU(p, 'uFigU'), L[2]); gl.uniform1f(mkU(p, 'uFigG'), L[3]); gl.uniform1f(mkU(p, 'uFa'), Math.min(1, fa)); gl.uniform1f(mkU(p, 'uFb'), Math.min(1, fb));
-    gl.uniform1i(mkU(p, 'uSc'), 5); masks(p); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, ST.ft);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
   function mkFx(dt, t, energy, T) {
-    if (UI.mask === 'storm' && stReady()) { stFx(dt, t, energy, T); return; }
     var P = UI.mk, m = UI.mask === 'columns' ? 1 : 0, sp = P.speed;
     dt = Math.min(dt, 0.05) * sp; lightCols(dt, T);
     MK.vw = MW * qw; MK.vh = IM.mh; if (MK.m !== m || !MK.G || MK.gk !== m + '|' + (m ? P.cS : P.hS)) { MK.m = m; mkBuild(); }
@@ -2651,7 +2462,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('main').addEventListener('pointermove', function (e) { if (MK.act) { mkPtr(e); MK.pt.on = true; } });
   $('main').addEventListener('pointerleave', function () { MK.pt.on = false; });
   $('main').addEventListener('pointerdown', function (e) { if (!MK.act || !MK.G || e.target.closest('button, a, input, select, textarea, [role=button], [role=switch]')) return; mkPtr(e); MK.pt.on = true; mkClick(); });
-  if (window.__t) { window.__t.MK = MK; window.__t.ST = ST; }
+  if (window.__t) window.__t.MK = MK;
   /* kafelki */
   var TCOLS = 11, TROWS = 5, TC = 232, TG = 12;
   function css(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
@@ -2798,10 +2609,10 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('sw-mwv').addEventListener('click', function () { if (this.disabled) return; UI.mwave = !UI.mwave; saveUI(); syncMat(); });
   $('sg-sc').addEventListener('click', function () { syncMat(); });
   $('sg-mask').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { UI.mask = b.dataset.v; saveUI(); syncMat(); } });
-  var MKI = { storm: ['Burza', 'Trójwymiarowa spirala cząsteczek, która okrąża postać z okładki i widza. Kolory, światło i tło bierze z okładki, a postać (jeśli model ją wyciął) zostaje w środku i jest zasłaniana tylko tak, żeby nie zakrywać twarzy. Stopa i werbel przyspieszają obrót i pompują spiralę. Przy zatrzymaniu cząsteczki opadają w wzór bruzd płyty, przy starcie odrywają się od zewnątrz do środka. Okładki, których model nie wytnie, dostają burzę bez postaci. Na wierzchu leży maska z pikseli (ustawienie poniżej).'], halftone: ['Półtony', 'Okładka złożona z kulek: im jaśniejszy fragment, tym większa kulka, a każda kulka wisi na sprężynie. Stopa wysyła od środka pierścień, który je odpycha, werbel nadyma pas kulek i ślizga je na boki, hi-hat rozbłyska pojedyncze punkty, a pasma widma pompują ich wielkość. Kursor odpycha kulki i robi w nich okno, kliknięcie jest uderzeniem. Przy zmianie utworu fala od środka kurczy kulki, więc każda jest widoczna osobno z małymi przerwami, i odsłania nową okładkę.'], columns: ['Kolumny', 'Okładka pocięta na słupki z segmentów jak miernik LED. Wysokość słupka to pasmo widma (bas pośrodku, soprany na brzegach), opada powoli, a nad nim spada jasna nasadka. Stopa unosi falę przez kolumny, werbel wystrzeliwuje losowe słupki, hi-hat miga nasadkami. Kursor ustawia poziom kolumn pod sobą, kliknięcie je podbija. Przy zmianie utworu kolumny zapadają się od środka na boki, na dnie zmieniają okładkę i od razu odrastają.'] };
+  var MKI = { halftone: ['Półtony', 'Okładka złożona z kulek: im jaśniejszy fragment, tym większa kulka, a każda kulka wisi na sprężynie. Stopa wysyła od środka pierścień, który je odpycha, werbel nadyma pas kulek i ślizga je na boki, hi-hat rozbłyska pojedyncze punkty, a pasma widma pompują ich wielkość. Kursor odpycha kulki i robi w nich okno, kliknięcie jest uderzeniem. Przy zmianie utworu fala od środka kurczy kulki, więc każda jest widoczna osobno z małymi przerwami, i odsłania nową okładkę.'], columns: ['Kolumny', 'Okładka pocięta na słupki z segmentów jak miernik LED. Wysokość słupka to pasmo widma (bas pośrodku, soprany na brzegach), opada powoli, a nad nim spada jasna nasadka. Stopa unosi falę przez kolumny, werbel wystrzeliwuje losowe słupki, hi-hat miga nasadkami. Kursor ustawia poziom kolumn pod sobą, kliknięcie je podbija. Przy zmianie utworu kolumny zapadają się od środka na boki, na dnie zmieniają okładkę i od razu odrastają.'] };
   function mkRows() {
     if (UI.mask === 'pixel' || MK.rowsFor === UI.mask) return; MK.rowsFor = UI.mask; var host = $('mk-rows'); host.innerHTML = ''; $('mk-t').textContent = 'Ustawienia: ' + MKI[UI.mask][0]; $('mk-d').textContent = MKI[UI.mask][1];
-    (UI.mask === 'halftone' ? MKR.halftone : UI.mask === 'storm' ? MKR.storm : MKR.columns).concat(MKR.common.filter(function (r) { return !(UI.mask === 'storm' && r[0] === 'fit'); })).forEach(function (r) {
+    (UI.mask === 'halftone' ? MKR.halftone : MKR.columns).concat(MKR.common).forEach(function (r) {
       var d = document.createElement('div'); d.className = 'rgrp'; d.innerHTML = '<div class="rgl"><span>' + r[1] + '</span><b></b></div><div class="srd" style="margin-bottom:6px">' + r[2] + '</div><input class="rg" type="range" min="' + r[3] + '" max="' + r[4] + '" step="' + r[5] + '" aria-label="' + r[1] + '">';
       var inp = d.querySelector('input'), b = d.querySelector('b'); inp.value = UI.mk[r[0]]; b.textContent = (+UI.mk[r[0]]).toFixed(r[6]);
       inp.addEventListener('input', function () { UI.mk[r[0]] = +inp.value; b.textContent = (+inp.value).toFixed(r[6]); saveUI(); if (r[0] === 'liv') coText(); }); host.appendChild(d);
