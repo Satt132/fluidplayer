@@ -1,0 +1,15 @@
+{
+  "name": "fluidplayer-mobile-app",
+  "version": "0.13.0",
+  "private": true,
+  "description": "Powłoka Androida (Capacitor) dla klienta mobilnego FluidPlayer",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/core": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

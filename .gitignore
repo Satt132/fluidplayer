@@ -17,6 +17,10 @@ fluidplayer-dane-*.json
 __pycache__/
 node_modules/
 !build/icon.png
+# Ikony aplikacji mobilnej (nie są okładkami ani zdjęciami)
+!mobile/icon-*.png
+!mobile-app/android/app/src/main/res/**/*.png
+mobile-app/www/
 dist/
 
 # Model do wycinania (pobierany w Actions, 170 MB, nie wchodzi do repozytorium)

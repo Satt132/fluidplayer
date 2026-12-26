@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e0f11">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>FluidPlayer</title>
+<style>
+:root { --bg: #0e0f11; --isl: #202124; --row: #26272b; --rowc: #2f3136; --chip: #2b2d31; --tx: #f2f3f5; --mut: #a0a4ad; --acc: #8c95ff; --ok: #5ad38a; --line: #35373d; --ic: #d6d8dd; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); font-family: Inter, Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif; overscroll-behavior: none; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+input { font: inherit; }
+input::placeholder { color: var(--mut); opacity: 1; }
+[hidden] { display: none !important; }
+svg { display: block; flex: none; }
+#app { height: 100%; height: 100dvh; display: flex; flex-direction: column; gap: 8px; padding: calc(8px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) calc(8px + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))) calc(8px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))) calc(8px + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px))); }
+.isl { flex: 1; min-height: 0; background: var(--isl); border-radius: 28px; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); overflow: hidden; display: flex; flex-direction: column; }
+.scr { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 0 8px; flex: none; }
+.ib { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ic); flex: none; }
+.ib:active, .pill:active, .row:active, .pc:active { opacity: .7; }
+.ttl { padding: 6px 20px 12px; flex: none; } .ttl.big { padding-top: 14px; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; overflow-wrap: anywhere; }
+.sub { font-size: 14px; color: var(--mut); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.chip { height: 32px; padding: 0 12px 0 10px; border-radius: 16px; background: var(--chip); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; } .dot.off { background: none; border: 2px solid var(--mut); } .dot.wait { background: #e6b34a; }
+.hb { height: 44px; display: flex; align-items: center; }
+.sr { padding: 0 16px 12px; flex: none; }
+.sbox { height: 48px; border-radius: 24px; background: var(--chip); display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; color: var(--mut); }
+.sbox input { flex: 1; min-width: 0; height: 44px; background: none; border: 0; outline: 0; color: var(--tx); font-size: 15px; -webkit-appearance: none; appearance: none; }
+.sbox input::-webkit-search-cancel-button { display: none; }
+.tabs { display: flex; gap: 8px; padding: 0 16px 14px; flex: none; overflow-x: auto; }
+.tabs button { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--chip); font-size: 14px; font-weight: 500; white-space: nowrap; } .tabs button.on { background: #fff; color: #111; font-weight: 600; }
+.list { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.row { height: 64px; border-radius: 20px; background: var(--row); display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; content-visibility: auto; contain-intrinsic-size: auto 64px; flex: none; }
+.row.cur { background: var(--rowc); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+.cv { width: 48px; height: 48px; border-radius: 12px; flex: none; position: relative; overflow: hidden; background-size: cover; }
+.cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rt { flex: 1; min-width: 0; } .rt .t { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rt .a { font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; min-width: 38px; }
+.rm small { font-size: 11px; } .row.dim .t { color: var(--mut); } .row.dim .a { color: #8d919a; } .row.dim .cv { opacity: .55; }
+.pls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; padding: 0 16px 12px; }
+.pc { display: block; min-width: 0; text-align: left; } .pc .mo { aspect-ratio: 1/1; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; background: var(--chip); }
+.pc .mo.one { display: block; position: relative; } .pc .mo .q { position: relative; background-size: cover; } .pc .mo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc .n { font-size: 15px; font-weight: 600; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pc .c { font-size: 13px; color: var(--mut); }
+.note { margin: 0 16px 12px; border-radius: 20px; background: var(--chip); padding: 12px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 1.35; color: var(--ic); flex: none; }
+.note span { flex: 1; }
+.pill { height: 44px; padding: 0 18px; border-radius: 22px; border: 2px solid rgba(255, 255, 255, .85); font-size: 14px; font-weight: 500; flex: none; white-space: nowrap; } .pill.w { background: #fff; color: #111; border-color: #fff; font-weight: 600; } .pill.g { background: var(--chip); border-color: transparent; }
+.empty { padding: 36px 28px; text-align: center; color: var(--mut); font-size: 14px; line-height: 1.5; }
+#mini { height: 76px; flex: none; background: var(--isl); border-radius: 28px; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); position: relative; display: flex; align-items: center; padding: 0 10px 0 14px; gap: 4px; }
+#mini .op { flex: 1; min-width: 0; height: 60px; display: flex; align-items: center; gap: 12px; text-align: left; } #mini .cv { box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
+.pp { width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; flex: none; }
+#mini .bar, .prog { position: absolute; left: 24px; right: 24px; bottom: 7px; height: 3px; border-radius: 2px; background: var(--chip); } #mini .bar i { display: block; height: 100%; border-radius: 2px; background: #fff; width: 0; }
+.pl { height: 100%; display: flex; flex-direction: column; padding: 10px 0 18px; }
+.pl .hd { display: flex; align-items: center; justify-content: space-between; padding: 0 8px; flex: none; } .pl .hd .c { text-align: center; } .pl .hd .k { font-size: 12px; letter-spacing: .08em; color: var(--mut); text-transform: uppercase; } .pl .hd .s { font-size: 15px; font-weight: 600; margin-top: 2px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.big { }
+.pcv { width: min(calc(100% - 28px), 44dvh); aspect-ratio: 1/1; border-radius: 28px; margin: 16px auto 0; box-shadow: 0 24px 50px rgba(0, 0, 0, .55); position: relative; overflow: hidden; background-size: cover; flex: none; } .pcv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.inf { display: flex; align-items: center; gap: 8px; padding: 22px 24px 0; flex: none; } .inf .t { font-size: 24px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .inf .a { font-size: 16px; color: var(--mut); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk { padding: 12px 24px 0; flex: none; } .skb { height: 44px; position: relative; touch-action: none; } .skb .tr, .skb .bf, .skb .fl { position: absolute; left: 0; top: 19px; height: 6px; border-radius: 3px; } .skb .tr { right: 0; background: var(--chip); } .skb .bf { background: #43454c; width: 0; } .skb .fl { background: #fff; width: 0; } .skb .kn { position: absolute; top: 15px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); left: 0; }
+.tm { display: flex; justify-content: space-between; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; margin-top: -4px; }
+.ctl { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 0; flex: none; } .ctl button { border-radius: 50%; display: grid; place-items: center; width: 48px; height: 48px; color: var(--ic); } .ctl .m { width: 56px; height: 56px; color: var(--tx); } .ctl .pp { width: 72px; height: 72px; color: #111; } .ctl .on { color: var(--acc); }
+.src { margin: auto 20px 0; border-radius: 20px; background: var(--row); display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: 13px; color: var(--mut); text-align: left; flex: none; } .src b { color: var(--tx); font-weight: 600; } .src span { flex: 1; min-width: 0; }
+.lbl { font-size: 12px; letter-spacing: .08em; color: var(--mut); padding: 0 8px 8px; text-transform: uppercase; }
+.q .row { padding-right: 4px; } .handle { width: 44px; height: 44px; display: grid; place-items: center; color: var(--mut); touch-action: none; flex: none; } .row.drag { opacity: .85; box-shadow: 0 8px 24px rgba(0, 0, 0, .6); position: relative; z-index: 3; }
+.cd { border-radius: 24px; background: var(--row); padding: 16px; } .cds { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.set { border-radius: 24px; background: var(--row); padding: 6px 16px; } .set > div { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; } .set > div + div { border-top: 1px solid var(--line); } .set .v { color: var(--mut); text-align: right; overflow-wrap: anywhere; }
+.sw { width: 48px; height: 44px; display: grid; align-items: center; flex: none; } .sw i { width: 48px; height: 28px; border-radius: 14px; background: #43454c; position: relative; display: block; } .sw i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; } .sw[aria-checked=true] i { background: var(--acc); } .sw[aria-checked=true] i::after { left: 23px; }
+.mt { font-size: 13px; color: var(--mut); line-height: 1.4; } .bar8 { height: 8px; border-radius: 4px; background: var(--chip); margin-top: 12px; } .bar8 i { display: block; height: 100%; border-radius: 4px; background: #fff; }
+#toast { position: fixed; left: 50%; bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); transform: translateX(-50%); background: #3a3c42; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; max-width: calc(100% - 48px); text-align: center; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 30; } #toast.on { opacity: 1; }
+#dlg { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: grid; place-items: center; padding: 20px; z-index: 40; } .dc { width: 100%; max-width: 380px; background: var(--isl); border-radius: 28px; padding: 22px 20px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .6); } .dc h2 { margin: 0 0 8px; font-size: 20px; } .dc p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: var(--mut); } .dc input { width: 100%; height: 52px; border-radius: 26px; background: var(--chip); border: 0; outline: 0; color: var(--tx); padding: 0 18px; font-size: 15px; margin-bottom: 14px; } .dc .bt { display: flex; gap: 8px; justify-content: flex-end; }
+.pair { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; } .pair h1 { font-size: 30px; } .pair p { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.5; } .pair input { width: 100%; height: 52px; border-radius: 26px; background: var(--chip); border: 0; outline: 0; color: var(--tx); padding: 0 18px; font-size: 15px; } .err { color: #ff8e8e; font-size: 13px; min-height: 18px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="isl" id="v-lib">
+    <div class="top" style="padding-left:20px"><h1 style="font-size:30px">Biblioteka</h1><button class="hb" id="hc-lib" aria-label="Host: ustawienia"></button></div>
+    <div class="sub" style="padding:0 20px 14px" id="lib-sub"></div>
+    <div class="sr"><div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q-lib" type="search" placeholder="Szukaj utworu lub wykonawcy" autocomplete="off" aria-label="Szukaj w całej bibliotece"></div></div>
+    <div class="tabs" id="tabs" role="tablist"><button data-t="pl" class="on">Playlisty</button><button data-t="tr">Utwory</button><button data-t="ar">Wykonawcy</button></div>
+    <div class="scr" id="lib-body"></div>
+  </section>
+
+  <section class="isl" id="v-pl" hidden>
+    <div class="top"><button class="ib" data-back aria-label="Wróć"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button class="hb" id="hc-pl" aria-label="Host: ustawienia"></button></div>
+    <div class="ttl"><h1 id="pl-n"></h1><div class="sub" id="pl-s"></div></div>
+    <div class="sr"><div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q-pl" type="search" placeholder="Szukaj w tej playliście" autocomplete="off" aria-label="Szukaj w playliście"></div></div>
+    <div id="pl-note"></div>
+    <div class="scr" id="pl-body"></div>
+  </section>
+
+  <section class="isl" id="v-player" hidden><div class="pl">
+    <div class="hd"><button class="ib" data-back aria-label="Zwiń odtwarzacz"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></button><div class="c"><div class="k" id="p-k">Gra z playlisty</div><div class="s" id="p-s"></div></div><button class="ib" id="p-q" aria-label="Kolejka"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h6"/><path d="M17 14.5v5l4-2.5z" fill="currentColor"/></svg></button></div>
+    <div class="pcv" id="p-cv"></div>
+    <div class="inf"><div style="flex:1;min-width:0"><div class="t" id="p-t"></div><div class="a" id="p-a"></div></div></div>
+    <div class="sk"><div class="skb" id="p-sk" role="slider" aria-label="Postęp utworu" aria-valuemin="0" tabindex="0"><div class="tr"></div><div class="bf" id="p-bf"></div><div class="fl" id="p-fl"></div><div class="kn" id="p-kn"></div></div><div class="tm"><span id="p-c">0:00</span><span id="p-d">0:00</span></div></div>
+    <div class="ctl">
+      <button id="b-sh" aria-label="Losowo" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c2.5 0 4 1.5 5.5 5s3 5 5.5 5h3M3 17h3c1.2 0 2.2-.4 3-1.2M14.5 8.2c.8-.8 1.8-1.2 3-1.2h3"/><path d="M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></svg></button>
+      <button class="m" id="b-pv" aria-label="Poprzedni utwór"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6l-9 6 9 6z" stroke="none"/><path d="M6 6v12" fill="none"/></svg></button>
+      <button class="pp" id="b-pp" aria-label="Odtwarzaj"></button>
+      <button class="m" id="b-nx" aria-label="Następny utwór"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l9 6-9 6z" stroke="none"/><path d="M18 6v12" fill="none"/></svg></button>
+      <button id="b-rp" aria-label="Powtarzaj: wyłączone" aria-pressed="false"></button>
+    </div>
+    <button class="src" id="p-src"></button>
+  </div></section>
+
+  <section class="isl q" id="v-queue" hidden>
+    <div class="top"><button class="ib" data-back aria-label="Wróć do odtwarzacza"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button id="q-clr" style="height:44px;padding:0 16px;font-size:14px;font-weight:600;color:var(--acc)">Wyczyść</button></div>
+    <div class="ttl"><h1>Kolejka</h1><div class="sub" id="q-sub"></div></div>
+    <div class="scr" id="q-body" style="padding:0 12px 12px"></div>
+  </section>
+
+  <section class="isl" id="v-host" hidden>
+    <div class="top"><button class="ib" data-back aria-label="Wróć"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button></div>
+    <div class="ttl" style="padding-top:2px;padding-bottom:16px"><h1>Host i pamięć</h1></div>
+    <div class="scr"><div class="cds" id="h-body"></div></div>
+  </section>
+
+  <section class="isl" id="v-pair" hidden>
+    <div class="scr"><div class="pair">
+      <h1>Połącz z hostem</h1>
+      <p>Na komputerze otwórz FluidPlayer, wejdź w Ustawienia, Host dla telefonu i włącz hosta. Skopiuj tam link do sparowania i wklej go tutaj. Telefon i komputer muszą być w tej samej sieci Tailscale.</p>
+      <input id="pr-in" type="url" inputmode="url" placeholder="http://100.x.x.x:8787/#t=…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link do sparowania">
+      <div class="err" id="pr-err" role="alert"></div>
+      <button class="pill w" id="pr-ok" style="height:52px;border-radius:26px;font-size:16px">Połącz</button>
+      <p style="font-size:12px">Link zawiera tajny token. Zapisuje się tylko w tej aplikacji, na tym telefonie. Aplikacja nie pobiera biblioteki: z hosta idą tylko utwory, które odtwarzasz.</p>
+    </div></div>
+  </section>
+
+  <div id="mini" hidden><button class="op" id="m-op" aria-label="Otwórz odtwarzacz"><div class="cv" id="m-cv"></div><div style="min-width:0"><div class="t" id="m-t" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div class="a" id="m-a" style="font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div></button><button class="pp" id="m-pp" aria-label="Odtwarzaj"></button><button class="ib" id="m-nx" aria-label="Następny utwór"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l9 6-9 6z" stroke="none"/><path d="M18 6v12" fill="none"/></svg></button><div class="bar"><i id="m-bar"></i></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dlg" hidden><div class="dc" role="dialog" aria-modal="true" aria-labelledby="d-t"><h2 id="d-t"></h2><p id="d-p"></p><input id="d-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="bt"><button class="pill g" id="d-no">Anuluj</button><button class="pill w" id="d-ok">OK</button></div></div></div>
+<audio id="au" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>

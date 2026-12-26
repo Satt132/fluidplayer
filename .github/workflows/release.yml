@@ -5,7 +5,7 @@ name: Release (Windows)
 on:
   push:
     branches: [main]
-    paths: ['FluidPlayer.html', 'main.js', 'preload.js', 'cutout.js', 'cutout-worker.js', 'package.json', 'package-lock.json', 'build/**', '.github/workflows/release.yml']
+    paths: ['FluidPlayer.html', 'main.js', 'preload.js', 'host.js', 'mobile/**', 'cutout.js', 'cutout-worker.js', 'package.json', 'package-lock.json', 'build/**', '.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
@@ -37,17 +37,21 @@ jobs:
         with:
           name: FluidPlayer-instalator
           path: dist/*.exe
-      - name: Utwórz Release, jeśli tej wersji jeszcze nie ma
+      - name: Dołącz instalator do wydania (utwórz wydanie, jeśli go jeszcze nie ma)
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER=$(node -p "require('./package.json').version")
           TAG="v$VER"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Wydanie $TAG już istnieje, pomijam (podbij wersję w package.json)."
+          for i in 1 2 3 4; do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            gh release create "$TAG" --target "${{ github.sha }}" --title "FluidPlayer $VER" \
+              --notes "Windows: instalator .exe (Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to). Android: plik .apk (instalacja z pliku, patrz README). Lista zmian w CHANGELOG.md." && break
+            sleep 20
+          done
+          if gh release view "$TAG" --json assets -q '.assets[].name' | grep -q '\.exe$'; then
+            echo "Wydanie $TAG ma już instalator, pomijam (podbij wersję w package.json)."
           else
-            gh release create "$TAG" dist/*.exe --target "${{ github.sha }}" \
-              --title "FluidPlayer $VER" \
-              --notes "Instalator na Windows 10/11 (x64). Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to. Lista zmian w CHANGELOG.md."
+            gh release upload "$TAG" dist/*.exe
           fi

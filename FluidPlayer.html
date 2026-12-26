@@ -281,6 +281,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
 .npb { height: 8px; border-radius: 4px; background: #3a3c42; margin-top: 22px; overflow: hidden; } .npb b { display: block; height: 100%; width: 0; background: var(--c-np, #fff); border-radius: 4px; }
 .np.idle .npc { background: #2f3136 !important; } .np.idle .npt { color: var(--mut); } .np.idle .npb, .np.idle .npe { visibility: hidden; }
 .dcm { display: flex; gap: 26px; align-items: center; background: #2b2d31; border-radius: 26px; padding: 28px; margin-top: 20px; transition: opacity .2s; } .dcm.off { opacity: .4; }
+#hs-qr { width: 460px; height: 460px; background: #fff; border-radius: 36px; overflow: hidden; margin: 8px 0; } #hs-qr svg { display: block; width: 100%; height: 100%; } #hs-link { font-size: 32px; height: 84px; } #hs-more[hidden] { display: none; }
 .dcin { margin-top: 18px; width: 100%; height: 88px; border-radius: 28px; background: #1b1c1f; border: 0; outline: 0; color: #fff; font: inherit; font-size: 38px; padding: 0 30px; box-sizing: border-box; } .dcin::placeholder { color: #6d7078; }
 .dcm .dci { width: 120px; height: 120px; border-radius: 18px; flex: none; background: #3a3c42; } .dcm .dct { min-width: 0; flex: 1; } .dcm .dcs { font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #b5bac1; margin-bottom: 8px; }
 .dcm .dcn { font-size: 36px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dcm .dcd { font-size: 30px; color: #b5bac1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -548,7 +549,8 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <button class="ni" data-pg="files"><span data-ic="folder" style="display:contents"></span>Pliki i foldery</button>
             <button class="ni" data-pg="data"><span data-ic="share" style="display:contents"></span>Dane i wersja</button></div>
           <div class="ng"><div class="nh">Społeczność</div>
-            <button class="ni" data-pg="soc"><span data-ic="share" style="display:contents"></span>Znajomi i Discord</button></div>
+            <button class="ni" data-pg="soc"><span data-ic="share" style="display:contents"></span>Znajomi i Discord</button>
+            <button class="ni" data-pg="host"><span data-ic="share" style="display:contents"></span>Host dla telefonu</button></div>
         </nav>
         <section id="spg">
           <div class="pg on" id="pg-play"><div class="pgt">Odtwarzanie</div><div class="pgd">Podstawowe zachowanie odtwarzacza.</div>
@@ -615,6 +617,21 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
             <div class="note" id="dc-st">Stan połączenia: dostępny tylko w programie na Windows.</div>
             <div class="dcm off" id="dcm"><div class="dci" id="dci"></div><div class="dct"><div class="dcs">Słucha Playera</div><div class="dcn" id="dcn">Nic nie gra</div><div class="dcd" id="dcd"></div><span class="dcbtn">Dołącz do HotSpotu</span></div></div>
             <div class="note">Orientacyjny podgląd. Discord sam decyduje, jak to narysuje: my podajemy tylko tytuł, wykonawcę, okładkę, czas i do dwóch przycisków. Status działa dopiero w aplikacji na Windows, przy uruchomionym Discordzie. W tym podglądzie przełącznik tylko zapisuje wybór.</div>
+          </div>
+          <div class="pg" id="pg-host"><div class="pgt">Host dla telefonu</div><div class="pgd">Ten komputer udostępnia bibliotekę aplikacji FluidPlayer na telefonie z Androidem. Telefon pobiera tylko utwory, których słuchasz.</div>
+            <div class="srow"><div><div class="srt">Host włączony</div><div class="srd">Włączaj na czas słuchania poza domem. Wyłączenie od razu zrywa wszystkie połączenia.</div></div><button class="sw" role="switch" id="sw-hs" aria-label="Host włączony" aria-checked="false"></button></div>
+            <div class="note" id="hs-st"></div>
+            <div id="hs-more">
+              <div class="srow"><div class="frt"><div class="srt">Link do sparowania</div><div class="srd">Wklej go w aplikacji na telefonie albo zeskanuj kod aparatem. Zawiera tajny token: nie wysyłaj go nikomu i nie wklejaj na czatach ani w zrzutach ekranu.</div><input class="dcin" id="hs-link" type="text" readonly autocomplete="off" spellcheck="false" aria-label="Link do sparowania"></div><button class="edb" id="hs-copy">Kopiuj</button></div>
+              <div class="srow" id="hs-qrw"><div id="hs-qr" aria-label="Kod QR z linkiem do sparowania"></div></div>
+              <div class="srow"><div><div class="srt">Kto może się połączyć</div><div class="srd">Tailscale: tylko Twoje urządzenia w sieci Tailscale (zalecane, działa też poza domem). Sieć lokalna: dodatkowo urządzenia w domowym Wi‑Fi.</div></div><div class="sg" id="sg-hscope"><button data-v="tailscale">Tailscale</button><button data-v="lan">Tailscale i Wi‑Fi</button></div></div>
+              <div class="srow"><div class="frt"><div class="srt">Port</div><div class="srd">Domyślnie 8787. Zmiana odłącza telefon i zmienia link do sparowania.</div></div><input class="dcin" id="hs-port" type="number" min="1024" max="65535" step="1" style="width:420px;margin-top:0" aria-label="Port hosta"></div>
+              <div class="srow"><div><div class="srt">Nie usypiaj komputera, gdy host działa</div><div class="srd">Uśpiony komputer przestaje streamować. Ekran może się wyłączyć.</div></div><button class="sw" role="switch" id="sw-hk" aria-label="Nie usypiaj komputera" aria-checked="true"></button></div>
+              <div class="srow"><div><div class="srt">Uruchamiaj host razem z programem</div><div class="srd">Domyślnie wyłączone: host włączasz sam, gdy go potrzebujesz.</div></div><button class="sw" role="switch" id="sw-ha" aria-label="Uruchamiaj host z programem" aria-checked="false"></button></div>
+              <div class="srow"><div><div class="srt">Nowy token</div><div class="srd">Unieważnia stary link i odłącza telefon. Użyj, jeśli link mógł trafić w niepowołane ręce.</div></div><button class="edb" id="hs-regen">Wygeneruj nowy</button></div>
+              <div class="note" id="hs-cl"></div>
+            </div>
+            <div class="note" id="hs-help">Jak to uruchomić: zainstaluj Tailscale na komputerze i na telefonie (darmowy do użytku osobistego) i zaloguj oba na to samo konto. Przy pierwszym włączeniu hosta Windows zapyta o zaporę: zezwól dla sieci prywatnych (gdy pytanie dotyczy też publicznych, zezwól i tam, bo Tailscale bywa tam klasyfikowany). Do routera nic nie otwieraj. Komputer musi być włączony, a program uruchomiony, dopóki słuchasz. Połączenie idzie szyfrowaną siecią Tailscale. Działa tylko dla utworów z biblioteki; utworów z YouTube nie da się streamować z hosta.</div>
           </div>
           <button class="sx" id="sclose" aria-label="Zamknij" data-ic="x"></button>
         </section>
@@ -730,7 +747,7 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
     if (typeof syncSet === 'function') syncSet(); if (typeof roomTxt === 'function') roomTxt(T); if (typeof scTxt === 'function') scTxt(T);
   }
   /* wersja i kopia zapasowa danych */
-  var APP_VERSION = '0.12.6', APP_DATE = '25.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview', 'plr.search'];
+  var APP_VERSION = '0.13.0', APP_DATE = '26.12.2026', DATA_KEYS = ['plr.profile', 'plr.ui', 'plr.audio', 'plr.social', 'plr.stats', 'plr.theme', 'plr.libview', 'plr.search'];
   $('ver-d').textContent = 'FluidPlayer ' + APP_VERSION + ' z ' + APP_DATE;
   $('dt-ex').addEventListener('click', function () {
     var o = { app: 'FluidPlayer', version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -1698,6 +1715,81 @@ html.el #drag { display: block; } html.el #win, html.el #win .wb, html.el #main,
   $('sw-dcart').addEventListener('click', function () { DC_ART = !DC_ART; saveSoc(); dcCfg(); dcShow(); });
   if (window.fpApp && window.fpApp.onDiscord) window.fpApp.onDiscord(function (v) { DC_STATE = v; dcShow(); });
   dcCfg(); dcShow(); setInterval(dcPush, 1000);
+
+  /* Host dla telefonu: okno jest źródłem danych (utwory to Bloby). Proces główny prosi je o listę, kawałki plików i okładki. */
+  var HS = null, HSB = false, HSLIB = null;
+  function hsOk() { return !!(window.fpApp && window.fpApp.hostState); }
+  function hsCv(x) { var c = x && x.cover; return c ? c.length + '.' + c.charCodeAt(c.length >> 1) + c.charCodeAt(c.length - 3) : 0; }
+  function hsHash(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function hsLib() {
+    var ts = liveTracks().filter(function (x) { return x.blob; }).map(function (x) { return { id: x.id, t: x.t, a: x.a, d: Math.round((x.d || 0) * 10) / 10, sz: x.blob.size, fn: x.fn || '', c: x.c, cv: hsCv(x), at: x.at || 0 }; });
+    var ok = {}; ts.forEach(function (x) { ok[x.id] = 1; });
+    var pls = LIB.pls.map(function (p) { return { id: p.id, name: p.name, desc: p.desc || '', ids: p.ids.filter(function (z) { return ok[z]; }), cv: hsCv(p) }; });
+    var body = { tracks: ts, playlists: pls };
+    body.rev = hsHash(JSON.stringify(body));
+    body.name = (PF && PF.name) || '';
+    return body;
+  }
+  function hsCover(src, s) {
+    return new Promise(function (res, rej) {
+      if (!src) { res(null); return; }
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var w = im.naturalWidth, hh = im.naturalHeight, m = Math.min(w, hh), cv = document.createElement('canvas'); cv.width = cv.height = s;
+          cv.getContext('2d').drawImage(im, (w - m) / 2, (hh - m) / 2, m, m, 0, 0, s, s);
+          cv.toBlob(function (b) { if (!b) { res(null); return; } b.arrayBuffer().then(res, rej); }, 'image/jpeg', 0.82);
+        } catch (e) { rej(e); }
+      };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+  function hsReq(r) {
+    var rep = window.fpApp.hostReply, T;
+    function fail(e) { rep(r.rid, false, String((e && e.message) || e || 'Błąd').slice(0, 160)); }
+    try {
+      if (r.k === 'lib') { rep(r.rid, true, hsLib()); return; }
+      if (r.k === 'stat') { T = trById(r.id); rep(r.rid, true, T && T.blob && !T.del ? { size: T.blob.size, fn: T.fn || '' } : null); return; }
+      if (r.k === 'read') { T = trById(r.id); if (!T || !T.blob || T.del) { fail('Brak utworu'); return; } T.blob.slice(r.s, r.e).arrayBuffer().then(function (ab) { rep(r.rid, true, ab); }, fail); return; }
+      if (r.k === 'cover') {
+        T = r.pl ? LIB.pls.filter(function (p) { return p.id === r.id; })[0] : trById(r.id);
+        hsCover(T && T.cover, r.s === 480 ? 480 : 160).then(function (ab) { rep(r.rid, true, ab); }, fail); return;
+      }
+      fail('Nieznane zapytanie');
+    } catch (e) { fail(e); }
+  }
+  function hsDraw() {
+    var on = hsOk();
+    $('sw-hs').disabled = !on; $('hs-more').hidden = !on || !HS || !HS.on;
+    if (!on) { $('hs-st').textContent = 'Host działa tylko w aplikacji na Windows. W przeglądarce nie ma czym udostępniać biblioteki.'; $('sw-hs').setAttribute('aria-checked', 'false'); return; }
+    if (!HS) { $('hs-st').textContent = 'Sprawdzam stan hosta…'; return; }
+    $('sw-hs').setAttribute('aria-checked', HS.on ? 'true' : 'false');
+    var st;
+    if (HS.err) st = 'Nie udało się uruchomić: ' + HS.err + '.';
+    else if (!HS.on) st = 'Host jest wyłączony. Telefon nie zobaczy biblioteki.';
+    else if (!HS.urls.length) st = 'Host działa, ale ten komputer nie ma adresu Tailscale' + (HS.scope === 'lan' ? ' ani sieci lokalnej' : '') + '. Zainstaluj i uruchom Tailscale albo wybierz „Tailscale i Wi‑Fi”.';
+    else st = 'Host działa na porcie ' + HS.port + '. Adres: ' + HS.urls.map(function (u) { return u.url; }).join(', ') + '.';
+    $('hs-st').textContent = st;
+    $('hs-link').value = HS.link || ''; $('hs-qrw').hidden = !HS.qr; $('hs-qr').innerHTML = HS.qr || '';
+    Array.prototype.forEach.call($('sg-hscope').children, function (b) { b.classList.toggle('on', b.dataset.v === HS.scope); });
+    if (document.activeElement !== $('hs-port')) $('hs-port').value = HS.port;
+    $('sw-hk').setAttribute('aria-checked', HS.keepAwake ? 'true' : 'false'); $('sw-ha').setAttribute('aria-checked', HS.autostart ? 'true' : 'false');
+    $('hs-cl').textContent = HS.clients.length ? 'Połączone urządzenia: ' + HS.clients.length + ' (ostatnia aktywność ' + Math.min.apply(null, HS.clients.map(function (c) { return c.ago; })) + ' s temu).' : 'Żaden telefon nie jest teraz połączony.';
+  }
+  function hsPull() { if (!hsOk()) { hsDraw(); return Promise.resolve(); } return window.fpApp.hostState().then(function (s) { HS = s; hsDraw(); }, function () {}); }
+  function hsSet(c, msg) { if (!hsOk() || HSB) return; HSB = true; window.fpApp.hostSet(c).then(function (s) { HS = s; HSB = false; hsDraw(); if (msg && s && !s.err) toast(msg(s)); }, function () { HSB = false; toast('Nie udało się zmienić ustawień hosta'); }); }
+  $('sw-hs').addEventListener('click', function () { if (!HS) return; hsSet({ enabled: !HS.on }, function (s) { return s.on ? 'Host włączony' : 'Host wyłączony'; }); });
+  $('sg-hscope').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b && HS && b.dataset.v !== HS.scope) hsSet({ scope: b.dataset.v }, function () { return 'Zmieniono zakres dostępu'; }); });
+  $('hs-port').addEventListener('change', function () { var v = Math.round(+this.value); if (!(v >= 1024 && v <= 65535)) { toast('Port: liczba od 1024 do 65535'); this.value = HS ? HS.port : 8787; return; } hsSet({ port: v }, function () { return 'Zmieniono port. Sparuj telefon ponownie'; }); });
+  $('sw-hk').addEventListener('click', function () { if (HS) hsSet({ keepAwake: !HS.keepAwake }); });
+  $('sw-ha').addEventListener('click', function () { if (HS) hsSet({ autostart: !HS.autostart }); });
+  $('hs-regen').addEventListener('click', function () { if (!hsOk()) return; askDlg({ title: 'Wygenerować nowy token?', msg: 'Stary link przestanie działać, a połączony telefon zostanie odłączony. Sparujesz go ponownie nowym linkiem.', ok: 'Wygeneruj' }, function () { window.fpApp.hostRegen().then(function (s) { HS = s; hsDraw(); toast('Nowy token gotowy'); }); }); });
+  $('hs-copy').addEventListener('click', function () { var v = $('hs-link').value; if (!v) return; try { navigator.clipboard.writeText(v).then(function () { toast('Skopiowano link'); }, function () { $('hs-link').select(); toast('Zaznacz i skopiuj ręcznie'); }); } catch (e) { $('hs-link').select(); } });
+  if (hsOk() && window.fpApp.onHostReq) window.fpApp.onHostReq(hsReq);
+  setInterval(function () { if (hsOk() && $('ovset').getAttribute('aria-hidden') === 'false' && $('pg-host').classList.contains('on')) hsPull(); }, 3000);
+  Array.prototype.forEach.call(document.querySelectorAll('.ni[data-pg=host]'), function (b) { b.addEventListener('click', hsPull); });
+  hsDraw(); if (hsOk()) hsPull();
   $('sg-step').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { S.step = +b.dataset.v; render(); } });
   $('sg-phys').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { S.phys = b.dataset.v; render(); } });
   drag($('svol'), function (r) { S.vol = r; S.muted = false; render(); }, 'drag');

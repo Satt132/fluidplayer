@@ -1,0 +1,117 @@
+name: Release (Android)
+
+# Buduje aplikację na telefon (APK) po każdym wypchnięciu zmian na main i ręcznie z zakładki Actions.
+# APK trafia do wydania vX.Y.Z (wersja z package.json), obok instalatora na Windows.
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', 'mobile-app/**', 'package.json', '.github/workflows/release-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KS_KEYPASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Wersja
+        id: ver
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          IFS=. read -r MA MI PA <<< "$VER"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "code=$((MA * 10000 + MI * 100 + PA))" >> "$GITHUB_OUTPUT"
+
+      - name: Zależności powłoki Androida i synchronizacja klienta
+        working-directory: mobile-app
+        run: |
+          npm ci
+          rm -rf www && mkdir www && cp ../mobile/* www/
+          npx cap sync android
+
+      # Podpis: własny klucz z sekretów repozytorium (zalecane: aktualizacje instalują się na starej wersji).
+      # Bez sekretów klucz powstaje raz i jest trzymany w pamięci podręcznej Actions; jeśli GitHub ją usunie,
+      # powstanie nowy i trzeba odinstalować starą aplikację przed instalacją nowej.
+      - name: Pamięć podręczna klucza podpisu
+        if: env.KS_B64 == ''
+        uses: actions/cache@v4
+        with:
+          path: mobile-app/ks
+          key: fp-android-signing-v1
+      - name: Klucz podpisu
+        working-directory: mobile-app
+        run: |
+          mkdir -p ks
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > ks/fp.jks
+            P="$KS_PASS"; A="$KS_ALIAS"; K="${KS_KEYPASS:-$KS_PASS}"
+            echo "Klucz z sekretów repozytorium."
+          else
+            if [ ! -f ks/fp.jks ]; then
+              P=$(openssl rand -hex 16)
+              keytool -genkeypair -keystore ks/fp.jks -alias fluidplayer -keyalg RSA -keysize 2048 -validity 36500 \
+                -storepass "$P" -keypass "$P" -dname "CN=FluidPlayer, O=prywatny"
+              printf '%s' "$P" > ks/pass.txt
+              echo "Wygenerowano nowy klucz podpisu (zapisze się w pamięci podręcznej)."
+            else
+              echo "Klucz podpisu z pamięci podręcznej."
+            fi
+            P=$(cat ks/pass.txt); A=fluidplayer; K="$P"
+          fi
+          echo "::add-mask::$P"
+          echo "FP_KEYSTORE=$PWD/ks/fp.jks" >> "$GITHUB_ENV"
+          echo "FP_KEYSTORE_PASSWORD=$P" >> "$GITHUB_ENV"
+          echo "FP_KEY_ALIAS=$A" >> "$GITHUB_ENV"
+          echo "FP_KEY_PASSWORD=$K" >> "$GITHUB_ENV"
+
+      - name: Akceptuj licencje Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Zbuduj APK
+        working-directory: mobile-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease -PappVersionName=${{ steps.ver.outputs.ver }} -PappVersionCode=${{ steps.ver.outputs.code }}
+          mkdir -p ../out
+          cp app/build/outputs/apk/release/app-release.apk "../out/FluidPlayer-Mobile-${{ steps.ver.outputs.ver }}.apk"
+
+      - name: Zapisz APK jako artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluidPlayer-Mobile-apk
+          path: mobile-app/out/*.apk
+
+      - name: Dołącz APK do wydania
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER="${{ steps.ver.outputs.ver }}"
+          TAG="v$VER"
+          for i in 1 2 3 4; do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            gh release create "$TAG" --target "${{ github.sha }}" --title "FluidPlayer $VER" \
+              --notes "Windows: instalator .exe (Windows może ostrzec o nieznanym wydawcy: Więcej informacji, Uruchom mimo to). Android: plik .apk (instalacja z pliku, patrz README). Lista zmian w CHANGELOG.md." && break
+            sleep 20
+          done
+          if gh release view "$TAG" --json assets -q '.assets[].name' | grep -q '\.apk$'; then
+            echo "Wydanie $TAG ma już APK, pomijam (podbij wersję w package.json)."
+          else
+            gh release upload "$TAG" mobile-app/out/*.apk
+          fi

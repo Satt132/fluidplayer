@@ -13,5 +13,10 @@ contextBridge.exposeInMainWorld('fpApp', {
   onDiscord: (cb) => ipcRenderer.on('fp:discord', (e, v) => cb(v)),
   cutoutStatus: () => ipcRenderer.invoke('fp:cutoutStatus'),
   cutout: (f32) => ipcRenderer.invoke('fp:cutout', f32),
+  hostState: () => ipcRenderer.invoke('fp:host:state'),
+  hostSet: (c) => ipcRenderer.invoke('fp:host:set', c),
+  hostRegen: () => ipcRenderer.invoke('fp:host:regen'),
+  onHostReq: (cb) => ipcRenderer.on('fp:host:req', (e, r) => cb(r)),
+  hostReply: (rid, ok, data) => ipcRenderer.send('fp:host:res', rid, !!ok, data),
   onSize: (cb) => ipcRenderer.on('fp:size', (e, v) => cb(v)),
 });

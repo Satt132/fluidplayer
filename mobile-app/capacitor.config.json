@@ -1,0 +1,21 @@
+{
+  "appId": "pl.fluidplayer.mobile",
+  "appName": "FluidPlayer",
+  "webDir": "www",
+  "backgroundColor": "#0e0f11",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#0e0f11",
+    "allowMixedContent": true,
+    "zoomEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}

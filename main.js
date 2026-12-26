@@ -1,8 +1,10 @@
-const { app, BrowserWindow, ipcMain, session, Menu, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, session, Menu, screen, powerSaveBlocker } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { DiscordPresence } = require('./discord');
 const cutout = require('./cutout');
+const { Host } = require('./host');
+const qrcode = require('qrcode-generator');
 
 // Jedno okno programu. Drugie uruchomienie tylko wybudza pierwsze.
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -16,6 +18,17 @@ let win = null;
 const presence = new DiscordPresence((st) => { if (win && !win.isDestroyed()) win.webContents.send('fp:discord', st); });
 
 // Rozmiar okna: '1' = 1/3 szerokości ekranu, '2' = 2/3, '3' = pełny ekran. Domyślnie 2/3.
+// Host dla telefonu (host.js): konfiguracja i token leżą tylko w userData (host.json), nigdy w localStorage ani w eksporcie.
+let host = null;
+function hostState() {
+  const s = host.state();
+  const u = s.urls[0];
+  s.link = u ? u.url + '/#t=' + s.token : '';
+  s.qr = '';
+  if (s.link) { try { const q = qrcode(0, 'M'); q.addData(s.link); q.make(); s.qr = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { /* bez QR też działa */ } }
+  return s;
+}
+
 const ASPECT = 2840 / 1612;
 let cfg = { size: '2', prev: '2', safe: false, cw: 1100 };
 const cfgFile = () => path.join(app.getPath('userData'), 'window.json');
@@ -127,9 +140,20 @@ app.whenReady().then(() => {
     if (!mine(e)) return { ok: false, reason: 'Odmowa.' };
     try { return { ok: true, m: await cutout.run(data) }; } catch (err) { return { ok: false, reason: String((err && err.message) || err).slice(0, 200) }; }
   });
+  // Host dla telefonu: okno programu jest źródłem danych (utwory to Bloby), host prosi je o dane przez IPC.
+  host = new Host({
+    userData: app.getPath('userData'), webRoot: path.join(__dirname, 'mobile'), version: app.getVersion(),
+    getWin: () => win,
+    power: { start: () => powerSaveBlocker.start('prevent-app-suspension'), stop: (id) => { try { powerSaveBlocker.stop(id); } catch (e) {} } },
+  });
+  ipcMain.handle('fp:host:state', (e) => (mine(e) ? hostState() : null));
+  ipcMain.handle('fp:host:set', async (e, c) => { if (!mine(e)) return null; await host.set(c && typeof c === 'object' ? c : {}); return hostState(); });
+  ipcMain.handle('fp:host:regen', (e) => { if (!mine(e)) return null; host.regen(); return hostState(); });
+  ipcMain.on('fp:host:res', (e, rid, ok, data) => { if (mine(e)) host.reply(+rid, !!ok, data); });
   ipcMain.on('fp:toggleFull', () => applySize(cfg.size === '3' ? cfg.prev : '3'));
   createWindow();
+  if (host.cfg.enabled && host.cfg.autostart) host.start();
 });
 
 app.on('window-all-closed', () => app.quit());
-app.on('before-quit', () => cutout.stop());
+app.on('before-quit', () => { cutout.stop(); if (host) host.stop(); });

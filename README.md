@@ -35,6 +35,15 @@ Zmieniasz kod, podbijasz numer wersji (`APP_VERSION` w pliku) i dopisujesz wpis 
 - `.github/workflows/release.yml`: budowanie instalatora.
 - `tools/`: skrypty testowe (Playwright). Zostały napisane w środowisku Claude i niektóre używają plików testowych, których tu nie ma, więc mogą wymagać poprawek.
 
+## Telefon (Android): host na komputerze
+Komputer jest źródłem muzyki, telefon tylko ją odtwarza (bez pobierania całej biblioteki).
+1. Zainstaluj **Tailscale** na komputerze i na telefonie (darmowy do użytku osobistego), zaloguj oba na to samo konto. Do routera nic nie otwieraj.
+2. W programie na Windows: Ustawienia, Host dla telefonu, włącz. Przy pierwszym włączeniu Windows zapyta o zaporę: zezwól (sieci prywatne, a jeśli pyta też o publiczne, to i tam).
+3. Na telefonie zainstaluj plik `.apk` z zakładki Releases (Android zapyta o zgodę na instalację z tego źródła; od 2026 Android może wymagać dodatkowego potwierdzenia dla aplikacji spoza sklepu). Alternatywa bez instalacji: otwórz link do sparowania w Chrome na telefonie.
+4. Skopiuj w programie „Link do sparowania” i wklej go w aplikacji (albo zeskanuj kod QR aparatem i otwórz link w Chrome).
+5. Na spacer: włącz hosta, wyjdź. Komputer musi być włączony i nie może spać. Po powrocie wyłącz hosta.
+Aktualizacje APK instalują się na starej wersji tylko wtedy, gdy podpis jest ten sam. Najpewniej: dodaj w repozytorium cztery sekrety (`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) z własnym kluczem; bez nich workflow trzyma klucz w pamięci podręcznej Actions, a gdy GitHub ją usunie, trzeba odinstalować starą aplikację przed instalacją nowej (tracisz tylko pamięć podręczną i sparowanie).
+
 ## Discord (tytuł i wykonawca przy Twoim nicku)
 1. Wejdź na discord.com/developers/applications, **New Application**, nazwa np. `FluidPlayer` (ta nazwa pokaże się w Discordzie).
 2. Skopiuj **Application ID** (sam numer; to nie jest hasło ani token).

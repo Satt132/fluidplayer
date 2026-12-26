@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 (26.12.2026)
+- **Host dla telefonu** (Ustawienia, Społeczność, „Host dla telefonu”; tylko w programie na Windows): komputer udostępnia bibliotekę aplikacji na telefon. Serwer HTTP w procesie głównym (`host.js`) bierze dane z okna programu przez IPC (utwory są Blobami w rendererze), więc nie trzeba wskazywać żadnego folderu. Endpointy: lista biblioteki z wersją (`rev`), audio z obsługą Range (po 1 MB), okładki 160/480 px z pamięcią podręczną. Dostęp: tylko z tego komputera i z sieci Tailscale (opcjonalnie też z sieci lokalnej), zawsze z tokenem (porównanie w stałym czasie, blokada po serii błędnych prób). Link do sparowania i kod QR, nowy token, zmiana portu, „nie usypiaj komputera”, opcjonalny autostart. Token i ustawienia leżą w `host.json` w folderze danych programu, nie w localStorage i nie w eksporcie.
+- **Aplikacja na Androida** (`mobile/` = klient, `mobile-app/` = powłoka Capacitor, APK buduje `.github/workflows/release-android.yml` i dołącza do wydania obok instalatora): biblioteka, playlisty z szukaniem, wykonawcy, odtwarzacz, kolejka (przeciąganie), ekran „Host i pamięć”, widok offline. Streamuje tylko odtwarzane utwory; opcjonalna pamięć podręczna z limitem (najstarsze znikają) i dociąganie następnych utworów. Kolejka, pozycja i kopia biblioteki zapisują się na telefonie. Granie w tle: własny plugin `FpMedia` (usługa pierwszoplanowa, powiadomienie z przyciskami, ekran blokady).
+- Klient mobilny działa też w Chrome na telefonie: host serwuje go pod `http://adres:port/` (link do sparowania otwiera go od razu).
+- Nowe testy: `tools/test_host.js` (host bez Electrona), `tools/test_host_electron.py` (prawdziwy Electron), `tools/test_mobile.py` + `tools/mock_host.js` (klient w widoku telefonu).
+- Nie sprawdzono na prawdziwym telefonie ani na prawdziwym Windowsie: APK kompiluje się tylko w GitHub Actions, a granie w tle, zapora Windows i Tailscale wymagają próby na sprzęcie.
+
 ## 0.12.6 (25.12.2026)
 - Wzory i Mozaika: okładka znów widoczna. Gęstość wzoru liczona jest z jasności samego obrazu (efekty rytmu dodają tylko ok. 35%), więc jasne okładki nie zamieniają się w białą plamę. Piksele wzoru mają prawdziwy kolor okładki z danego punktu (wcześniej jeden kolor na kafelek, a w 0.12.5 prawie biel), a wyłączone piksele pokazują okładkę przyciemnioną.
 - Suwak „Okładka pod znakami i wzorami” działa teraz dla ASCII, Wzorów i Mozaiki (domyślnie 60%); przy Kwadratach go nie ma.

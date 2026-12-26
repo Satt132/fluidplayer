@@ -1,7 +1,7 @@
 {
   "name": "fluidplayer",
   "productName": "FluidPlayer",
-  "version": "0.12.6",
+  "version": "0.13.0",
   "description": "Prywatny odtwarzacz muzyki",
   "main": "main.js",
   "private": true,
@@ -21,6 +21,9 @@
       "main.js",
       "preload.js",
       "discord.js",
+      "host.js",
+      "mobile/**/*",
+      "node_modules/qrcode-generator/**/*",
       "cutout.js",
       "cutout-worker.js",
       "FluidPlayer.html",
@@ -69,6 +72,7 @@
     "npmRebuild": false
   },
   "dependencies": {
-    "onnxruntime-node": "^1.31.1"
+    "onnxruntime-node": "^1.31.1",
+    "qrcode-generator": "^2.0.4"
   }
 }
